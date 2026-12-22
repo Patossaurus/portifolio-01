@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pedro Alves // Patossaurus — Senior UX/UI Designer &amp; Indie Game Creator</title>
+    <meta
+      name="description"
+      content="Portfólio de Pedro Alves (Patossaurus / Pedrovisk): UX/UI Designer experiente em produtos SaaS complexos para grandes indústrias e criador de jogos indie autorais."
+    />
+    <!-- You opened the source code. So you deserve to know: the duck has no name. It's just a duck. 🦆 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Dual WebGL2 Canvases: Persistent 3D World + DOM-Synced Media Shader Planes -->
+    <canvas id="webgl-bg" aria-hidden="true"></canvas>
+    <canvas id="webgl-media" aria-hidden="true"></canvas>
+
+    <!-- Editorial Preloader -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <div class="preloader-top">
+          <span class="mono-pill">PEDRO ALVES</span>
+          <span class="mono-text">PORTFOLIO · 2026</span>
+        </div>
+        <div class="preloader-center">
+          <div class="preloader-brand">PATOSSAURUS</div>
+          <div class="preloader-sub">SAAS PRODUCT DESIGN · INDIE GAMES</div>
+        </div>
+        <div class="preloader-bottom">
+          <div class="preloader-bar-wrap">
+            <div id="preloader-bar" class="preloader-bar"></div>
+          </div>
+          <div class="preloader-meta">
+            <span id="preloader-status" class="mono-text">CARREGANDO PORTFÓLIO</span>
+            <span id="preloader-percent" class="preloader-percent">000%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed Editorial Top Navigation -->
+    <header class="site-header">
+      <div class="header-left">
+        <a href="#hero" class="brand-mark magnetic" data-cursor="TOP">
+          <span class="brand-dot"></span>
+          <span class="brand-name">PEDRO ALVES</span>
+          <span class="brand-alias">/ PATOSSAURUS</span>
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="#manifesto" class="nav-link" data-i18n="nav_manifesto" data-cursor="01">SOBRE</a>
+        <a href="#works" class="nav-link" data-i18n="nav_works" data-cursor="02">JOGOS [08]</a>
+        <a href="#enterprise" class="nav-link" data-i18n="nav_enterprise" data-cursor="03">SAAS INDUSTRIAL</a>
+        <a href="#workbench" class="nav-link" data-i18n="nav_workbench" data-cursor="04">LAB</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact" data-cursor="05">CONTATO</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="duck-counter-btn" class="hud-chip hud-chip-duck magnetic" data-cursor="QUACK" title="Encontre e clique no patinho dourado 3D!">
+          <span>🦆</span>
+          <span id="duck-count-label">0</span>
+        </button>
+
+        <button id="shader-mode-btn" class="hud-chip magnetic" data-cursor="SHADER" title="Alternar filtro visual (Cinema / CRT / Blueprint)">
+          <span class="chip-dot"></span>
+          <span id="shader-mode-label">CINEMA</span>
+        </button>
+
+        <button id="sfx-toggle-btn" class="hud-chip magnetic" data-cursor="AUDIO" title="Tocar trilha do Hotel (Rádio Saudade 56.3 MHz)">
+          <span id="sfx-label">♫ SOM: OFF</span>
+        </button>
+
+        <button id="lang-toggle-btn" class="hud-chip hud-chip-amber magnetic" data-cursor="LANG" title="Alternar idioma PT / EN">
+          <span id="lang-label">PT · EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Vertical Scroll Progress Spine -->
+    <div class="scroll-spine" aria-hidden="true">
+      <div id="scroll-spine-fill" class="scroll-spine-fill"></div>
+    </div>
+
+    <!-- Main Scroll Storytelling Experience -->
+    <main id="smooth-content">
+      <!-- ==================== CHAPTER 01: HERO + 3D RETRO CRT MONITOR ==================== -->
+      <section id="hero" class="chapter chapter-hero">
+        <div class="hero-split">
+          <div class="hero-left-col">
+            <div class="hero-eyebrow-row">
+              <span class="mono-pill hero-reveal">SOROCABA, BR · PRODUCT DESIGN &amp; GAME DEV</span>
+              <span class="hero-status hero-reveal" data-i18n="hero_status">DISPONÍVEL PARA PROJETOS SELECIONADOS</span>
+            </div>
+
+            <h1 class="hero-headline">
+              <span class="line-mask"><span class="line-inner hero-line" data-i18n="hero_line1">PRODUTOS SAAS</span></span>
+              <span class="line-mask">
+                <span class="line-inner hero-line">
+                  <em class="serif-accent" data-i18n="hero_line2_em">para grandes</em>
+                  <span class="amber-glow" data-i18n="hero_line2_main">INDÚSTRIAS</span>
+                </span>
+              </span>
+              <span class="line-mask">
+                <span class="line-inner hero-line">
+                  <span class="outline-text">&amp; INDIE</span>
+                  <span data-i18n="hero_line3_main">GAMES</span>
+                </span>
+              </span>
+            </h1>
+
+            <div class="hero-pitch hero-reveal">
+              <p data-i18n="hero_pitch">
+                Sou <strong>Pedro Alves</strong> (<em>@patossaurus</em>), UX/UI Designer com sólida experiência projetando
+                <strong>produtos SaaS complexos para grandes indústrias</strong> — aplicando a mesma disciplina de clareza,
+                arquitetura de sistemas e direção visual nos <strong>jogos indie</strong> que crio e publico.
+              </p>
+              <div class="hero-cta-row">
+                <a href="#works" class="btn-primary magnetic" data-cursor="EXPLORE">
+                  <span data-i18n="hero_cta_primary">VER PROJETOS PUBLICADOS</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7" />
+                  </svg>
+                </a>
+                <a href="https://be.net/pedrovisk" target="_blank" rel="noopener noreferrer" class="btn-ghost magnetic" data-cursor="BEHANCE">
+                  <span>BEHANCE · PEDROVISK</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Open 3D Stage for the Retro CRT Monitor (100% diegetic physical controls) -->
+          <div class="hero-tv-stage" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Editorial Discipline Ticker -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>SENIOR UX/UI DESIGN</span><span class="sep">✦</span>
+          <span>INDUSTRIAL SAAS PRODUCTS</span><span class="sep">✦</span>
+          <span>DESIGN SYSTEMS</span><span class="sep">✦</span>
+          <span>DIEGETIC GAME UI</span><span class="sep">✦</span>
+          <span>ART DIRECTION</span><span class="sep">✦</span>
+          <span>INTERACTIVE PROTOTYPING</span><span class="sep">✦</span>
+          <span>SENIOR UX/UI DESIGN</span><span class="sep">✦</span>
+          <span>INDUSTRIAL SAAS PRODUCTS</span><span class="sep">✦</span>
+          <span>DESIGN SYSTEMS</span><span class="sep">✦</span>
+          <span>DIEGETIC GAME UI</span><span class="sep">✦</span>
+          <span>ART DIRECTION</span><span class="sep">✦</span>
+          <span>INTERACTIVE PROTOTYPING</span><span class="sep">✦</span>
+        </div>
+      </div>
+
+      <!-- ==================== CHAPTER 02: VISÃO & TRAJETÓRIA ==================== -->
+      <section id="manifesto" class="chapter chapter-manifesto">
+        <div class="section-container">
+          <div class="section-header-anchored">
+            <span class="ghost-num" aria-hidden="true">01</span>
+            <div>
+              <span class="chapter-index" data-i18n="ch01_idx">01 · POSICIONAMENTO</span>
+              <h2 class="section-title" data-i18n="manifesto_title">
+                ENGENHARIA DE INTERFACE.<br /><em>Direção de arte com propósito.</em>
+              </h2>
+            </div>
+          </div>
+
+          <!-- High-Contrast Amber Editorial Statement Band -->
+          <div class="statement-band reveal-up">
+            <div class="statement-inner">
+              <span class="statement-label" data-i18n="statement_label">PRINCÍPIO CENTRAL</span>
+              <blockquote class="statement-quote" data-i18n="manifesto_quote">
+                “As pessoas devem entender usando — nunca lendo um manual. Seja operando um SaaS industrial crítico ou sobrevivendo a um plantão noturno em um jogo.”
+              </blockquote>
+            </div>
+          </div>
+
+          <div class="duality-grid">
+            <article class="duality-card duality-industrial reveal-up" data-tilt>
+              <div class="duality-top">
+                <span class="mono-pill pill-cyan">01 · ENTERPRISE SAAS</span>
+                <span class="duality-num">6+ ANOS</span>
+              </div>
+              <h3 data-i18n="dual_a_title">Produtos SaaS para Grandes Indústrias</h3>
+              <p data-i18n="dual_a_desc">
+                Experiência consolidada desenhando <strong>plataformas SaaS B2B</strong>, painéis analíticos e ferramentas
+                operacionais para grandes operações industriais. Traduzo regras de negócio densas em fluxos rápidos, confiáveis e escaláveis.
+              </p>
+              <ul class="duality-list">
+                <li data-i18n="dual_a_li1">Arquitetura de informação para alta densidade de dados</li>
+                <li data-i18n="dual_a_li2">Design Systems multi-produto e governança em Figma</li>
+                <li data-i18n="dual_a_li3">Discovery, pesquisa com operadores e validação contínua</li>
+              </ul>
+            </article>
+
+            <article class="duality-card duality-indie reveal-up" data-tilt>
+              <div class="duality-top">
+                <span class="mono-pill pill-amber">02 · INDIE GAMES</span>
+                <span class="duality-num">08 PUBLICADOS</span>
+              </div>
+              <h3 data-i18n="dual_b_title">Jogos Autorais &amp; Interfaces Diegéticas</h3>
+              <p data-i18n="dual_b_desc">
+                Criação completa de jogos publicados no itch.io e GitHub — do horror tátil de escrivaninha em telas CRT a
+                roguelites sistêmicos. <strong>Onde a interface não flutua sobre o mundo: ela é o próprio mundo.</strong>
+              </p>
+              <ul class="duality-list">
+                <li data-i18n="dual_b_li1">Onboarding invisível guiado por affordances físicas</li>
+                <li data-i18n="dual_b_li2">Direção de arte, shaders, microinterações e som</li>
+                <li data-i18n="dual_b_li3">Unity 6, C#, Godot, Three.js, Blender e Aseprite</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="stats-strip reveal-up">
+            <div class="stat-cell">
+              <span class="stat-value" data-count="6" data-suffix="+">0</span>
+              <span class="stat-label" data-i18n="stat_years">ANOS EM UX/UI &amp; PRODUCT DESIGN</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-value stat-text">SAAS B2B</span>
+              <span class="stat-label" data-i18n="stat_ind">PRODUTOS PARA GRANDES INDÚSTRIAS</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-value" data-count="8" data-prefix="0">0</span>
+              <span class="stat-label" data-i18n="stat_games">JOGOS PUBLICADOS NO ITCH.IO</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-value" data-count="4" data-prefix="0">0</span>
+              <span class="stat-label" data-i18n="stat_wip">PROJETOS ATIVOS NA BANCADA</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 03: PROJETOS PUBLICADOS ==================== -->
+      <section id="works" class="chapter chapter-works">
+        <div class="section-container">
+          <div class="works-header-row">
+            <div class="section-header-anchored">
+              <span class="ghost-num" aria-hidden="true">02</span>
+              <div>
+                <span class="chapter-index">02 · ARCHIVE · GITHUB &amp; ITCH.IO</span>
+                <h2 class="section-title" data-i18n="works_title">
+                  PROJETOS<br /><em>Publicados &amp; Jogáveis.</em>
+                </h2>
+              </div>
+            </div>
+
+            <div class="works-filters" role="tablist">
+              <button class="filter-btn is-active magnetic" data-filter="all" data-cursor="ALL">
+                <span data-i18n="filter_all">TODOS</span> <span class="f-count">08</span>
+              </button>
+              <button class="filter-btn magnetic" data-filter="diegetic" data-cursor="DIEGETIC">
+                <span data-i18n="filter_diegetic">DESK HORROR &amp; CRT</span> <span class="f-count">04</span>
+              </button>
+              <button class="filter-btn magnetic" data-filter="systems" data-cursor="SYSTEMS">
+                <span data-i18n="filter_systems">ROGUELITE &amp; SYSTEMS</span> <span class="f-count">04</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 04: PRODUTOS SAAS INDUSTRIAIS ==================== -->
+      <section id="enterprise" class="chapter chapter-enterprise">
+        <div class="section-container">
+          <div class="enterprise-intro-grid">
+            <div class="section-header-anchored">
+              <span class="ghost-num" aria-hidden="true">03</span>
+              <div>
+                <span class="chapter-index" data-i18n="ch03_idx">03 · PRODUCT DESIGN B2B</span>
+                <h2 class="section-title" data-i18n="ent_title">
+                  SAAS PARA GRANDES<br /><em>Indústrias.</em>
+                </h2>
+              </div>
+            </div>
+            <div class="enterprise-desc reveal-up">
+              <p data-i18n="ent_desc">
+                Minha base vem de anos estruturando <strong>produtos SaaS de alta complexidade para grandes indústrias</strong> —
+                transformando operações críticas, fluxos técnicos e grandes volumes de dados em interfaces claras, confiáveis e orientadas a decisão.
+              </p>
+              <div class="enterprise-links">
+                <a href="https://be.net/pedrovisk" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic" data-cursor="BEHANCE">
+                  <span data-i18n="ent_cta_behance">PORTFÓLIO UX NO BEHANCE</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/pedrovisk/" target="_blank" rel="noopener noreferrer" class="btn-ghost magnetic" data-cursor="LINKEDIN">
+                  <span>LINKEDIN · PEDROVISK</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Senior Product Design Pillars -->
+          <div class="pillars-grid reveal-up">
+            <div class="pillar-card">
+              <span class="pillar-num">01</span>
+              <h3 data-i18n="pillar1_title">Arquitetura de Fluxos Complexos</h3>
+              <p data-i18n="pillar1_desc">Redução de etapas redundantes e clareza imediata em rotinas industriais que exigem precisão diária.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-num">02</span>
+              <h3 data-i18n="pillar2_title">Dashboards &amp; Decisão Estratégica</h3>
+              <p data-i18n="pillar2_desc">Hierarquia visual e visualização de dados construídas para líderes e operadores agirem sem ruído.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-num">03</span>
+              <h3 data-i18n="pillar3_title">Design Systems Escaláveis</h3>
+              <p data-i18n="pillar3_desc">Tokens, componentes documentados e consistência entre times de produto e engenharia em larga escala.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Legacy vs Redesigned SaaS Comparator -->
+          <div id="industrial-lab-mount" class="industrial-lab-mount reveal-up"></div>
+
+          <!-- Core Stack Ribbon -->
+          <div class="tools-ribbon reveal-up">
+            <div class="tool-tag"><span>01</span> FIGMA &amp; DESIGN SYSTEMS</div>
+            <div class="tool-tag"><span>02</span> PRODUCT STRATEGY</div>
+            <div class="tool-tag"><span>03</span> UNITY 6 &amp; C#</div>
+            <div class="tool-tag"><span>04</span> THREE.JS &amp; SHADERS</div>
+            <div class="tool-tag"><span>05</span> BLENDER 3D</div>
+            <div class="tool-tag"><span>06</span> ASEPRITE &amp; GODOT</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 05: NA BANCADA & TRILHAS ==================== -->
+      <section id="workbench" class="chapter chapter-workbench">
+        <div class="section-container">
+          <div class="section-header-anchored">
+            <span class="ghost-num" aria-hidden="true">04</span>
+            <div>
+              <span class="chapter-index" data-i18n="ch04_idx">04 · EM DESENVOLVIMENTO</span>
+              <h2 class="section-title" data-i18n="wb_title">
+                NA BANCADA.<br /><em>Próximos lançamentos.</em>
+              </h2>
+            </div>
+          </div>
+
+          <div id="workbench-grid" class="workbench-grid"></div>
+
+          <!-- CRT Soundtrack Radio Lab -->
+          <div class="radio-lab-block reveal-up">
+            <div class="radio-lab-header">
+              <div>
+                <span class="mono-pill pill-amber">SOUND DESIGN · FREE WAV</span>
+                <h3 data-i18n="radio_title">Trilhas autorais gratuitas publicadas no itch.io</h3>
+              </div>
+              <div class="radio-scope-wrap">
+                <div class="radio-scope-meta">
+                  <span class="live-dot"></span>
+                  <span id="radio-freq-display" class="mono-text">STANDBY · 00.0 MHz</span>
+                </div>
+                <canvas id="radio-scope-canvas" width="320" height="64"></canvas>
+              </div>
+            </div>
+            <div id="radio-stations-list" class="radio-stations-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 06: CONTATO ==================== -->
+      <section id="contact" class="chapter chapter-contact">
+        <div class="section-container contact-container">
+          <span class="chapter-index" data-i18n="ch05_idx">05 · CONTATO</span>
+          <h2 class="contact-headline reveal-up">
+            <span data-i18n="contact_line1">VAMOS CONSTRUIR</span><br />
+            <em class="serif-accent" data-i18n="contact_line2">um produto memorável</em>
+            <span class="amber-glow" data-i18n="contact_line3">JUNTOS.</span>
+          </h2>
+
+          <p class="contact-sub reveal-up" data-i18n="contact_sub">
+            Disponível para liderança de UX/UI em produtos SaaS complexos, direção de arte para experiências interativas e projetos autorais em games.
+          </p>
+
+          <div class="contact-email-wrap reveal-up">
+            <button id="copy-email-btn" class="email-mega-btn magnetic" data-magnetic-strength="0.16" data-cursor="COPY">
+              <span class="email-text">pedrovisk.design@gmail.com</span>
+              <span class="email-copy-badge" data-i18n="copy_badge">CLIQUE PARA COPIAR O E-MAIL</span>
+            </button>
+          </div>
+
+          <div class="social-grid reveal-up">
+            <a href="https://be.net/pedrovisk" target="_blank" rel="noopener noreferrer" class="social-card magnetic" data-cursor="BEHANCE">
+              <span class="social-idx">01</span>
+              <span class="social-name">BEHANCE</span>
+              <span class="social-handle">be.net/pedrovisk ↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/pedrovisk/" target="_blank" rel="noopener noreferrer" class="social-card magnetic" data-cursor="LINKEDIN">
+              <span class="social-idx">02</span>
+              <span class="social-name">LINKEDIN</span>
+              <span class="social-handle">in/pedrovisk ↗</span>
+            </a>
+            <a href="https://patossaur.itch.io" target="_blank" rel="noopener noreferrer" class="social-card magnetic" data-cursor="ITCH.IO">
+              <span class="social-idx">03</span>
+              <span class="social-name">ITCH.IO</span>
+              <span class="social-handle">patossaur.itch.io ↗</span>
+            </a>
+            <a href="https://github.com/Patossaurus" target="_blank" rel="noopener noreferrer" class="social-card magnetic" data-cursor="GITHUB">
+              <span class="social-idx">04</span>
+              <span class="social-name">GITHUB</span>
+              <span class="social-handle">@Patossaurus ↗</span>
+            </a>
+          </div>
+
+          <!-- Clean Editorial Footer with Signature Swimming Duck -->
+          <footer class="site-footer">
+            <div class="duck-pond" id="footer-duck-trigger" data-cursor="QUACK 🦆" title="The duck has no name. It's just a duck.">
+              <div class="swimming-duck" aria-hidden="true">🦆</div>
+            </div>
+            <div class="footer-meta">
+              <span>© 2026 PEDRO ALVES · @PATOSSAURUS</span>
+              <span class="mono-text">SOROCABA, SÃO PAULO · BRASIL</span>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- Full-Screen Cinematic Case Study Modal -->
+    <div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="project-modal-panel" data-lenis-prevent>
+        <div id="project-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Tactile Notification Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
