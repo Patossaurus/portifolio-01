@@ -162,19 +162,24 @@ function formatTitle(raw: string): string {
 }
 
 /**
- * Full-Height Rounded Project Detail Sheet with FLIP Screen-Expansion Microinteraction:
- * Expands organically FROM the exact bounding box of the clicked 3D CRT monitor
- * straight into a rich, structured Case Study reading view — and contracts cleanly on close.
+ * Full-Height Rounded Project Detail Sheet with:
+ * - FLIP spatial screen-expansion microinteraction
+ * - True infinite vertical looping media gallery on the right column
+ * - Circular progress ring ("rosca") that fills 0% -> 100% and resets cleanly on each full lap
  */
 export class ProjectSheet {
   private backdrop: HTMLElement;
   private sheetEl: HTMLElement;
-  private scrollerEl!: HTMLElement;
   private items: SheetItem[];
   private activeIdx = -1;
   private lang: Lang = 'pt';
   private lastOrigin: ScreenRect | null = null;
   private onOpenChange: (open: boolean, idx: number) => void;
+
+  // Infinite vertical media loop state
+  private loopRafId = 0;
+  private loopResizeObs: ResizeObserver | null = null;
+  private cleanupLoopListeners: (() => void) | null = null;
 
   constructor(items: SheetItem[], onOpenChange: (open: boolean, idx: number) => void) {
     this.items = items;
@@ -224,7 +229,6 @@ export class ProjectSheet {
     this.backdrop.classList.add('is-open');
     this.backdrop.setAttribute('aria-hidden', 'false');
 
-    // FLIP Spatial Expansion Microinteraction: expand organically from the clicked CRT TV screen!
     if (!wasAlreadyOpen) {
       this.animateExpandFromOrigin(originRect || this.lastOrigin);
     }
@@ -281,12 +285,27 @@ export class ProjectSheet {
     this.open(this.activeIdx + dir);
   }
 
+  private teardownInfiniteLoop(): void {
+    if (this.loopRafId) {
+      cancelAnimationFrame(this.loopRafId);
+      this.loopRafId = 0;
+    }
+    if (this.loopResizeObs) {
+      this.loopResizeObs.disconnect();
+      this.loopResizeObs = null;
+    }
+    if (this.cleanupLoopListeners) {
+      this.cleanupLoopListeners();
+      this.cleanupLoopListeners = null;
+    }
+  }
+
   public close(): void {
     if (this.activeIdx < 0) return;
     const prevIdx = this.activeIdx;
     this.activeIdx = -1;
+    this.teardownInfiniteLoop();
 
-    // Gentle contraction microinteraction back into the monitor space
     this.sheetEl.animate(
       [
         { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
@@ -313,11 +332,61 @@ export class ProjectSheet {
     this.onOpenChange(false, prevIdx);
   }
 
+  private buildMediaSetMarkup(item: SheetItem, isClone: boolean): string {
+    const L = this.lang;
+    const trailerBlock = item.trailerYoutubeId
+      ? `
+      <figure class="sheet-figure ${isClone ? '' : 'sheet-reveal'}" style="--d: 180ms">
+        <div class="sheet-media-block sheet-video-block">
+          ${
+            isClone
+              ? `<button type="button" class="sheet-trailer-poster" data-jump-trailer="1" aria-label="${L === 'pt' ? 'Assistir trailer' : 'Play trailer'}">
+                   <img src="${item.coverImage}" alt="${item.title} — Trailer" loading="lazy" />
+                   <span class="sheet-play-badge" aria-hidden="true">
+                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                   </span>
+                 </button>`
+              : `<iframe
+                   src="https://www.youtube-nocookie.com/embed/${item.trailerYoutubeId}?rel=0&modestbranding=1"
+                   title="${item.title} — Official Trailer"
+                   loading="lazy"
+                   referrerpolicy="strict-origin-when-cross-origin"
+                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                   allowfullscreen
+                 ></iframe>`
+          }
+          <span class="sheet-gif-tag">${L === 'pt' ? 'TRAILER OFICIAL' : 'OFFICIAL TRAILER'}</span>
+        </div>
+        <figcaption class="sheet-caption">00 · ${L === 'pt' ? 'Trailer oficial de lançamento (YouTube)' : 'Official launch trailer (YouTube)'}</figcaption>
+      </figure>
+    `
+      : '';
+
+    const frames = item.media
+      .map(
+        (m, idx) => `
+      <figure class="sheet-figure ${isClone ? '' : 'sheet-reveal'}" style="--d: ${220 + idx * 55}ms">
+        <div class="sheet-media-block">
+          <img src="${m.src}" alt="${m.alt}" loading="${isClone ? 'eager' : 'lazy'}" />
+          ${m.isGif ? '<span class="sheet-gif-tag">GAMEPLAY</span>' : ''}
+        </div>
+        <figcaption class="sheet-caption">${String(idx + 1).padStart(2, '0')} · ${m.caption[L]}</figcaption>
+      </figure>
+    `
+      )
+      .join('');
+
+    return trailerBlock + frames;
+  }
+
   private render(item: SheetItem): void {
+    this.teardownInfiniteLoop();
+
     const L = this.lang;
     const ringRadius = 11;
     const circumference = 2 * Math.PI * ringRadius;
-    const counter = `${String(this.activeIdx + 1).padStart(2, '0')} / ${String(this.items.length).padStart(2, '0')}`;
+    const idxStr = String(this.activeIdx + 1).padStart(2, '0');
+    const totStr = String(this.items.length).padStart(2, '0');
 
     this.sheetEl.innerHTML = `
       <button id="sheet-close-btn" class="sheet-close-btn" aria-label="Close">
@@ -328,7 +397,7 @@ export class ProjectSheet {
 
       <div id="sheet-scroller" class="sheet-scroller">
         <aside class="sheet-left">
-          <div class="sheet-left-top">
+          <div id="sheet-left-top" class="sheet-left-top">
             <div class="sheet-eyebrow sheet-reveal" style="--d: 80ms">
               ${
                 item.isWip
@@ -428,87 +497,213 @@ export class ProjectSheet {
           </div>
 
           <div class="sheet-left-bottom">
-            <div class="sheet-progress-wrap" aria-label="Scroll progress">
-              <svg width="28" height="28" viewBox="0 0 28 28">
-                <circle cx="14" cy="14" r="${ringRadius}" fill="none" stroke="rgba(0,0,0,0.14)" stroke-width="2"/>
+            <button
+              id="sheet-progress-btn"
+              class="sheet-progress-btn"
+              title="${L === 'pt' ? 'Voltar ao topo da galeria' : 'Reset gallery to top'}"
+              aria-label="${L === 'pt' ? 'Progresso da galeria infinita' : 'Infinite gallery progress'}"
+            >
+              <svg width="30" height="30" viewBox="0 0 28 28">
+                <circle cx="14" cy="14" r="${ringRadius}" fill="none" stroke="rgba(0,0,0,0.13)" stroke-width="2.1"/>
                 <circle
                   id="sheet-progress-ring"
                   cx="14"
                   cy="14"
                   r="${ringRadius}"
                   fill="none"
-                  stroke="#000000"
-                  stroke-width="2"
+                  stroke="#0a0a0a"
+                  stroke-width="2.2"
                   stroke-linecap="round"
                   stroke-dasharray="${circumference}"
                   stroke-dashoffset="${circumference}"
                   transform="rotate(-90 14 14)"
                 />
               </svg>
-            </div>
-            <div class="sheet-nav-mini">
-              <button id="sheet-prev-inline" class="sheet-nav-btn" aria-label="Previous project">←</button>
-              <span class="sheet-counter">${counter}</span>
-              <button id="sheet-next-inline" class="sheet-nav-btn" aria-label="Next project">→</button>
+            </button>
+
+            <!-- High-Craft Tactile Project Switcher Capsule -->
+            <div class="sheet-nav-capsule" role="group" aria-label="Project navigation">
+              <button id="sheet-prev-inline" class="sheet-nav-btn sheet-nav-prev" aria-label="Previous project">
+                <span class="nav-arrow-slot" aria-hidden="true">
+                  <svg class="nav-arrow-a" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                  <svg class="nav-arrow-b" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                </span>
+              </button>
+              <span class="sheet-counter"><strong>${idxStr}</strong><span>/</span>${totStr}</span>
+              <button id="sheet-next-inline" class="sheet-nav-btn sheet-nav-next" aria-label="Next project">
+                <span class="nav-arrow-slot" aria-hidden="true">
+                  <svg class="nav-arrow-a" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  <svg class="nav-arrow-b" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </button>
             </div>
           </div>
         </aside>
 
-        <div class="sheet-right">
-          ${
-            item.trailerYoutubeId
-              ? `
-            <figure class="sheet-figure sheet-reveal" style="--d: 180ms">
-              <div class="sheet-media-block sheet-video-block">
-                <iframe
-                  src="https://www.youtube-nocookie.com/embed/${item.trailerYoutubeId}?rel=0&modestbranding=1"
-                  title="${item.title} — Official Trailer"
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                ></iframe>
-                <span class="sheet-gif-tag">${L === 'pt' ? 'TRAILER OFICIAL' : 'OFFICIAL TRAILER'}</span>
-              </div>
-              <figcaption class="sheet-caption">00 · ${L === 'pt' ? 'Trailer oficial de lançamento (YouTube)' : 'Official launch trailer (YouTube)'}</figcaption>
-            </figure>
-          `
-              : ''
-          }
-          ${item.media
-            .map(
-              (m, idx) => `
-            <figure class="sheet-figure sheet-reveal" style="--d: ${220 + idx * 55}ms">
-              <div class="sheet-media-block">
-                <img src="${m.src}" alt="${m.alt}" loading="lazy" />
-                ${m.isGif ? '<span class="sheet-gif-tag">GAMEPLAY</span>' : ''}
-              </div>
-              <figcaption class="sheet-caption">${String(idx + 1).padStart(2, '0')} · ${m.caption[L]}</figcaption>
-            </figure>
-          `
-            )
-            .join('')}
+        <!-- True Infinite Looping Media Gallery Column -->
+        <div id="sheet-right-viewport" class="sheet-right-viewport">
+          <div id="sheet-right-track" class="sheet-right-track">
+            <div id="sheet-media-set-a" class="sheet-media-set">
+              ${this.buildMediaSetMarkup(item, false)}
+            </div>
+            <div id="sheet-media-set-b" class="sheet-media-set sheet-media-clone" aria-hidden="true">
+              ${this.buildMediaSetMarkup(item, true)}
+            </div>
+          </div>
         </div>
       </div>
     `;
 
-    this.scrollerEl = document.getElementById('sheet-scroller')!;
-    this.scrollerEl.scrollTop = 0;
-
-    const ring = document.getElementById('sheet-progress-ring') as SVGCircleElement | null;
-    const updateRing = () => {
-      if (!ring) return;
-      const maxScroll = this.scrollerEl.scrollHeight - this.scrollerEl.clientHeight;
-      const p = maxScroll > 0 ? Math.min(1, Math.max(0, this.scrollerEl.scrollTop / maxScroll)) : 1;
-      ring.style.strokeDashoffset = String(circumference * (1 - p));
-    };
-    this.scrollerEl.addEventListener('scroll', updateRing, { passive: true });
-    updateRing();
+    this.setupInfiniteRightGallery(circumference);
 
     document.getElementById('sheet-close-btn')?.addEventListener('click', () => this.close());
     document.getElementById('sheet-prev-inline')?.addEventListener('click', () => this.step(-1));
     document.getElementById('sheet-next-inline')?.addEventListener('click', () => this.step(1));
 
     attachMagnetic(this.sheetEl);
+  }
+
+  private setupInfiniteRightGallery(circumference: number): void {
+    const scroller = document.getElementById('sheet-scroller');
+    const leftTop = document.getElementById('sheet-left-top');
+    const viewport = document.getElementById('sheet-right-viewport');
+    const track = document.getElementById('sheet-right-track');
+    const setA = document.getElementById('sheet-media-set-a');
+    const ring = document.getElementById('sheet-progress-ring') as SVGCircleElement | null;
+    const progressBtn = document.getElementById('sheet-progress-btn');
+
+    if (!scroller || !viewport || !track || !setA) return;
+
+    const isMobileStack = () => window.matchMedia('(max-width: 960px)').matches;
+
+    let targetY = 0;
+    let currentY = 0;
+    let loopHeight = 0;
+    let touchLastY = 0;
+    let isTouching = false;
+
+    const measureLoopHeight = () => {
+      const style = window.getComputedStyle(track);
+      const gap = parseFloat(style.rowGap || style.gap || '34') || 34;
+      loopHeight = Math.max(1, setA.offsetHeight + gap);
+    };
+
+    measureLoopHeight();
+    this.loopResizeObs = new ResizeObserver(measureLoopHeight);
+    this.loopResizeObs.observe(setA);
+
+    const onWheel = (e: WheelEvent) => {
+      if (isMobileStack()) return;
+
+      // Allow scrolling inside the left column only if it actually has scrollable overflow in this direction
+      const target = e.target as HTMLElement | null;
+      if (leftTop && target && leftTop.contains(target)) {
+        const maxLeft = leftTop.scrollHeight - leftTop.clientHeight;
+        if (maxLeft > 4) {
+          const canScrollDown = e.deltaY > 0 && leftTop.scrollTop < maxLeft - 1;
+          const canScrollUp = e.deltaY < 0 && leftTop.scrollTop > 1;
+          if (canScrollDown || canScrollUp) {
+            return;
+          }
+        }
+      }
+
+      e.preventDefault();
+      targetY += e.deltaY * 1.05;
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (isMobileStack() || e.touches.length !== 1) return;
+      isTouching = true;
+      touchLastY = e.touches[0].clientY;
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!isTouching || isMobileStack() || e.touches.length !== 1) return;
+      const dy = touchLastY - e.touches[0].clientY;
+      touchLastY = e.touches[0].clientY;
+      targetY += dy * 1.2;
+    };
+
+    const onTouchEnd = () => {
+      isTouching = false;
+    };
+
+    // Clicking the progress ring ("botão da rosca") smoothly resets the infinite lap back to 0%
+    const onProgressClick = () => {
+      soundEngine.playClick();
+      if (isMobileStack()) {
+        scroller.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (loopHeight > 0) {
+        const lapStart = Math.round(currentY / loopHeight) * loopHeight;
+        targetY = lapStart;
+      }
+    };
+
+    // Clicking cloned trailer poster smoothly loops straight back to the interactive trailer iframe at 00
+    const onPosterClick = (e: Event) => {
+      const btn = (e.target as HTMLElement | null)?.closest('[data-jump-trailer]');
+      if (!btn || loopHeight <= 0) return;
+      soundEngine.playClick();
+      const nearestLap = Math.round(currentY / loopHeight) * loopHeight;
+      targetY = nearestLap;
+    };
+
+    scroller.addEventListener('wheel', onWheel, { passive: false });
+    viewport.addEventListener('touchstart', onTouchStart, { passive: true });
+    viewport.addEventListener('touchmove', onTouchMove, { passive: true });
+    viewport.addEventListener('touchend', onTouchEnd, { passive: true });
+    progressBtn?.addEventListener('click', onProgressClick);
+    track.addEventListener('click', onPosterClick);
+
+    const onMobileScroll = () => {
+      if (!isMobileStack() || !ring) return;
+      const maxS = scroller.scrollHeight - scroller.clientHeight;
+      const p = maxS > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / maxS)) : 0;
+      ring.style.strokeDashoffset = String(circumference * (1 - p));
+    };
+    scroller.addEventListener('scroll', onMobileScroll, { passive: true });
+
+    this.cleanupLoopListeners = () => {
+      scroller.removeEventListener('wheel', onWheel);
+      viewport.removeEventListener('touchstart', onTouchStart);
+      viewport.removeEventListener('touchmove', onTouchMove);
+      viewport.removeEventListener('touchend', onTouchEnd);
+      progressBtn?.removeEventListener('click', onProgressClick);
+      track.removeEventListener('click', onPosterClick);
+      scroller.removeEventListener('scroll', onMobileScroll);
+    };
+
+    const tick = () => {
+      this.loopRafId = requestAnimationFrame(tick);
+
+      if (isMobileStack()) {
+        track.style.transform = '';
+        return;
+      }
+
+      if (loopHeight <= 1) {
+        measureLoopHeight();
+      }
+
+      // Smooth buttery inertia
+      currentY += (targetY - currentY) * 0.12;
+      if (Math.abs(targetY - currentY) < 0.05) {
+        currentY = targetY;
+      }
+
+      // Seamless positive modulo wrap: full lap resets wrappedY & progress ring cleanly back to 0!
+      const wrappedY = ((currentY % loopHeight) + loopHeight) % loopHeight;
+      track.style.transform = `translate3d(0, ${-wrappedY.toFixed(2)}px, 0)`;
+
+      if (ring && loopHeight > 1) {
+        const progress = wrappedY / loopHeight; // [0, 1) — resets seamlessly to 0 on every full lap!
+        ring.style.strokeDashoffset = String(circumference * (1 - progress));
+      }
+    };
+
+    this.loopRafId = requestAnimationFrame(tick);
   }
 }

@@ -662,23 +662,23 @@ button {
 .sheet-scroller {
   width: 100%;
   height: 100%;
-  overflow-y: auto;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(28rem, 0.92fr) minmax(0, 1.38fr);
   gap: 4.5rem;
-  padding: 3.6rem 8rem 3.6rem 4.2rem;
+  padding: 0 8rem 0 4.2rem;
   user-select: text;
   touch-action: pan-y;
 }
 
 .sheet-left {
-  position: sticky;
-  top: 0;
-  height: calc(100vh - 11.2rem);
+  height: 100%;
+  padding: 3.6rem 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.8rem;
+  overflow: hidden;
 }
 
 .sheet-left-top {
@@ -1000,53 +1000,197 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 1.6rem;
+  padding-top: 0.6rem;
 }
 
-.sheet-nav-mini {
+/* Interactive Circular Infinite-Loop Progress Ring ("Botão da Rosca") */
+.sheet-progress-btn {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.25s ease;
+}
+
+.sheet-progress-btn:hover {
+  transform: scale(1.12);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.sheet-progress-btn:active {
+  transform: scale(0.94);
+}
+
+/* High-Craft Tactile Project Switcher Capsule */
+.sheet-nav-capsule {
   display: inline-flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: #ebe9e3;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
 .sheet-nav-btn {
-  width: 3rem;
-  height: 3rem;
+  position: relative;
+  overflow: hidden;
+  width: 3.2rem;
+  height: 3.2rem;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.16);
+  background: #ffffff;
   color: #0a0a0a;
-  font-size: 1.3rem;
   display: grid;
   place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
   transition:
     transform 0.38s cubic-bezier(0.22, 1.4, 0.36, 1),
-    background 0.22s ease,
-    color 0.22s ease,
-    border-color 0.22s ease,
+    background 0.24s ease,
+    color 0.24s ease,
     box-shadow 0.28s ease;
 }
 
-.sheet-nav-btn:hover {
-  background: #0a0a0a;
-  border-color: #0a0a0a;
-  color: #fff;
-  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(1.1);
-  box-shadow:
-    -2px 0 10px rgba(255, 45, 117, 0.32),
-    2px 0 10px rgba(0, 232, 200, 0.34);
+.nav-arrow-slot {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  overflow: hidden;
+}
+
+.nav-arrow-slot svg {
+  grid-area: 1 / 1;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.sheet-nav-prev .nav-arrow-b {
+  transform: translateX(130%);
+  opacity: 0;
+}
+
+.sheet-nav-next .nav-arrow-b {
+  transform: translateX(-130%);
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sheet-nav-btn:hover {
+    background: #0a0a0a;
+    color: #fff;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(1.06);
+    box-shadow:
+      -2px 0 12px rgba(255, 45, 117, 0.34),
+      2px 0 12px rgba(0, 232, 200, 0.36);
+  }
+
+  .sheet-nav-prev:hover .nav-arrow-a {
+    transform: translateX(-130%);
+    opacity: 0;
+  }
+
+  .sheet-nav-prev:hover .nav-arrow-b {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .sheet-nav-next:hover .nav-arrow-a {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+
+  .sheet-nav-next:hover .nav-arrow-b {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.sheet-nav-btn:active {
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(0.92);
 }
 
 .sheet-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0 0.9rem;
   font-family: var(--font-mono);
   font-size: 1.05rem;
-  color: #555;
+  font-variant-numeric: tabular-nums;
+  color: #76736c;
 }
 
-.sheet-right {
+.sheet-counter strong {
+  color: #0a0a0a;
+  font-weight: 600;
+}
+
+.sheet-counter span {
+  opacity: 0.45;
+}
+
+/* Infinite Vertical Looping Media Gallery Viewport */
+.sheet-right-viewport {
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.sheet-right-track {
   display: flex;
   flex-direction: column;
   gap: 3.4rem;
-  padding-bottom: 3rem;
+  padding-top: 3.6rem;
+  will-change: transform;
+}
+
+.sheet-media-set {
+  display: flex;
+  flex-direction: column;
+  gap: 3.4rem;
+}
+
+.sheet-trailer-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.sheet-trailer-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-expo), filter 0.35s ease;
+}
+
+.sheet-trailer-poster:hover img {
+  transform: scale(1.03);
+  filter: brightness(0.85);
+}
+
+.sheet-play-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 5.4rem;
+  height: 5.4rem;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.86);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.25s ease;
+}
+
+.sheet-trailer-poster:hover .sheet-play-badge {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #0a0a0a;
 }
 
 .sheet-figure {
@@ -1132,13 +1276,25 @@ button {
 
 @media (max-width: 960px) {
   .sheet-scroller {
+    overflow-y: auto;
     grid-template-columns: 1fr;
     padding: 6.5rem 2.4rem 3rem;
     gap: 3rem;
   }
   .sheet-left {
-    position: relative;
     height: auto;
+    padding: 0;
+    overflow: visible;
+  }
+  .sheet-right-viewport {
+    height: auto;
+    overflow: visible;
+  }
+  .sheet-right-track {
+    padding-top: 0;
+  }
+  .sheet-media-clone {
+    display: none;
   }
   .sheet-peek {
     display: none;
