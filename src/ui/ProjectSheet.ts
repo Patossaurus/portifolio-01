@@ -13,6 +13,7 @@ export interface SheetItem {
   curiosities?: { pt: string[]; en: string[] };
   tags: string[];
   media: { src: string; alt: string; isGif?: boolean }[];
+  trailerYoutubeId?: string;
   itchUrl?: string;
   githubUrl?: string;
   accentColor: string;
@@ -41,6 +42,7 @@ export function shippedToSheet(p: ShippedProject): SheetItem {
     curiosities: p.curiosities,
     tags: [...p.stack.slice(0, 2), p.year, p.price],
     media,
+    trailerYoutubeId: p.trailerYoutubeId,
     itchUrl: p.itchUrl,
     githubUrl: p.githubUrl,
     accentColor: p.accentColor,
@@ -160,6 +162,10 @@ export class ProjectSheet {
     this.activeIdx = -1;
     this.backdrop.classList.remove('is-open');
     this.backdrop.setAttribute('aria-hidden', 'true');
+    // Unmount embedded video iframe cleanly so audio stops immediately on close
+    window.setTimeout(() => {
+      if (this.activeIdx < 0) this.sheetEl.innerHTML = '';
+    }, 360);
     soundEngine.playClick();
     this.onOpenChange(false, prevIdx);
   }
@@ -222,6 +228,11 @@ export class ProjectSheet {
                   ? `<a href="${item.githubUrl}" target="_blank" rel="noopener noreferrer" class="sheet-pill-link" title="Repositório GitHub">GITHUB ↗</a>`
                   : ''
               }
+              ${
+                item.trailerYoutubeId
+                  ? `<a href="https://www.youtube.com/watch?v=${item.trailerYoutubeId}" target="_blank" rel="noopener noreferrer" class="sheet-pill-link" title="Assistir no YouTube">YOUTUBE ↗</a>`
+                  : ''
+              }
               ${item.tags.map((t) => `<span class="sheet-pill">${t}</span>`).join('')}
             </div>
           </div>
@@ -254,6 +265,23 @@ export class ProjectSheet {
         </aside>
 
         <div class="sheet-right">
+          ${
+            item.trailerYoutubeId
+              ? `
+            <figure class="sheet-media-block sheet-video-block">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/${item.trailerYoutubeId}?rel=0&modestbranding=1"
+                title="${item.title} — Official Trailer"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+              <span class="sheet-gif-tag">${L === 'pt' ? 'TRAILER OFICIAL' : 'OFFICIAL TRAILER'}</span>
+            </figure>
+          `
+              : ''
+          }
           ${item.media
             .map(
               (m) => `

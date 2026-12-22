@@ -24,6 +24,7 @@ export interface ShippedProject {
   secondaryImage?: string;
   extraImages?: string[];
   gifPreview?: string;
+  trailerYoutubeId?: string;
   accentColor: string;
   platforms: string;
   languages: LocalizedText;
@@ -112,6 +113,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       './media/hellcome-radio.jpg'
     ],
     gifPreview: './media/hellcome.gif',
+    trailerYoutubeId: 'zLGyrUR9FPY',
     accentColor: '#FF6B1A',
     platforms: 'Windows',
     languages: { pt: 'PT-BR · EN', en: 'EN · PT-BR' },
