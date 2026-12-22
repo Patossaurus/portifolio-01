@@ -6,7 +6,7 @@ import { attachMagnetic } from './magnetic';
 export interface MediaFrame {
   src: string;
   alt: string;
-  caption: { pt: string; en: string };
+  caption?: { pt: string; en: string };
   isGif?: boolean;
 }
 
@@ -15,6 +15,7 @@ export interface SheetItem {
   title: string;
   year: string;
   isWip?: boolean;
+  isStoryboard?: boolean;
   genre: { pt: string; en: string };
   tagline: { pt: string; en: string };
   summary: { pt: string; en: string };
@@ -28,6 +29,7 @@ export interface SheetItem {
   media: MediaFrame[];
   trailerYoutubeId?: string;
   itchUrl?: string;
+  demoUrl?: string;
   githubUrl?: string;
   accentColor: string;
   coverImage: string;
@@ -80,23 +82,36 @@ function captionFromSrc(src: string, title: string, idx: number, isGif?: boolean
 
 export function shippedToSheet(p: ShippedProject): SheetItem {
   const title = formatTitle(p.title);
-  const rawList: { src: string; isGif?: boolean }[] = [{ src: p.coverImage }];
-  if (p.secondaryImage) rawList.push({ src: p.secondaryImage });
-  if (p.extraImages) p.extraImages.forEach((src) => rawList.push({ src }));
-  if (p.gifPreview) rawList.push({ src: p.gifPreview, isGif: true });
+  const isStoryboard = Boolean(p.caseBlocks && p.caseBlocks.length > 0);
 
-  const media: MediaFrame[] = rawList.map((m, idx) => ({
-    src: m.src,
-    alt: `${title} — ${idx + 1}`,
-    caption: captionFromSrc(m.src, title, idx, m.isGif),
-    isGif: m.isGif
-  }));
+  let media: MediaFrame[];
+  if (p.caseBlocks && p.caseBlocks.length > 0) {
+    media = p.caseBlocks.map((b, idx) => ({
+      src: b.src,
+      alt: `${title} — ${idx + 1}`,
+      caption: b.caption,
+      isGif: b.isGif
+    }));
+  } else {
+    const rawList: { src: string; isGif?: boolean }[] = [{ src: p.coverImage }];
+    if (p.secondaryImage) rawList.push({ src: p.secondaryImage });
+    if (p.extraImages) p.extraImages.forEach((src) => rawList.push({ src }));
+    if (p.gifPreview) rawList.push({ src: p.gifPreview, isGif: true });
+
+    media = rawList.map((m, idx) => ({
+      src: m.src,
+      alt: `${title} — ${idx + 1}`,
+      caption: captionFromSrc(m.src, title, idx, m.isGif),
+      isGif: m.isGif
+    }));
+  }
 
   return {
     id: p.id,
     title,
     year: p.year,
     isWip: false,
+    isStoryboard,
     genre: p.genre,
     tagline: p.tagline,
     summary: p.summary,
@@ -110,6 +125,7 @@ export function shippedToSheet(p: ShippedProject): SheetItem {
     media,
     trailerYoutubeId: p.trailerYoutubeId,
     itchUrl: p.itchUrl,
+    demoUrl: p.demoUrl,
     githubUrl: p.githubUrl,
     accentColor: p.accentColor,
     coverImage: p.coverImage
@@ -362,15 +378,30 @@ export class ProjectSheet {
     `
       : '';
 
+    if (item.isStoryboard) {
+      const plates = item.media
+        .map(
+          (m, idx) => `
+        <figure class="storyboard-plate">
+          <img src="${m.src}" alt="${m.alt}" loading="${!isClone && idx < 2 ? 'eager' : 'lazy'}" decoding="async" />
+          ${m.caption ? `<figcaption class="storyboard-note">${m.caption[L]}</figcaption>` : ''}
+        </figure>
+      `
+        )
+        .join('');
+
+      return `${trailerBlock}<div class="storyboard-stack ${isClone ? '' : 'sheet-reveal'}" style="--d: 210ms">${plates}</div>`;
+    }
+
     const frames = item.media
       .map(
         (m, idx) => `
       <figure class="sheet-figure ${isClone ? '' : 'sheet-reveal'}" style="--d: ${220 + idx * 55}ms">
         <div class="sheet-media-block">
-          <img src="${m.src}" alt="${m.alt}" loading="${isClone ? 'eager' : 'lazy'}" />
+          <img src="${m.src}" alt="${m.alt}" loading="${!isClone && idx < 2 ? 'eager' : 'lazy'}" decoding="async" />
           ${m.isGif ? '<span class="sheet-gif-tag">GAMEPLAY</span>' : ''}
         </div>
-        <figcaption class="sheet-caption">${String(idx + 1).padStart(2, '0')} · ${m.caption[L]}</figcaption>
+        ${m.caption ? `<figcaption class="sheet-caption">${String(idx + 1).padStart(2, '0')} · ${m.caption[L]}</figcaption>` : ''}
       </figure>
     `
       )
@@ -460,12 +491,23 @@ export class ProjectSheet {
 
             <div class="sheet-actions-row sheet-reveal" style="--d: 360ms">
               ${
-                item.itchUrl
-                  ? `<a href="${item.itchUrl}" target="_blank" rel="noopener noreferrer" class="sheet-primary-cta" title="Jogar / Ver no itch.io">
-                      <span class="btn-prism-text">${L === 'pt' ? 'VER NO ITCH.IO' : 'VIEW ON ITCH.IO'}</span>
+                item.demoUrl
+                  ? `<a href="${item.demoUrl}" target="_blank" rel="noopener noreferrer" class="sheet-primary-cta" title="${L === 'pt' ? 'Jogar demo grátis no navegador' : 'Play free demo in browser'}">
+                      <span class="btn-prism-text">${L === 'pt' ? 'DEMO GRÁTIS' : 'PLAY FREE DEMO'}</span>
                       <span class="btn-arrow-slot" aria-hidden="true">
                         <svg class="arrow-a" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
                         <svg class="arrow-b" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                      </span>
+                    </a>`
+                  : ''
+              }
+              ${
+                item.itchUrl
+                  ? `<a href="${item.itchUrl}" target="_blank" rel="noopener noreferrer" class="${item.demoUrl ? 'sheet-pill-link' : 'sheet-primary-cta'}" title="Jogar / Ver no itch.io">
+                      <span class="btn-prism-text">${item.demoUrl ? 'ITCH.IO' : L === 'pt' ? 'VER NO ITCH.IO' : 'VIEW ON ITCH.IO'}</span>
+                      <span class="btn-arrow-slot" aria-hidden="true">
+                        <svg class="arrow-a" width="${item.demoUrl ? '11' : '13'}" height="${item.demoUrl ? '11' : '13'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                        <svg class="arrow-b" width="${item.demoUrl ? '11' : '13'}" height="${item.demoUrl ? '11' : '13'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
                       </span>
                     </a>`
                   : ''

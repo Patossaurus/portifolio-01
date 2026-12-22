@@ -7,6 +7,12 @@ export interface LocalizedText {
   en: string;
 }
 
+export interface CaseBlock {
+  src: string;
+  caption?: LocalizedText;
+  isGif?: boolean;
+}
+
 export interface ShippedProject {
   id: string;
   index: string;
@@ -23,6 +29,7 @@ export interface ShippedProject {
   coverImage: string;
   secondaryImage?: string;
   extraImages?: string[];
+  caseBlocks?: CaseBlock[];
   gifPreview?: string;
   trailerYoutubeId?: string;
   accentColor: string;
@@ -32,6 +39,7 @@ export interface ShippedProject {
   stack: string[];
   githubUrl: string;
   itchUrl: string;
+  demoUrl?: string;
   demoBadge?: LocalizedText;
   duckHint?: LocalizedText;
 }
@@ -79,21 +87,21 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       en: 'Every monster is welcome. Not every guest is a monster.'
     },
     summary: {
-      pt: 'Você assume o balcão do único hotel da Transilvânia exclusivo para criaturas da noite. Vampiros, lobisomens, múmias e bruxas pagam em dia — o problema são os impostores, que copiam o rosto de um hóspede real e esperam educadamente você entregar a chave. Consulte o terminal, teste itens de balcão, folheie o bestiário e decida antes que o pavio da bomba acabe.',
-      en: 'Run the front desk of Transylvania’s only hotel exclusively for creatures of the night. Vampires, werewolves, mummies, and witches pay on time—the trouble is the impostors copying real guests’ faces and politely waiting for a room key. Query the vintage terminal, test desk gadgets, check the bestiary, and decide before the bomb fuse burns out.'
+      pt: 'Você assume a recepção do único hotel da Transilvânia que só recebe criaturas da noite. Vampiros, lobisomens, múmias e bruxas pagam em dia — o problema são os hóspedes que copiaram o rosto de alguém. Este case abre o caderno completo do jogo: a primeira versão que ficou séria demais, o teste de estilo com quatro vampiros, caricaturas, a recepção em 3D e a interface que mora em cima do balcão.',
+      en: 'You run the front desk of Transylvania’s only hotel exclusively for creatures of the night. Some guests are not monsters—they copied a real guest’s face. This case opens the complete making-of sketchbook: the overly serious first prototype, the four-vampire style test, caricatures, the 3D front desk, diegetic counter UI, and launch trailer.'
     },
     uxHighlight: {
-      pt: 'Zero tutoriais invasivos: o jogador aprende pelo gesto físico — tirar a chave certa do quadro de caixões, entregar na mão da criatura e bater no botão verde ou vermelho sob a pressão do pavio queimando.',
-      en: 'Zero intrusive tutorials: players learn through physical gesture—pulling the right coffin-tagged key off the pegboard, placing it in the guest’s hand, and slamming green or red while the bomb fuse ticks down.'
+      pt: 'Interface que mora em cima do balcão: zero tutoriais invasivos — o jogador aprende pelo gesto físico de consultar o terminal CRT, inspecionar anomalias com a lupa, tirar a chave certa do quadro de caixões e decidir sob a pressão do pavio queimando.',
+      en: 'An interface that lives physically on the counter: zero intrusive tutorials—players learn by querying the CRT terminal, inspecting tells with the magnifying glass, pulling the right coffin key, and deciding before the bomb fuse burns down.'
     },
     curiosities: {
       pt: [
-        '10 noites de contrato, mercador misterioso a cada duas noites e modo Turno Infinito para sobreviventes.',
+        'Making-of completo: rascunhos de caderno, protótipo descartado, teste de estilo com 4 vampiros, elenco, anomalias e recepção 3D.',
         'Rádio 56.3 (Rádio Saudade): 6 faixas autorais de valsa, bolero e tango lançadas gratuitamente em WAV.',
         '🦆 Easter egg clássico: o patinho amarelo sem nome vigia o balcão em cima do monitor esquerdo.'
       ],
       en: [
-        '10 contract nights, a shady merchant every other night, plus Endless Shift for survivors.',
+        'Full making-of breakdown: sketchbook pages, scrapped first prototype, 4-vampire style test, cast, anomalies, and 3D front desk.',
         'Station 56.3 (Rádio Saudade): 6 original old-time radio waltz, bolero & tango tracks released free in WAV.',
         '🦆 Signature easter egg: the unnamed yellow rubber duck watches over the desk atop the left monitor.'
       ]
@@ -103,25 +111,163 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       { label: { pt: 'Interface', en: 'UI Paradigm' }, value: 'Terminal CRT + Bestiário' },
       { label: { pt: 'Easter Egg', en: 'Signature' }, value: '🦆 Patinho no Monitor' }
     ],
-    coverImage: './media/hellcome-trailer.jpg',
-    secondaryImage: './media/hellcome-compartilhar.jpg',
-    extraImages: [
-      './media/hellcome-computador.jpg',
-      './media/hellcome-loja.jpg',
-      './media/hellcome-libera.jpg',
-      './media/hellcome-lupa.jpg',
-      './media/hellcome-radio.jpg'
+    coverImage: './media/cases/hellcome/01-abertura.jpg',
+    caseBlocks: [
+      { src: './media/cases/hellcome/01-abertura.jpg' },
+      { src: './media/cases/hellcome/02-resumo.jpg' },
+      {
+        src: './media/cases/hellcome/04-chegada.gif',
+        isGif: true,
+        caption: {
+          pt: 'Todo hóspede toca o sino e se apresenta no balcão.',
+          en: 'Every guest rings the bell and introduces themselves.'
+        }
+      },
+      { src: './media/cases/hellcome/05-prototipo.jpg' },
+      { src: './media/cases/hellcome/06-vampiro.jpg' },
+      { src: './media/cases/hellcome/07-estilos.jpg' },
+      { src: './media/cases/hellcome/08-do-traco-ao-jogo.gif', isGif: true },
+      { src: './media/cases/hellcome/09-elenco.jpg' },
+      { src: './media/cases/hellcome/10-caricaturas.jpg' },
+      { src: './media/cases/hellcome/11-anomalias.jpg' },
+      {
+        src: './media/cases/hellcome/12-lupa.gif',
+        isGif: true,
+        caption: {
+          pt: 'A lupa revela o que o rosto tenta esconder.',
+          en: 'The magnifying glass shows what the face hides.'
+        }
+      },
+      { src: './media/cases/hellcome/13-boneca.jpg' },
+      { src: './media/cases/hellcome/14-recepcao.jpg' },
+      { src: './media/cases/hellcome/15-recepcao.jpg' },
+      { src: './media/cases/hellcome/16-recepcao-viva.gif', isGif: true },
+      { src: './media/cases/hellcome/17-itens.jpg' },
+      { src: './media/cases/hellcome/18-ciclo.jpg' },
+      {
+        src: './media/cases/hellcome/19-ataque.gif',
+        isGif: true,
+        caption: {
+          pt: 'Recusou o hóspede errado: espere o vermelho e atire.',
+          en: 'You turned away the wrong one. Wait for the red, then shoot.'
+        }
+      },
+      { src: './media/cases/hellcome/20-interface.jpg' },
+      {
+        src: './media/cases/hellcome/21-mercador.gif',
+        isGif: true,
+        caption: {
+          pt: 'Noite sim, noite não, alguém abre uma maleta sobre o balcão.',
+          en: 'Every other night, someone opens a suitcase on the counter.'
+        }
+      },
+      { src: './media/cases/hellcome/22-trailer.jpg' },
+      { src: './media/cases/hellcome/23-galeria.jpg' },
+      { src: './media/cases/hellcome/24-final.jpg' }
     ],
-    gifPreview: './media/hellcome.gif',
     trailerYoutubeId: 'zLGyrUR9FPY',
     accentColor: '#FF6B1A',
     platforms: 'Windows',
     languages: { pt: 'PT-BR · EN', en: 'EN · PT-BR' },
-    price: '$2.75',
-    stack: ['Unity 6', 'C#', 'CRT UI', 'Sound Design'],
+    price: '$5',
+    stack: ['Unity', 'Blender', 'Game UI', 'Character Design'],
     githubUrl: 'https://github.com/Patossaurus/hellcome-to-transylvania-jogo',
     itchUrl: 'https://patossaur.itch.io/hellcome-to-transylvania',
     duckHint: { pt: '🦆 Patinho vigiando em cima do monitor esquerdo', en: '🦆 Rubber duck perched on the left monitor' }
+  },
+  {
+    id: 'hatch-haggler',
+    index: '02',
+    title: 'THE HATCH & THE HAGGLER',
+    year: '2026',
+    status: 'shipped',
+    category: 'diegetic',
+    genre: { pt: 'Dungeon Crawler Roguelite · Art, UI & Process', en: 'Indie Dungeon Crawler · Art, UI & Process' },
+    tagline: {
+      pt: 'O mercador do Hellcome mudou de emprego. Agora ele tem loja própria, balcão e um alçapão no chão.',
+      en: 'A dungeon crawler that starts at the counter. The merchant from Hellcome now has his own shop—and a hatch in the floor.'
+    },
+    summary: {
+      pt: 'Um dungeon crawler roguelite que começa do lado do cliente no balcão do mercador. Escolha seu herói, arrume o que couber na mochila e desça pelo alçapão com uma tocha na mão. Este case abre o caderno completo: os seis testes de logo, os heróis em caricatura, a mesma adaga em quatro versões, as masmorras em 3D, a UI de combate em anel e até as artes que foram para a lixeira.',
+      en: 'A dungeon crawler roguelite that starts at the counter. Pick a hero, pack everything you can carry, and drop down the hatch torch in hand. This case opens the full making-of sketchbook: six logo tests, hero caricatures, four versions of the same dagger, 3D dungeons, ring-combat UI, and the art that ended up in the bin.'
+    },
+    uxHighlight: {
+      pt: 'Economia diegética + combate tátil em anel: acerte o branco, desvie do vermelho e mantenha o combo vivo enquanto tudo o que você vê sobre o balcão precisa caber fisicamente na sua mochila.',
+      en: 'Diegetic counter economy + tactile ring combat: hit the white, dodge the red, keep the combo alive, and physically pack everything you buy straight into your bag.'
+    },
+    curiosities: {
+      pt: [
+        'Demo gratuita jogável direto no navegador cobrindo os três primeiros andares (e jogo completo em desenvolvimento para Windows e macOS).',
+        'Making-of transparente: 6 estudos de logo, 4 ranks de itens, arenas em 3D e uma seção inteira com artes descartadas (incluindo a cavaleira com uma mão a mais).',
+        'Spin-off direto do mercador misterioso de Hellcome to Transylvania.'
+      ],
+      en: [
+        'Free playable browser demo covering the first three floors (plus full game in development for Windows & macOS with free updates).',
+        'Transparent making-of: 6 logo studies, 4 item rank tiers, 3D arenas, and an entire bin section of scrapped art (including the knight with an extra hand).',
+        'Direct spin-off starring the shady suitcase merchant from Hellcome to Transylvania.'
+      ]
+    },
+    uxMetrics: [
+      { label: { pt: 'Demo', en: 'Demo' }, value: 'Grátis no Navegador' },
+      { label: { pt: 'Combate', en: 'Combat' }, value: 'Anel de Timing' },
+      { label: { pt: 'Making-Of', en: 'Process' }, value: '23 Blocos de Processo' }
+    ],
+    coverImage: './media/cases/hatch/01-abertura.jpg',
+    caseBlocks: [
+      { src: './media/cases/hatch/01-abertura.jpg' },
+      { src: './media/cases/hatch/02-resumo.jpg' },
+      {
+        src: './media/cases/hatch/03-masmorra.gif',
+        isGif: true,
+        caption: {
+          pt: 'Alçapão abaixo, tocha na mão.',
+          en: 'Down the hatch, torch in hand.'
+        }
+      },
+      { src: './media/cases/hatch/04-origem.jpg' },
+      { src: './media/cases/hatch/05-mercador.jpg' },
+      { src: './media/cases/hatch/06-logo.jpg' },
+      { src: './media/cases/hatch/07-do-traco-ao-jogo.gif', isGif: true },
+      { src: './media/cases/hatch/08-herois.jpg' },
+      { src: './media/cases/hatch/09-caricaturas.jpg' },
+      { src: './media/cases/hatch/10-ranks.jpg' },
+      {
+        src: './media/cases/hatch/11-anel.gif',
+        isGif: true,
+        caption: {
+          pt: 'Acerte o branco, desvie do vermelho e mantenha o combo vivo.',
+          en: 'Hit the white, dodge the red, keep the combo going.'
+        }
+      },
+      { src: './media/cases/hatch/12-anel.jpg' },
+      { src: './media/cases/hatch/13-itens.jpg' },
+      { src: './media/cases/hatch/14-lugares.jpg' },
+      { src: './media/cases/hatch/15-arenas.jpg' },
+      { src: './media/cases/hatch/16-monstros.jpg' },
+      { src: './media/cases/hatch/17-loja-viva.gif', isGif: true },
+      { src: './media/cases/hatch/18-ciclo.jpg' },
+      {
+        src: './media/cases/hatch/19-bau.gif',
+        isGif: true,
+        caption: {
+          pt: 'Tudo o que você vê aqui, você precisa carregar.',
+          en: 'Everything you see here, you have to carry.'
+        }
+      },
+      { src: './media/cases/hatch/20-interface.jpg' },
+      { src: './media/cases/hatch/21-lixeira.jpg' },
+      { src: './media/cases/hatch/22-galeria.jpg' },
+      { src: './media/cases/hatch/23-final.jpg' }
+    ],
+    accentColor: '#FFC83D',
+    platforms: 'Web Demo · Windows · macOS',
+    languages: { pt: 'PT-BR · EN', en: 'EN · PT-BR' },
+    price: 'Demo Grátis · $5',
+    stack: ['Unity', 'Blender', 'Game UI', 'Dungeon Crawler'],
+    githubUrl: 'https://github.com/Patossaurus/the-hatch-and-the-haggler-jogo',
+    itchUrl: 'https://patossaur.itch.io/the-hatch-and-the-haggler',
+    demoUrl: 'https://patossaur.itch.io/the-hatch-and-the-haggler-demo',
+    demoBadge: { pt: 'DEMO NO NAVEGADOR', en: 'BROWSER DEMO' }
   },
   {
     id: 'night-ward',
@@ -494,44 +640,6 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
 ];
 
 export const WORKBENCH_PROJECTS: WorkbenchProject[] = [
-  {
-    id: 'hatch-haggler',
-    code: 'EM PRODUÇÃO · v0.1',
-    title: 'THE HATCH & THE HAGGLER',
-    status: { pt: 'EM PRODUÇÃO · 7/10 CHEFES', en: 'IN DEVELOPMENT · 7/10 BOSSES' },
-    genre: { pt: 'Dungeon Crawler CRT · Primeira Pessoa', en: 'First-Person CRT Dungeon Crawler' },
-    pitch: {
-      pt: 'Um dungeon crawler roguelite que começa do lado do cliente no balcão do mercador. Escolha seu herói no espelho da loja, encaixe o que couber na mochila, pechinche e desça o alçapão no piso da loja: dez masmorras em primeira pessoa com um anel de combate por timing que pune qualquer vacilo. Quando você cai, o Zé te arrasta de volta — e o mercador cobra pelo resgate.',
-      en: 'A first-person CRT roguelite that starts on the customer’s side of the merchant’s counter. Pick a hero in the shop mirror, pack what fits in the bag, haggle, and descend the hatch in the shop floor: ten dungeons with a timing-based combat ring that punishes mistakes. When you fall, Zé drags you back up—and the merchant charges for the rescue.'
-    },
-    uxHighlight: {
-      pt: 'Economia diegética + combate tátil em anel: a transição entre o balcão aconchegante do mercador e o mergulho claustrofóbico nas tochas cria tensão pura sem telas de menu burocráticas.',
-      en: 'Diegetic shop economy + tactile ring combat: seamless transition between the warm merchant counter and torchlit first-person dungeon delves.'
-    },
-    curiosities: {
-      pt: [
-        'Protótipo, balcão, descida e anel de combate já concluídos; 7 de 10 chefes implementados e em fase de balanceamento.',
-        'Na pilha de ideias do roadmap: mais mímicos, um gato na loja e a górgona trapaceando no anel.',
-        'Construído em Unity 6 com estética CRT em primeira pessoa.'
-      ],
-      en: [
-        'Prototype, counter, descent, and combat ring complete; 7 of 10 bosses built and currently in balance tuning.',
-        'On the hand-sketched idea pile: more mimics, a cat in the shop, and the gorgon cheating on the ring.',
-        'Built in Unity 6 with a moody first-person CRT aesthetic.'
-      ]
-    },
-    coverImage: './media/hatch-haggler.jpg',
-    extraImages: [
-      './media/hatch-mirror.jpg',
-      './media/hatch-backpack.jpg',
-      './media/hatch-torch.jpg',
-      './media/hatch-roadmap.png'
-    ],
-    gif: './media/hatch-haggler.gif',
-    accent: '#FFC83D',
-    stack: ['Unity 6', 'First-Person CRT', 'Ring Combat', 'WIP'],
-    repoUrl: 'https://github.com/Patossaurus/the-hatch-and-the-haggler-jogo'
-  },
   {
     id: 'lighthouse',
     code: 'EM PRODUÇÃO · PROTÓTIPO',
