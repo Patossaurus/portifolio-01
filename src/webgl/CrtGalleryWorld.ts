@@ -311,11 +311,12 @@ export class CrtGalleryWorld {
       flatShading: true
     });
 
+    // 2 glossy black ducks + 2 golden yellow ducks balanced around the gravitational-lens ring
     const configs = [
-      { pos: new THREE.Vector3(0.05, 1.38, 0.2), scale: 0.62, gold: false },
-      { pos: new THREE.Vector3(-0.98, -0.58, 0.35), scale: 0.68, gold: false },
-      { pos: new THREE.Vector3(0.75, -1.18, 0.45), scale: 0.64, gold: false },
-      { pos: new THREE.Vector3(-0.22, -1.25, 0.15), scale: 0.56, gold: true }
+      { pos: new THREE.Vector3(0.15, 1.38, 0.22), scale: 0.62, gold: true },
+      { pos: new THREE.Vector3(-1.05, -0.52, 0.35), scale: 0.68, gold: false },
+      { pos: new THREE.Vector3(0.92, -0.88, 0.42), scale: 0.64, gold: true },
+      { pos: new THREE.Vector3(-0.25, -1.32, 0.18), scale: 0.58, gold: false }
     ];
 
     configs.forEach((cfg, idx) => {
