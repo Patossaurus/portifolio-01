@@ -82,18 +82,5 @@ export function createGoldenDuck(): THREE.Group {
   rightEye.position.set(0.34, 0.29, -0.12);
   duck.add(rightEye);
 
-  // Subtle holographic halo ring around duck
-  const halo = new THREE.Mesh(
-    new THREE.TorusGeometry(0.55, 0.008, 8, 48),
-    new THREE.MeshBasicMaterial({
-      color: '#FFC83D',
-      transparent: true,
-      opacity: 0.45
-    })
-  );
-  halo.rotation.x = Math.PI / 2;
-  halo.position.y = -0.14;
-  duck.add(halo);
-
   return duck;
 }
