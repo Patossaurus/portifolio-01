@@ -62,11 +62,12 @@ export class CrtGalleryWorld {
   private floorMat!: THREE.ShaderMaterial;
   private cards: CarouselCard[] = [];
   private totalTrackWidth = 0;
-  private readonly cardGap = 0.14; // Tight sleek Jesper Landberg inter-card spacing
+  private readonly cardGap = 0.13; // Exact tight Jesper Landberg inter-card spacing
 
-  // Infinite Horizontal Virtual Scroll & Free Smooth Inertia (exact Jesper physics)
-  private scrollTarget = 0;
-  private scrollCurrent = 0;
+  // Infinite Horizontal Virtual Scroll & Free Smooth Inertia
+  // Initial offset places CH 01 right on the bold left-center convex crest & CH 02 in the concave valley!
+  private scrollTarget = 1.12;
+  private scrollCurrent = 1.12;
   private velocity = 0;
   private isDragging = false;
   private dragStartX = 0;
@@ -133,8 +134,8 @@ export class CrtGalleryWorld {
     this.renderer.autoClear = false;
 
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(40, this.width / this.height, 0.1, 100);
-    this.camera.position.set(0, 0.12, 5.2);
+    this.camera = new THREE.PerspectiveCamera(42, this.width / this.height, 0.1, 100);
+    this.camera.position.set(0, 0.08, 5.75);
     this.camera.lookAt(0, -0.02, 0);
 
     // Offscreen FBO for real-time gravitational-lens vortex post-processing
@@ -276,7 +277,7 @@ export class CrtGalleryWorld {
     });
 
     const floor = new THREE.Mesh(geo, this.floorMat);
-    floor.position.set(0, -1.24, -1.5);
+    floor.position.set(0, -1.16, -1.4);
     this.scene.add(floor);
   }
 
@@ -346,9 +347,9 @@ export class CrtGalleryWorld {
   }
 
   private buildCarousel(items: SheetItem[]): void {
-    // Sleek Jesper-scale horizontal CRT cards (~48% viewport height, clean 16:10 widescreen framing)
-    const cardHeight = 1.92;
-    const cardWidths = items.map(() => 3.10);
+    // Exact Jesper Landberg card scale (~45-50% viewport height with full-bleed widescreen proportions)
+    const cardHeight = 1.88;
+    const cardWidths = items.map((_, idx) => (idx % 3 === 1 ? 2.92 : 3.06));
 
     let cursor = 0;
     const offsets: number[] = [];
@@ -394,7 +395,7 @@ export class CrtGalleryWorld {
           uScroll: { value: 0 },
           uExpand: { value: 0 },
           uOpacity: { value: 1 },
-          uAccent: { value: new THREE.Color(item.accentColor) }
+          uSize: { value: new THREE.Vector2(cardW, cardHeight) }
         }
       });
 
@@ -434,7 +435,7 @@ export class CrtGalleryWorld {
   }
 
   private redrawCardCanvas(card: CarouselCard): void {
-    const { ctx, canvas, item, index, image } = card;
+    const { ctx, canvas, item, image } = card;
     const W = canvas.width;
     const H = canvas.height;
 
@@ -458,62 +459,56 @@ export class CrtGalleryWorld {
       ctx.drawImage(image, dx, dy, dw, dh);
     }
 
-    // Refined top & bottom gradient scrims
-    const topGrad = ctx.createLinearGradient(0, 0, 0, 96);
-    topGrad.addColorStop(0, 'rgba(0, 0, 0, 0.54)');
-    topGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = topGrad;
-    ctx.fillRect(0, 0, W, 96);
-
-    const botGrad = ctx.createLinearGradient(0, H - 165, 0, H);
+    // Subtle bottom gradient scrim ONLY (clean frameless Jesper card — no top bar, no CH 01 OSD)
+    const botGrad = ctx.createLinearGradient(0, H - 150, 0, H);
     botGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    botGrad.addColorStop(0.55, 'rgba(0, 0, 0, 0.58)');
-    botGrad.addColorStop(1, 'rgba(0, 0, 0, 0.88)');
+    botGrad.addColorStop(0.58, 'rgba(0, 0, 0, 0.42)');
+    botGrad.addColorStop(1, 'rgba(0, 0, 0, 0.78)');
     ctx.fillStyle = botGrad;
-    ctx.fillRect(0, H - 165, W, 165);
+    ctx.fillRect(0, H - 150, W, 150);
 
-    // Top-left subtle CRT Channel OSD
-    const chLabel = `CH ${String(index + 1).padStart(2, '0')}`;
-    ctx.font = '500 19px "JetBrains Mono", monospace';
-    ctx.fillStyle = 'rgba(243, 234, 211, 0.82)';
-    ctx.textAlign = 'left';
-    ctx.fillText(chLabel, 36, 46);
-
-    // Top-right amber badge for WIP projects
+    // Subtle WIP pill only for in-development workbench projects
     if (item.isWip) {
-      ctx.textAlign = 'right';
-      ctx.font = '600 17px "JetBrains Mono", monospace';
+      const label = this.lang === 'pt' ? 'EM PRODUÇÃO' : 'IN DEVELOPMENT';
+      ctx.font = '600 15px "JetBrains Mono", monospace';
+      const tw = ctx.measureText(label).width;
+      const pw = tw + 26;
+      const ph = 30;
+      const px = W - pw - 24;
+      const py = 22;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.62)';
+      ctx.beginPath();
+      ctx.roundRect(px, py, pw, ph, 15);
+      ctx.fill();
       ctx.fillStyle = '#FFC83D';
-      ctx.fillText(this.lang === 'pt' ? '● EM PRODUÇÃO' : '● IN DEVELOPMENT', W - 36, 46);
+      ctx.textAlign = 'center';
+      ctx.fillText(label, px + pw / 2, py + 20);
     }
 
-    // Bottom-left crisp project title (bends organically with the 3D ribbon just like Jesper!)
+    // Bottom-left crisp white project title (exact Jesper Landberg placement & weight)
     ctx.textAlign = 'left';
-    ctx.font = '600 34px "Space Grotesk", sans-serif';
+    ctx.font = '500 33px "Space Grotesk", sans-serif';
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillText(item.title, 36, H - 36, W - 140);
+    ctx.fillText(item.title, 30, H - 30, W - 125);
 
-    // Bottom-right circular arrow button (Jesper signature black circle + white arrow)
-    const bx = W - 48;
-    const by = H - 46;
+    // Bottom-right solid pure-black circle + crisp white arrow (exact match to Jesper reference)
+    const bx = W - 40;
+    const by = H - 38;
     ctx.beginPath();
-    ctx.arc(bx, by, 21, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(8, 8, 10, 0.92)';
+    ctx.arc(bx, by, 20, 0, Math.PI * 2);
+    ctx.fillStyle = '#050505';
     ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-    ctx.stroke();
 
     ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 2.4;
+    ctx.lineWidth = 2.2;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.moveTo(bx - 6, by);
-    ctx.lineTo(bx + 6, by);
-    ctx.moveTo(bx + 1.5, by - 4.5);
-    ctx.lineTo(bx + 6, by);
-    ctx.lineTo(bx + 1.5, by + 4.5);
+    ctx.moveTo(bx - 5.5, by);
+    ctx.lineTo(bx + 5.5, by);
+    ctx.moveTo(bx + 1.2, by - 4.2);
+    ctx.lineTo(bx + 5.5, by);
+    ctx.lineTo(bx + 1.2, by + 4.2);
     ctx.stroke();
 
     card.texture.needsUpdate = true;
@@ -667,10 +662,10 @@ export class CrtGalleryWorld {
       this.degaussValue *= 0.89;
     }
 
-    // Rock-solid editorial camera (zero distracting mouse-move jitter at rest, exact Jesper feel)
-    const camZ = this.width < 900 ? 6.8 : 5.15;
+    // Rock-solid editorial camera matching Jesper Landberg framing (~3.2 cards across viewport)
+    const camZ = this.width < 900 ? 7.4 : 5.75;
     this.camera.position.x = 0;
-    this.camera.position.y = 0.08;
+    this.camera.position.y = 0.06;
     this.camera.position.z = THREE.MathUtils.lerp(this.camera.position.z, camZ, 0.08);
     this.camera.lookAt(0, -0.02, 0);
 

@@ -1,5 +1,5 @@
 // ============================================================================
-// PORTIFOLIO-02 · JESPER LANDBERG EXACT 3D RIBBON SCROLL × BLACK CRT MONITORS
+// PORTIFOLIO-02 · EXACT JESPER LANDBERG RIBBON CURVATURE & FRAMELESS CARDS
 // ============================================================================
 
 export const floorVertexShader = /* glsl */ `
@@ -25,26 +25,25 @@ export const floorFragmentShader = /* glsl */ `
   varying vec2 vUv;
 
   void main() {
-    // Scroll-coupled infinite perspective wireframe grid floor (Jesper signature)
-    vec2 coord = vec2(vWorldPos.x * 0.72 + uScrollX * 0.72, vWorldPos.z * 0.72);
+    // Crisp architectural perspective wireframe grid floor matching jesperlandberg.com
+    vec2 coord = vec2(vWorldPos.x * 0.78 + uScrollX * 0.78, vWorldPos.z * 0.78);
     vec2 grid = abs(fract(coord - 0.5) - 0.5) / max(fwidth(coord), vec2(0.0005));
     float line = 1.0 - min(min(grid.x, grid.y), 1.0);
 
-    // Distance horizon fade into pure #000000
-    float dist = length(vec2(vWorldPos.x * 0.48, vWorldPos.z + 1.4));
-    float fog = exp(-dist * 0.24);
+    // Smooth radial & horizon fade into pure #000000
+    float dist = length(vec2(vWorldPos.x * 0.38, vWorldPos.z + 0.8));
+    float fog = exp(-dist * 0.25);
 
-    // Soft ambient glow cast onto the grid lines directly beneath the floating screens
-    float bandZ = exp(-pow((vWorldPos.z + 0.35) * 0.65, 2.0));
-    float bandX = exp(-pow(vWorldPos.x * 0.24, 2.0));
+    // Subtle ambient reflection tint directly beneath the cards
+    float bandZ = exp(-pow((vWorldPos.z + 0.45) * 0.62, 2.0));
+    float bandX = exp(-pow(vWorldPos.x * 0.22, 2.0));
     float glow = bandZ * bandX;
 
-    vec3 reflection = mix(uAccentA, uAccentB, smoothstep(-3.0, 3.0, vWorldPos.x)) * glow * 0.16;
-    vec3 gridCol = vec3(0.24, 0.25, 0.27) * line * 0.58;
-    gridCol += mix(uAccentA, uAccentB, smoothstep(-2.5, 2.5, vWorldPos.x)) * line * glow * 0.38;
+    vec3 gridCol = vec3(0.32, 0.33, 0.35) * line * 0.78;
+    gridCol += mix(uAccentA, uAccentB, smoothstep(-3.0, 3.0, vWorldPos.x)) * line * glow * 0.22;
 
-    vec3 col = (gridCol + reflection) * fog * (1.0 - uVortex * 0.35);
-    float alpha = clamp((line * 0.72 + glow * 0.26) * fog, 0.0, 1.0);
+    vec3 col = gridCol * fog * (1.0 - uVortex * 0.35);
+    float alpha = clamp(line * 0.82 * fog, 0.0, 1.0);
 
     if (alpha < 0.004) discard;
     gl_FragColor = vec4(col, alpha);
@@ -52,8 +51,8 @@ export const floorFragmentShader = /* glsl */ `
 `;
 
 // ============================================================================
-// JESPER LANDBERG CONTINUOUS 3D SILK-RIBBON VERTEX SHADER + BLACK CRT MONITOR
-// Analytical surface normals via finite differences for true specular crests
+// EXACT JESPER LANDBERG 3D S-WAVE RIBBON VERTEX SHADER (WITH HEALTHY LIMITER)
+// Pronounced sculptural S-wave even at rest + smooth tanh-capped scroll flex
 // ============================================================================
 
 export const crtCardVertexShader = /* glsl */ `
@@ -66,78 +65,64 @@ export const crtCardVertexShader = /* glsl */ `
   varying vec2 vUv;
   varying vec3 vNormal;
   varying vec3 vViewPos;
-  varying float vCrest;
+  varying float vDepth;
 
-  // Continuous world-space 3D ribbon + helical twist deformation matching jesperlandberg.com
-  // Input: p = (worldX, localY, localZ)
+  // Smooth hyperbolic tangent soft-limiter: mathematically guarantees distortion NEVER explodes
+  float softCap(float x) {
+    float e2 = exp(clamp(2.0 * x, -12.0, 12.0));
+    return (e2 - 1.0) / (e2 + 1.0);
+  }
+
   vec3 deformRibbon(vec3 p) {
     float wx = p.x;
     float ly = p.y;
     float lz = p.z;
 
-    // Flatten smoothly to 0 when the card expands into the Case Study sheet
-    float ribbonMask = 1.0 - uExpand;
+    // Flatten smoothly to 0 when a card expands into the Case Study sheet
+    float mask = 1.0 - uExpand;
 
-    float vSigned = clamp(uVelocity, -2.6, 2.6);
-    float vMag = abs(vSigned);
-    // Smooth nonlinear boost so light drags feel supple and fast wheel bursts create full dramatic silk waves
-    float vEnergy = pow(min(vMag * 0.85, 1.65), 1.15);
+    // Healthy bounded velocity envelope strictly in (-1.0, +1.0) regardless of scroll speed!
+    float vCap = softCap(uVelocity * 0.42);
+    float vMag = abs(vCap);
 
-    // Phase travels continuously with scroll so waves flow organically across card seams
-    float phase = uScroll * 0.36;
+    // 1. SIGNATURE RESTING S-WAVE (identical to jesperlandberg.com reference screenshot!)
+    // Bold convex crest on left-center (wx ~ -1.1), graceful concave valley on right-center (wx ~ +2.3)
+    float restWaveZ = sin(wx * 0.90 + 2.55) * 0.64;
 
-    // 1. Subtle resting S-wave (never rigid/flat even at rest, exactly like Jesper's homepage)
-    float restZ = sin(wx * 0.68 + 0.85) * 0.22 + cos(wx * 0.34) * 0.08;
-    float restTwist = sin(wx * 0.52 + 0.65) * 0.045;
+    // 2. HEALTHY BOUNDED SCROLL BILLOWING (deepens wave organically without ever breaking geometry)
+    float phase = uScroll * 0.28;
+    float dynamicZ =
+      sin(wx * 0.82 + 2.55 - phase) * vMag * 0.34 +
+      cos(wx * 0.48 + phase * 0.6) * vCap * 0.16;
 
-    // 2. Dynamic velocity-driven 3D billowing Z-wave + subtle vertical undulation
-    float wavePhase = wx * 0.74 - phase;
-    float billowZ =
-      sin(wavePhase + ly * 0.32 * sign(vSigned + 0.0001)) * vEnergy * 0.92 +
-      cos(wx * 0.44 + phase * 0.65) * vEnergy * 0.38;
+    float dynamicY = sin(wx * 0.78 - phase) * vMag * 0.075;
 
-    float waveY =
-      sin(wavePhase * 0.85 + 0.6) * vEnergy * 0.16;
-
-    // 3. Signature helical X-axis ribbon torsion (curls outer/trailing flanks into sleek twisted silk!)
-    float twistWave = sin(wx * 0.56 - phase * 0.9 + vSigned * 0.25);
-    // Stronger torsion slightly off-center so the crest stays legible while flanks curl dramatically
-    float flankFactor = 0.55 + 0.45 * smoothstep(0.4, 3.8, abs(wx));
-    float twistAngle = (restTwist + twistWave * vEnergy * 0.68 * flankFactor) * ribbonMask;
+    // 3. CONTROLLED SILK TORSION (strictly capped to <= ~19 degrees — graceful, never tangled!)
+    float flankWeight = 0.55 + 0.45 * smoothstep(0.5, 4.2, abs(wx));
+    float twistAngle = sin(wx * 0.68 - phase * 0.85) * vCap * 0.33 * flankWeight * mask;
 
     float cT = cos(twistAngle);
     float sT = sin(twistAngle);
+    float rotY = ly * cT - lz * sT;
+    float rotZ = ly * sT + lz * cT;
 
-    float localZ = lz;
-    float rotY = ly * cT - localZ * sT;
-    float rotZ = ly * sT + localZ * cT;
-
-    // 4. Subtle S-curve horizontal shear along Y so inter-card gaps flex like fluid cloth during drag
-    float shearX = sin(ly * 1.9 + wx * 0.55 - phase) * vSigned * 0.085 * ribbonMask;
-
-    // 5. Gentle panoramic arc back on far edges so distant cards sweep gracefully into the void
-    float edgeArcZ = -pow(abs(wx) * 0.22, 2.0) * 0.55 * ribbonMask;
+    // 4. Subtle silky vertical S-flex along inter-card gaps during drag/scroll (capped <= 0.08)
+    float shearX = sin(ly * 1.65 + wx * 0.52 - phase) * vCap * 0.078 * mask;
 
     vec3 outP;
     outP.x = wx + shearX;
-    outP.y = rotY + waveY * ribbonMask;
-    outP.z = rotZ + (restZ + billowZ) * ribbonMask + edgeArcZ;
+    outP.y = rotY + dynamicY * mask;
+    outP.z = rotZ + (restWaveZ + dynamicZ) * mask;
     return outP;
   }
 
   void main() {
     vUv = uv;
 
-    // World space position (cards live centered at y = 0, z = 0 before deformation)
     vec4 wp = modelMatrix * vec4(position, 1.0);
     vec3 baseP = wp.xyz;
 
-    // Subtle individual CRT glass pillow bulge (minimal & clean)
-    vec2 localC = uv * 2.0 - 1.0;
-    float crtBulge = max(0.0, 1.0 - dot(localC, localC) * 0.48) * 0.045 * (1.0 - uExpand);
-    baseP.z += crtBulge;
-
-    // Deform vertex + compute analytical surface normal via finite differences!
+    // Exact analytical surface normals via finite differences for true gallery chiaroscuro shading
     float eps = 0.025;
     vec3 pos = deformRibbon(baseP);
     vec3 posX = deformRibbon(baseP + vec3(eps, 0.0, 0.0));
@@ -147,11 +132,9 @@ export const crtCardVertexShader = /* glsl */ `
     vec3 bitangent = normalize(posY - pos);
     vec3 worldNormal = normalize(cross(tangent, bitangent));
 
-    // Gentle hover lift toward camera
-    pos.z += uHover * 0.12 * (1.0 - uExpand);
-
-    // Expose crest depth for subtle atmospheric depth shading
-    vCrest = pos.z;
+    // Subtle lift on hover
+    pos.z += uHover * 0.09 * (1.0 - uExpand);
+    vDepth = pos.z;
 
     vec4 mvPos = viewMatrix * vec4(pos, 1.0);
     vViewPos = -mvPos.xyz;
@@ -167,95 +150,53 @@ export const crtCardFragmentShader = /* glsl */ `
   uniform float uHover;
   uniform float uVelocity;
   uniform float uOpacity;
-  uniform vec3 uAccent;
+  uniform vec2 uSize; // (cardWidth, cardHeight) for aspect-perfect uniform corner radius!
 
   varying vec2 vUv;
   varying vec3 vNormal;
   varying vec3 vViewPos;
-  varying float vCrest;
+  varying float vDepth;
 
   void main() {
-    vec2 uv = vUv;
+    // Aspect-exact frameless rounded rectangle mask (pure full-bleed card, zero bezel, matching Jesper!)
+    vec2 halfSize = uSize * 0.5;
+    vec2 p = (vUv - 0.5) * uSize;
+    float cornerR = 0.105; // Crisp ~20px editorial rounded corners identical to reference
+    vec2 q = abs(p) - (halfSize - vec2(cornerR));
+    float sdf = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - cornerR;
 
-    // Sleek BLACK studio CRT monitor frame (original a9887bb aesthetic, refined & ultra-crisp)
-    vec2 centered = uv * 2.0 - 1.0;
-    vec2 boxSize = vec2(0.968, 0.955);
-    float radius = 0.072;
-    vec2 q = abs(centered) - (boxSize - vec2(radius));
-    float outerSdf = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
-    if (outerSdf > 0.032) discard;
+    float aa = max(fwidth(sdf), 0.004);
+    float mask = 1.0 - smoothstep(-aa, aa, sdf);
+    if (mask < 0.01) discard;
 
-    // Inner recessed CRT glass opening (generous screen area, thin sleek black studio bezel)
-    vec2 screenBox = vec2(0.928, 0.892);
-    float screenRadius = 0.056;
-    vec2 qs = abs(centered) - (screenBox - vec2(screenRadius));
-    float innerSdf = length(max(qs, 0.0)) + min(max(qs.x, qs.y), 0.0) - screenRadius;
+    // Crystal-clear full-bleed artwork (zero CRT scanlines, zero barrel blur, zero RGB split)
+    vec3 col = texture2D(uTexture, vUv).rgb;
 
-    float outerMask = 1.0 - smoothstep(0.024, 0.032, outerSdf);
-    float glassMask = 1.0 - smoothstep(-0.007, 0.007, innerSdf);
-
-    // Map cleanly to inner glass UVs with very gentle CRT glass dome curvature (zero over-blur)
-    vec2 glassUv = (centered / screenBox) * 0.5 + 0.5;
-    vec2 gc = glassUv * 2.0 - 1.0;
-    float r2 = dot(gc, gc);
-    vec2 warpedUv = gc * (1.0 + r2 * 0.014) * 0.5 + 0.5;
-
-    // Clean, razor-sharp sampling (zero RGB split / chromatic aberration on scroll, matching Jesper!)
-    vec3 imgCol = texture2D(uTexture, clamp(warpedUv, 0.001, 0.999)).rgb;
-
-    // Whisper-fine CRT phosphor scanlines (subtle, never distracting)
-    float scan = sin(glassUv.y * 240.0 + uTime * 1.1) * 0.5 + 0.5;
-    imgCol *= 0.976 + scan * 0.024;
-
-    // Soft glass edge vignette
-    float vig = smoothstep(1.58, 0.52, length(gc * vec2(1.0, 1.03)));
-    imgCol *= mix(0.86, 1.04 + uHover * 0.06, vig);
-
-    // Jesper Landberg signature directional shading + glossy crest specular highlight along the 3D ribbon!
+    // Signature Jesper Landberg directional studio lighting across the 3D S-wave!
+    // Crests forward (+Z) glow crisp & bright; concave valleys (-Z) drop into rich velvety shadow!
     vec3 N = normalize(vNormal);
     if (!gl_FrontFacing) N = -N;
     vec3 V = normalize(vViewPos);
-    vec3 L = normalize(vec3(-0.35, 0.72, 0.92));
+    vec3 L = normalize(vec3(-0.24, 0.26, 0.94));
     vec3 H = normalize(L + V);
 
     float ndl = max(dot(N, L), 0.0);
-    // Crests catch silky studio illumination; concave valleys drop into rich editorial shadow
-    float ribbonLight = mix(0.56, 1.12, smoothstep(0.05, 0.98, ndl));
-    float spec = pow(max(dot(N, H), 0.0), 36.0);
-    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.4);
+    // Combine slope shading + Z-depth falloff so the concave trough has authentic sculptural depth
+    float depthShade = smoothstep(-0.95, 0.72, vDepth);
+    float light = mix(0.46, 1.06, ndl * 0.62 + depthShade * 0.38);
 
-    // Apply silk-surface shading to screen glass
-    imgCol *= ribbonLight;
-    imgCol += vec3(0.96, 0.98, 1.0) * (spec * 0.22 + fresnel * 0.09);
+    // Soft glossy specular sheen gliding across curved crests
+    float spec = pow(max(dot(N, H), 0.0), 30.0) * 0.14;
 
-    // Sleek matte-black retro studio CRT monitor bezel (original dark charcoal #121116 -> #26252B)
-    float bevelLight = clamp(0.45 + centered.y * 0.26 - centered.x * 0.16, 0.0, 1.0);
-    vec3 bezelCol = mix(vec3(0.055, 0.054, 0.064), vec3(0.145, 0.142, 0.158), bevelLight) * ribbonLight;
-    bezelCol += vec3(0.92, 0.94, 0.98) * (spec * 0.28 + fresnel * 0.16);
+    col = col * (light + uHover * 0.06) + vec3(1.0) * spec;
 
-    // Crisp recessed inner lip rim + subtle accent glow on hover
-    float rimLine = smoothstep(0.013, 0.0, abs(innerSdf));
-    bezelCol += mix(vec3(0.24, 0.24, 0.28), uAccent, 0.22 + uHover * 0.78) * rimLine * 0.62;
-
-    // Subtle outer hairline chamfer edge catching light on the dark monitor shell
-    float outerRim = smoothstep(0.016, 0.0, abs(outerSdf - 0.012));
-    bezelCol += vec3(0.28, 0.29, 0.34) * outerRim * (0.35 + fresnel * 0.55);
-
-    // Tiny glowing power LED at bottom-right of the black CRT bezel
-    vec2 ledPos = vec2(0.865, -0.922);
-    float ledDist = length((centered - ledPos) * vec2(1.0, 1.6));
-    float led = smoothstep(0.020, 0.004, ledDist);
-    bezelCol += mix(vec3(0.24, 0.95, 0.72), vec3(1.0, 0.78, 0.24), uHover) * led * 1.45;
-
-    vec3 finalCol = mix(bezelCol, imgCol, glassMask);
-
-    gl_FragColor = vec4(finalCol, outerMask * uOpacity);
+    gl_FragColor = vec4(col, mask * uOpacity);
   }
 `;
 
 // ============================================================================
 // FULL-SCREEN POST-PROCESSING FBO SHADER
-// Gravitational-Lens Chromatic Vortex (Profile / Radio) + Ultra-Clean Pass
+// Gravitational-Lens Chromatic Vortex (Profile / Radio) + Pure Clean Pass
 // ============================================================================
 
 export const vortexPostVertexShader = /* glsl */ `
@@ -275,12 +216,6 @@ export const vortexPostFragmentShader = /* glsl */ `
   uniform float uDegauss;
 
   varying vec2 vUv;
-
-  float hash12(vec2 p) {
-    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-    p3 += dot(p3, p3.yzx + 33.33);
-    return fract((p3.x + p3.y) * p3.z);
-  }
 
   vec2 applyVortexUV(vec2 uv, float aspect, float strength, float caOffset) {
     vec2 p = uv - 0.5;
@@ -302,10 +237,6 @@ export const vortexPostFragmentShader = /* glsl */ `
   void main() {
     vec2 uv = vUv;
     float aspect = uResolution.x / max(uResolution.y, 1.0);
-
-    if (uDegauss > 0.005) {
-      uv.x += sin(uv.y * 26.0 + uTime * 34.0) * 0.009 * uDegauss;
-    }
 
     vec3 col;
     if (uVortex > 0.005) {
@@ -333,13 +264,9 @@ export const vortexPostFragmentShader = /* glsl */ `
 
       col = col * mix(1.0, holeMask, uVortex) + (col * 0.75 + spectrum * 0.38) * rimGlow;
     } else {
-      // Crystal-clear pass matching jesperlandberg.com (zero RGB chromatic split on carousel!)
+      // Pure razor-clean pass (zero grain/scanlines/CA on carousel, 100% faithful to Jesper!)
       col = texture2D(tDiffuse, uv).rgb;
     }
-
-    // Ultra-light cinema grain
-    float grain = (hash12(uv * uResolution + fract(uTime) * 100.0) - 0.5) * 0.011;
-    col += grain;
 
     gl_FragColor = vec4(col, 1.0);
   }

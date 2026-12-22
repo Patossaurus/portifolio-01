@@ -30,7 +30,7 @@ const FEATURED_PROJECTS = FEATURED_ORDER.map(
 
 const I18N: Record<Lang, Record<string, string>> = {
   pt: {
-    drag_hint: 'ARRASTE OU ROLE · CLIQUE NO MONITOR PARA ABRIR',
+    drag_hint: 'ARRASTE OU ROLE · CLIQUE PARA ABRIR',
     profile_bio:
       'Pedro Alves (@patossaurus), UX/UI Designer baseado em Sorocaba, Brasil. Ampla experiência projetando produtos SaaS complexos para grandes indústrias — e aplicando a mesma obsessão por clareza, sistemas e direção visual nos jogos indie que crio e publico.',
     profile_meta: '6+ ANOS EM SAAS INDUSTRIAL · 08 JOGOS PUBLICADOS · 04 NA BANCADA',
@@ -39,7 +39,7 @@ const I18N: Record<Lang, Record<string, string>> = {
     radio_mute: 'SILENCIAR RÁDIO'
   },
   en: {
-    drag_hint: 'DRAG OR SCROLL · CLICK ANY CRT MONITOR TO INSPECT',
+    drag_hint: 'DRAG OR SCROLL · CLICK TO OPEN',
     profile_bio:
       'Pedro Alves (@patossaurus), UX/UI Designer based in Sorocaba, Brazil. Deep experience designing complex SaaS products for large industries — bringing the same obsession with clarity, systems, and visual direction into the indie games I create and ship.',
     profile_meta: '6+ YEARS INDUSTRIAL SAAS · 08 SHIPPED GAMES · 04 ON WORKBENCH',
