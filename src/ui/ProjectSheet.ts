@@ -634,19 +634,24 @@ export class ProjectSheet {
     this.loopResizeObs = new ResizeObserver(measureLoopHeight);
     this.loopResizeObs.observe(setA);
 
+    const leftCol = scroller.querySelector<HTMLElement>('.sheet-left');
+
     const onWheel = (e: WheelEvent) => {
       if (isMobileStack()) return;
 
-      // Allow scrolling inside the left column only if it actually has scrollable overflow in this direction
+      // Independent column scrolling:
+      // Wheel over the left description column scrolls the description natively;
+      // wheel over the right gallery column drives the infinite vertical media loop!
       const target = e.target as HTMLElement | null;
-      if (leftTop && target && leftTop.contains(target)) {
+      if (leftCol && leftTop && target && leftCol.contains(target)) {
         const maxLeft = leftTop.scrollHeight - leftTop.clientHeight;
         if (maxLeft > 4) {
-          const canScrollDown = e.deltaY > 0 && leftTop.scrollTop < maxLeft - 1;
-          const canScrollUp = e.deltaY < 0 && leftTop.scrollTop > 1;
-          if (canScrollDown || canScrollUp) {
-            return;
+          // If pointer is over the footer/padding of .sheet-left (outside leftTop), forward smoothly to leftTop
+          if (!leftTop.contains(target)) {
+            e.preventDefault();
+            leftTop.scrollTop += e.deltaY;
           }
+          return;
         }
       }
 
