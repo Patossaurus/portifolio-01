@@ -60,6 +60,10 @@ html.grabbable {
   cursor: grab;
 }
 
+html.grabbable.is-pointer {
+  cursor: pointer;
+}
+
 html.grabbing {
   cursor: grabbing !important;
 }
@@ -165,7 +169,7 @@ button {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #fff;
-  transition: opacity 0.25s ease, color 0.25s ease;
+  transition: opacity 0.3s cubic-bezier(0, 0, 0.2, 1);
 }
 
 /* Generous invisible click target matching Jesper's before:-inset-15 UX detail */
@@ -175,21 +179,39 @@ button {
   inset: -1.4rem;
 }
 
+/* Exact Jesper HUD hover: PROFILE / CLOSE and RÁDIO fade 1 -> 0.6 over 300ms ease-out */
+@media (hover: hover) and (pointer: fine) {
+  #hud-profile:hover,
+  #hud-radio:hover {
+    opacity: 0.6;
+  }
+}
+
 .hud-muted {
-  opacity: 0.42;
-}
-
-.hud-muted:hover {
-  opacity: 1;
-}
-
-.hud-views .hud-label {
   opacity: 0.45;
+  transition: opacity 0.3s cubic-bezier(0, 0, 0.2, 1);
 }
 
-.hud-views .hud-label.is-active,
-.hud-views .hud-label:hover {
+@media (hover: hover) and (pointer: fine) {
+  .hud-muted:hover {
+    opacity: 1;
+  }
+}
+
+/* Exact Jesper FEATURED / FULL hover: inactive 0.5 -> 1.0 over 500ms ease-out */
+.hud-views .hud-label {
+  opacity: 0.5;
+  transition: opacity 0.5s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.hud-views .hud-label.is-active {
   opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hud-views .hud-label:hover {
+    opacity: 1;
+  }
 }
 
 .hud-slash {
@@ -290,13 +312,15 @@ button {
   user-select: none;
 }
 
+/* Exact Jesper /full index: siblings stay crisp white, hovered sits cleanly over translucent preview */
 .full-index-cloud.has-hover .full-item {
-  opacity: 0.32;
+  opacity: 0.92;
 }
 
 .full-index-cloud.has-hover .full-item.is-hovered {
   opacity: 1;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9);
+  position: relative;
+  z-index: 3;
 }
 
 .full-preview-wrap {
@@ -304,22 +328,21 @@ button {
   z-index: 1;
   width: 28rem;
   height: 18rem;
-  border-radius: 1.8rem;
+  border-radius: 2rem;
   overflow: hidden;
-  transform: translate(-50%, -50%) scale(0.86);
+  transform: translate(-50%, -50%) scale(0.92);
   opacity: 0;
   pointer-events: none;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
   transition:
-    opacity 0.28s ease,
-    transform 0.4s var(--ease-expo),
-    left 0.22s var(--ease-expo),
-    top 0.22s var(--ease-expo);
+    opacity 0.28s ease-out,
+    transform 0.42s var(--ease-expo),
+    left 0.18s ease-out,
+    top 0.18s ease-out;
 }
 
 .full-preview-wrap.is-visible {
-  opacity: 0.92;
+  opacity: 0.84;
   transform: translate(-50%, -50%) scale(1);
 }
 
@@ -330,15 +353,7 @@ button {
 }
 
 .full-preview-crt {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.18) 0px,
-    rgba(0, 0, 0, 0.18) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+  display: none;
 }
 
 /* ==================== PROFILE & RÁDIO VORTEX OVERLAYS ==================== */
@@ -358,11 +373,12 @@ button {
 
 .vortex-overlay.is-active {
   opacity: 1;
-  pointer-events: auto;
+  pointer-events: none;
   transition: opacity 0.42s 0.14s var(--ease-expo);
 }
 
 .vortex-card {
+  pointer-events: auto;
   width: min(52rem, 100%);
   text-align: center;
   display: flex;
@@ -404,18 +420,26 @@ button {
 }
 
 .vortex-link {
+  position: relative;
   font-size: 1.15rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #fff;
-  opacity: 0.85;
-  transition: opacity 0.2s ease, color 0.2s ease;
+  opacity: 1;
+  transition: opacity 0.3s cubic-bezier(0, 0, 0.2, 1);
 }
 
-.vortex-link:hover {
-  opacity: 1;
-  color: var(--amber);
+.vortex-link::before {
+  content: '';
+  position: absolute;
+  inset: -1rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vortex-link:hover {
+    opacity: 0.6;
+  }
 }
 
 /* Rádio Saudade Station Pills + Chromatic Border Pill (Jesper Newsletter Homage!) */
@@ -542,7 +566,7 @@ button {
 }
 
 .sheet-peek:hover {
-  background: rgba(248, 247, 244, 0.45);
+  background: #ffffff;
 }
 
 .sheet-panel {
@@ -583,14 +607,18 @@ button {
   border-radius: 50%;
   background: #0a0a0a;
   color: #fff;
+  border: 1px solid #0a0a0a;
   display: grid;
   place-items: center;
-  transition: transform 0.25s var(--ease-expo), background 0.2s ease;
+  transition: background 0.25s ease-out, color 0.25s ease-out;
 }
 
-.sheet-close-btn:hover {
-  transform: scale(1.08);
-  background: #222;
+/* Exact Jesper Case Sheet × hover: inverts cleanly to white circle + 1px black stroke + black × */
+@media (hover: hover) and (pointer: fine) {
+  .sheet-close-btn:hover {
+    background: #ffffff;
+    color: #0a0a0a;
+  }
 }
 
 .sheet-scroller {
@@ -720,10 +748,9 @@ button {
 
 .sheet-ux-card {
   margin-top: 1.6rem;
-  padding: 1.4rem 1.6rem;
-  border-radius: 1.2rem;
+  padding: 1.5rem 1.7rem;
+  border-radius: 1.4rem;
   background: #efede8;
-  border-left: 3px solid #0a0a0a;
   max-width: 46ch;
 }
 
@@ -768,16 +795,20 @@ button {
   border-radius: 999px;
   background: #0a0a0a;
   color: #fff;
+  border: 1px solid #0a0a0a;
   font-family: var(--font-mono);
   font-size: 0.98rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  transition: transform 0.25s var(--ease-expo), background 0.2s ease;
+  transition: background 0.25s ease-out, color 0.25s ease-out;
 }
 
-.sheet-primary-cta:hover {
-  transform: translateY(-1px);
-  background: #222;
+/* Exact Jesper sheet button hover: crisp monochrome inversion (black <-> white with 1px border) */
+@media (hover: hover) and (pointer: fine) {
+  .sheet-primary-cta:hover {
+    background: #ffffff;
+    color: #0a0a0a;
+  }
 }
 
 .sheet-actions-row {
@@ -821,11 +852,15 @@ button {
 .sheet-pill-link {
   background: #0a0a0a;
   color: #fff;
-  transition: opacity 0.2s ease;
+  border: 1px solid #0a0a0a;
+  transition: background 0.25s ease-out, color 0.25s ease-out;
 }
 
-.sheet-pill-link:hover {
-  opacity: 0.82;
+@media (hover: hover) and (pointer: fine) {
+  .sheet-pill-link:hover {
+    background: #ffffff;
+    color: #0a0a0a;
+  }
 }
 
 .sheet-left-bottom {

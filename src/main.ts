@@ -119,11 +119,6 @@ function bootstrap(): void {
     onDuckClick: () => {
       soundEngine.enableSilent();
       soundEngine.playQuack();
-      showToast(
-        currentLang === 'pt'
-          ? '🦆 QUACK · O pato não tem nome.'
-          : '🦆 QUACK · The duck has no name.'
-      );
     }
   });
 

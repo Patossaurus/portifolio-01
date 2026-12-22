@@ -40,6 +40,7 @@ interface FloatingDuck {
   basePos: THREE.Vector3;
   rotSpeed: THREE.Vector3;
   phase: number;
+  impulse: number;
 }
 
 export class CrtGalleryWorld {
@@ -77,6 +78,9 @@ export class CrtGalleryWorld {
   // View State Uniforms
   private vortexTarget = 0;
   private vortexCurrent = 0;
+  private vortexPulse = 0;
+  private vortexPulseVel = 0;
+  private vortexWave = 1;
   private carouselVisibleTarget = 1;
   private carouselVisibleCurrent = 1;
   private degaussValue = 0;
@@ -91,8 +95,13 @@ export class CrtGalleryWorld {
   private pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
   private pointer = new THREE.Vector2(0, 0);
   private pointerSmooth = new THREE.Vector2(0, 0);
+  private mouseWorldTarget = new THREE.Vector3(0, 0, 0);
+  private mouseWorldSmooth = new THREE.Vector3(0, 0, 0);
+  private mouseActiveTarget = 0;
+  private mouseActiveSmooth = 0;
   private raycaster = new THREE.Raycaster();
   private hoveredCardIdx = -1;
+  private hoveredDuckIdx = -1;
 
   private clock = new THREE.Clock();
   private rafId = 0;
@@ -158,6 +167,9 @@ export class CrtGalleryWorld {
         tDiffuse: { value: this.renderTarget.texture },
         uTime: { value: 0 },
         uVortex: { value: 0 },
+        uVortexPulse: { value: 0 },
+        uVortexWave: { value: 1 },
+        uPointer: { value: new THREE.Vector2(0, 0) },
         uVelocity: { value: 0 },
         uResolution: { value: new THREE.Vector2(this.width * this.pixelRatio, this.height * this.pixelRatio) },
         uDegauss: { value: 0 }
@@ -203,6 +215,16 @@ export class CrtGalleryWorld {
 
   public triggerDegauss(): void {
     this.degaussValue = 0.85;
+  }
+
+  public triggerVortexPulse(duckIdx = -1): void {
+    // Elastic gravitational shockwave through the central chromatic vortex ring!
+    this.vortexPulseVel = 7.4;
+    this.vortexPulse = Math.min(this.vortexPulse + 0.35, 1.15);
+    this.vortexWave = 0.0;
+    if (duckIdx >= 0 && this.floatingDucks[duckIdx]) {
+      this.floatingDucks[duckIdx].impulse = 1.0;
+    }
   }
 
   public setExpandedCard(idx: number | null): void {
@@ -259,7 +281,8 @@ export class CrtGalleryWorld {
   }
 
   private buildFloor(): void {
-    const geo = new THREE.PlaneGeometry(64, 46, 1, 1);
+    // Subdivided floor plane so localized Jesper hover ripples bend the grid beneath cards!
+    const geo = new THREE.PlaneGeometry(64, 46, 56, 36);
     geo.rotateX(-Math.PI / 2);
 
     this.floorMat = new THREE.ShaderMaterial({
@@ -272,7 +295,9 @@ export class CrtGalleryWorld {
         uScrollX: { value: 0 },
         uAccentA: { value: new THREE.Color('#FF6B1A') },
         uAccentB: { value: new THREE.Color('#3CF2B8') },
-        uVortex: { value: 0 }
+        uVortex: { value: 0 },
+        uMouseWorld: { value: new THREE.Vector3(0, 0, 0) },
+        uMouseActive: { value: 0 }
       }
     });
 
@@ -311,12 +336,12 @@ export class CrtGalleryWorld {
       flatShading: true
     });
 
-    // 2 glossy black ducks + 2 golden yellow ducks balanced around the gravitational-lens ring
+    // 2 glossy black ducks + 2 golden yellow ducks orbiting cleanly ON the outer ring rim (zero text overlap!)
     const configs = [
-      { pos: new THREE.Vector3(0.15, 1.38, 0.22), scale: 0.62, gold: true },
-      { pos: new THREE.Vector3(-1.05, -0.52, 0.35), scale: 0.68, gold: false },
-      { pos: new THREE.Vector3(0.92, -0.88, 0.42), scale: 0.64, gold: true },
-      { pos: new THREE.Vector3(-0.25, -1.32, 0.18), scale: 0.58, gold: false }
+      { pos: new THREE.Vector3(0.12, 1.48, 0.22), scale: 0.60, gold: true },
+      { pos: new THREE.Vector3(-1.58, -0.18, 0.32), scale: 0.62, gold: false },
+      { pos: new THREE.Vector3(1.18, -1.06, 0.38), scale: 0.62, gold: true },
+      { pos: new THREE.Vector3(-0.48, -1.42, 0.20), scale: 0.56, gold: false }
     ];
 
     configs.forEach((cfg, idx) => {
@@ -342,7 +367,8 @@ export class CrtGalleryWorld {
         group: duck,
         basePos: cfg.pos.clone(),
         rotSpeed: new THREE.Vector3(0.18 + idx * 0.06, 0.32 + idx * 0.09, 0.14 - idx * 0.04),
-        phase: idx * 1.7
+        phase: idx * 1.7,
+        impulse: 0
       });
     });
   }
@@ -396,7 +422,9 @@ export class CrtGalleryWorld {
           uScroll: { value: 0 },
           uExpand: { value: 0 },
           uOpacity: { value: 1 },
-          uSize: { value: new THREE.Vector2(cardW, cardHeight) }
+          uSize: { value: new THREE.Vector2(cardW, cardHeight) },
+          uMouseWorld: { value: new THREE.Vector3(0, 0, 0) },
+          uMouseActive: { value: 0 }
         }
       });
 
@@ -595,15 +623,16 @@ export class CrtGalleryWorld {
     const totalMove = Math.hypot(e.clientX - this.dragStartX, e.clientY - this.dragStartY);
     if (totalMove > 10) return;
 
-    // Click inside Vortex -> check floating 3D Ducks
+    // Click inside Vortex -> check floating 3D Ducks -> pulse central distortion (NO toast!)
     if (this.vortexCurrent > 0.5) {
       this.raycaster.setFromCamera(this.pointer, this.camera);
-      const hits = this.raycaster.intersectObjects(
-        this.floatingDucks.map((d) => d.group),
-        true
-      );
-      if (hits.length > 0) {
-        this.onDuckClick();
+      for (let i = 0; i < this.floatingDucks.length; i++) {
+        const hits = this.raycaster.intersectObject(this.floatingDucks[i].group, true);
+        if (hits.length > 0) {
+          this.triggerVortexPulse(i);
+          this.onDuckClick();
+          return;
+        }
       }
       return;
     }
@@ -670,8 +699,11 @@ export class CrtGalleryWorld {
     this.camera.position.z = THREE.MathUtils.lerp(this.camera.position.z, camZ, 0.08);
     this.camera.lookAt(0, -0.02, 0);
 
-    // Hover raycast on curved CRT cards
+    // Hover raycast on curved cards (with exact 3D hit point for Jesper localized cursor ripple!)
     let newHovered = -1;
+    let newHoveredDuck = -1;
+    this.mouseActiveTarget = 0;
+
     if (
       !this.interactionLocked &&
       this.carouselVisibleCurrent > 0.6 &&
@@ -685,12 +717,41 @@ export class CrtGalleryWorld {
       );
       if (hits.length > 0) {
         newHovered = hits[0].object.userData.cardIndex as number;
+        this.mouseWorldTarget.copy(hits[0].point);
+        this.mouseActiveTarget = 1;
+      }
+    } else if (!this.interactionLocked && this.vortexCurrent > 0.5) {
+      this.raycaster.setFromCamera(this.pointer, this.camera);
+      for (let i = 0; i < this.floatingDucks.length; i++) {
+        if (this.raycaster.intersectObject(this.floatingDucks[i].group, true).length > 0) {
+          newHoveredDuck = i;
+          break;
+        }
       }
     }
 
-    if (newHovered !== this.hoveredCardIdx) {
+    this.mouseWorldSmooth.lerp(this.mouseWorldTarget, 0.14);
+    this.mouseActiveSmooth = THREE.MathUtils.lerp(this.mouseActiveSmooth, this.mouseActiveTarget, 0.12);
+
+    if (newHovered !== this.hoveredCardIdx || newHoveredDuck !== this.hoveredDuckIdx) {
       this.hoveredCardIdx = newHovered;
+      this.hoveredDuckIdx = newHoveredDuck;
+      document.documentElement.classList.toggle('is-pointer', newHovered >= 0 || newHoveredDuck >= 0);
       this.onCardHover?.(newHovered >= 0 ? this.cards[newHovered].item : null);
+    }
+
+    // Damped elastic spring physics for the central vortex pulse triggered by duck clicks
+    const springK = 52.0;
+    const damping = 7.2;
+    const acc = -springK * this.vortexPulse - damping * this.vortexPulseVel;
+    this.vortexPulseVel += acc * delta;
+    this.vortexPulse += this.vortexPulseVel * delta;
+    if (Math.abs(this.vortexPulse) < 0.0005 && Math.abs(this.vortexPulseVel) < 0.0005) {
+      this.vortexPulse = 0;
+      this.vortexPulseVel = 0;
+    }
+    if (this.vortexWave < 1.0) {
+      this.vortexWave = Math.min(1.0, this.vortexWave + delta * 1.15);
     }
 
     let closestDist = Infinity;
@@ -726,9 +787,11 @@ export class CrtGalleryWorld {
       card.material.uniforms.uScroll.value = this.scrollCurrent;
       card.material.uniforms.uExpand.value = isExpanded ? this.expandProgress : 0;
       card.material.uniforms.uOpacity.value = this.carouselVisibleCurrent;
+      card.material.uniforms.uMouseWorld.value.copy(this.mouseWorldSmooth);
+      card.material.uniforms.uMouseActive.value = this.mouseActiveSmooth;
     }
 
-    // Reflective grid floor tracks centered CRT monitor color
+    // Reflective grid floor tracks centered CRT monitor color + localized cursor ripple
     if (centerCard) {
       const nextCard = this.cards[(centerCard.index + 1) % this.cards.length];
       this.floorMat.uniforms.uAccentA.value.lerp(new THREE.Color(centerCard.item.accentColor), 0.06);
@@ -737,33 +800,43 @@ export class CrtGalleryWorld {
     this.floorMat.uniforms.uTime.value = elapsed;
     this.floorMat.uniforms.uScrollX.value = this.scrollCurrent;
     this.floorMat.uniforms.uVortex.value = this.vortexCurrent;
+    this.floorMat.uniforms.uMouseWorld.value.copy(this.mouseWorldSmooth);
+    this.floorMat.uniforms.uMouseActive.value = this.mouseActiveSmooth;
 
     // Animate zero-gravity glossy 3D Ducks inside the Profile / Radio Vortex
     const duckVis = this.vortexCurrent > 0.02;
     for (const d of this.floatingDucks) {
       d.group.visible = duckVis;
       if (!duckVis) continue;
+      if (d.impulse > 0.001) {
+        d.impulse *= Math.exp(-delta * 5.2);
+      }
       const baseScale = (d.group.userData.baseScale as number) || 0.6;
-      const s = baseScale * THREE.MathUtils.smoothstep(this.vortexCurrent, 0.15, 0.95);
+      const bounce = 1.0 + Math.sin(d.impulse * Math.PI) * 0.24;
+      const s = baseScale * THREE.MathUtils.smoothstep(this.vortexCurrent, 0.15, 0.95) * bounce;
       d.group.scale.setScalar(Math.max(0.001, s));
       d.group.position.set(
-        d.basePos.x + Math.sin(elapsed * 0.55 + d.phase) * 0.22 + this.pointerSmooth.x * 0.18,
-        d.basePos.y + Math.cos(elapsed * 0.65 + d.phase) * 0.18 + this.pointerSmooth.y * 0.14,
-        d.basePos.z + Math.sin(elapsed * 0.4 + d.phase) * 0.2
+        d.basePos.x + Math.sin(elapsed * 0.55 + d.phase) * 0.16 + this.pointerSmooth.x * 0.18,
+        d.basePos.y + Math.cos(elapsed * 0.65 + d.phase) * 0.14 + this.pointerSmooth.y * 0.14,
+        d.basePos.z + Math.sin(elapsed * 0.4 + d.phase) * 0.18 + d.impulse * 0.25
       );
-      d.group.rotation.x += delta * d.rotSpeed.x;
-      d.group.rotation.y += delta * d.rotSpeed.y;
-      d.group.rotation.z += delta * d.rotSpeed.z;
+      const spinBoost = 1.0 + d.impulse * 11.0;
+      d.group.rotation.x += delta * d.rotSpeed.x * spinBoost;
+      d.group.rotation.y += delta * d.rotSpeed.y * spinBoost;
+      d.group.rotation.z += delta * d.rotSpeed.z * spinBoost;
     }
 
-    // Pass 1: Render curved black CRT ribbon cards & reflective grid floor into FBO
+    // Pass 1: Render curved cards & reflective grid floor into FBO
     this.renderer.setRenderTarget(this.renderTarget);
     this.renderer.clear();
     this.renderer.render(this.scene, this.camera);
 
-    // Pass 2: Composite Gravitational-Lens Chromatic Vortex + ultra-clean post-FX to screen
+    // Pass 2: Composite Gravitational-Lens Chromatic Vortex + Central Duck Pulse to screen
     this.postMaterial.uniforms.uTime.value = elapsed;
     this.postMaterial.uniforms.uVortex.value = this.vortexCurrent;
+    this.postMaterial.uniforms.uVortexPulse.value = this.vortexPulse;
+    this.postMaterial.uniforms.uVortexWave.value = this.vortexWave;
+    this.postMaterial.uniforms.uPointer.value.copy(this.pointerSmooth);
     this.postMaterial.uniforms.uVelocity.value = this.velocity;
     this.postMaterial.uniforms.uDegauss.value = this.degaussValue;
 
