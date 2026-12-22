@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="16" fill="#0B090E"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#FFC83D" stroke-opacity="0.32" stroke-width="2"/>
+  <!-- Tail -->
+  <path d="M13 38 L8 31 L19 34 Z" fill="#F2B324"/>
+  <!-- Body -->
+  <ellipse cx="30" cy="41" rx="17" ry="11.5" fill="#FFC83D"/>
+  <!-- Wing highlight -->
+  <path d="M20 39 Q29 35 37 40 Q30 47 20 43 Z" fill="#FFD96B"/>
+  <!-- Head -->
+  <circle cx="40" cy="24" r="10.5" fill="#FFC83D"/>
+  <!-- Top crown glint -->
+  <path d="M35 16 Q40 13.5 45 16.5" fill="none" stroke="#FFE596" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Beak -->
+  <path d="M49 23 L57 25.5 L49 28.5 Z" fill="#FF6B1A"/>
+  <!-- Eye -->
+  <circle cx="43.5" cy="22.5" r="2.1" fill="#0B090E"/>
+  <circle cx="44.2" cy="21.8" r="0.65" fill="#FFFFFF"/>
+</svg>

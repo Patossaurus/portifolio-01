@@ -11,6 +11,13 @@ import { createGoldenDuck } from './DuckBuilder';
 import { Lang } from '../data/projects';
 import { SheetItem } from '../ui/ProjectSheet';
 
+export interface ScreenRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 interface CarouselCard {
   item: SheetItem;
   index: number;
@@ -73,6 +80,8 @@ export class CrtGalleryWorld {
   private carouselOpacityCurrent = 1;
   private degaussValue = 0;
   private interactionLocked = false;
+  private expandedCardIdx = -1;
+  private expandProgress = 0;
   private lang: Lang = 'pt';
 
   // Pointer & Raycaster
@@ -87,7 +96,7 @@ export class CrtGalleryWorld {
   private clock = new THREE.Clock();
   private rafId = 0;
 
-  private onSelectProject: (item: SheetItem, index: number) => void;
+  private onSelectProject: (item: SheetItem, index: number, originRect: ScreenRect) => void;
   private onDuckClick: () => void;
   private onCardHover?: (item: SheetItem | null) => void;
 
@@ -95,7 +104,7 @@ export class CrtGalleryWorld {
     canvas: HTMLCanvasElement,
     items: SheetItem[],
     callbacks: {
-      onSelectProject: (item: SheetItem, index: number) => void;
+      onSelectProject: (item: SheetItem, index: number, originRect: ScreenRect) => void;
       onDuckClick: () => void;
       onCardHover?: (item: SheetItem | null) => void;
     }
@@ -189,6 +198,51 @@ export class CrtGalleryWorld {
 
   public triggerDegauss(): void {
     this.degaussValue = 1.0;
+  }
+
+  public setExpandedCard(idx: number | null): void {
+    this.expandedCardIdx = idx === null ? -1 : idx;
+    if (idx !== null) {
+      this.focusProjectByIndex(idx);
+    }
+  }
+
+  public getCardScreenRect(idx: number): ScreenRect {
+    const card = this.cards[idx];
+    if (!card) {
+      return {
+        x: this.width * 0.25,
+        y: this.height * 0.22,
+        width: this.width * 0.5,
+        height: this.height * 0.52
+      };
+    }
+
+    const hw = card.width * 0.44;
+    const hh = card.height * 0.42;
+    const pos = card.mesh.position;
+    const corners = [
+      new THREE.Vector3(pos.x - hw, pos.y - hh, pos.z),
+      new THREE.Vector3(pos.x + hw, pos.y + hh, pos.z)
+    ];
+
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const c of corners) {
+      const proj = c.clone().project(this.camera);
+      const sx = (proj.x * 0.5 + 0.5) * this.width;
+      const sy = (-proj.y * 0.5 + 0.5) * this.height;
+      minX = Math.min(minX, sx);
+      maxX = Math.max(maxX, sx);
+      minY = Math.min(minY, sy);
+      maxY = Math.max(maxY, sy);
+    }
+
+    const w = Math.max(220, maxX - minX);
+    const h = Math.max(160, maxY - minY);
+    return { x: minX, y: minY, width: w, height: h };
   }
 
   public focusProjectByIndex(idx: number): void {
@@ -566,7 +620,8 @@ export class CrtGalleryWorld {
         const idx = hits[0].object.userData.cardIndex as number;
         const card = this.cards[idx];
         if (card) {
-          this.onSelectProject(card.item, idx);
+          const rect = this.getCardScreenRect(idx);
+          this.onSelectProject(card.item, idx, rect);
         }
       }
     }
@@ -637,9 +692,15 @@ export class CrtGalleryWorld {
 
     const curveRadius = this.width < 900 ? 6.2 : 7.6;
 
+    // Smooth 3D monitor zoom-in microinteraction when expanding into Case Study
+    const expandTarget = this.expandedCardIdx >= 0 ? 1 : 0;
+    this.expandProgress = THREE.MathUtils.lerp(this.expandProgress, expandTarget, 0.12);
+
     for (const card of this.cards) {
       const wrappedX = this.wrapOffset(card.baseOffset - this.scrollCurrent);
-      card.mesh.position.set(wrappedX, 0.08, 0.0);
+      const isExpanded = card.index === this.expandedCardIdx;
+      const zBoost = isExpanded ? this.expandProgress * 1.45 : -this.expandProgress * 0.65;
+      card.mesh.position.set(wrappedX, 0.08, zBoost);
 
       const distToCenter = Math.abs(wrappedX);
       if (distToCenter < closestDist) {
@@ -653,9 +714,10 @@ export class CrtGalleryWorld {
       // Hide far-off cards cleanly
       card.mesh.visible = distToCenter < curveRadius * 1.45 && this.carouselOpacityCurrent > 0.01;
       card.material.uniforms.uTime.value = elapsed;
-      card.material.uniforms.uHover.value = card.hoverCurrent;
+      card.material.uniforms.uHover.value = Math.max(card.hoverCurrent, isExpanded ? this.expandProgress : 0);
       card.material.uniforms.uVelocity.value = this.velocity;
-      card.material.uniforms.uOpacity.value = this.carouselOpacityCurrent;
+      card.material.uniforms.uOpacity.value =
+        this.carouselOpacityCurrent * (isExpanded ? 1.0 : 1.0 - this.expandProgress * 0.55);
       card.material.uniforms.uCurveRadius.value = curveRadius;
     }
 

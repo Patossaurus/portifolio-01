@@ -81,7 +81,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|media/|\\.well-known/|robots\\.txt).*)",
+      "source": "/((?!assets/|media/|\\.well-known/|robots\\.txt|favicon\\.svg).*)",
       "destination": "/index.html"
     }
   ]

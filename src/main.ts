@@ -103,6 +103,7 @@ function bootstrap(): void {
 
   const sheet = new ProjectSheet(allSheets, (isOpen, idx) => {
     world.setInteractionLocked(isOpen);
+    world.setExpandedCard(isOpen ? idx : null);
     if (!isOpen && idx < allSheets.length) {
       world.focusProjectByIndex(idx);
     }
@@ -112,8 +113,8 @@ function bootstrap(): void {
 
   // Pass ALL 12 projects (8 Shipped + 4 In Development) into the infinite 3D CRT Monitor Carousel!
   world = new CrtGalleryWorld(canvas, allSheets, {
-    onSelectProject: (_item, idx) => {
-      sheet.open(idx);
+    onSelectProject: (_item, idx, originRect) => {
+      sheet.open(idx, originRect);
     },
     onDuckClick: () => {
       soundEngine.enableSilent();
