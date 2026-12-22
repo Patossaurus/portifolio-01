@@ -86,8 +86,8 @@ export const crtCardVertexShader = /* glsl */ `
     float vMag = abs(vCap);
 
     // 1. SIGNATURE RESTING S-WAVE (identical to jesperlandberg.com reference screenshot!)
-    // Bold convex crest on left-center (wx ~ -1.1), graceful concave valley on right-center (wx ~ +2.3)
-    float restWaveZ = sin(wx * 0.90 + 2.55) * 0.64;
+    // Bold convex crest on left-center (wx ~ -1.3), graceful concave valley on right-center (wx ~ +2.7)
+    float restWaveZ = sin(wx * 0.78 + 2.58) * 0.66;
 
     // 2. HEALTHY BOUNDED SCROLL BILLOWING (deepens wave organically without ever breaking geometry)
     float phase = uScroll * 0.28;
@@ -161,7 +161,7 @@ export const crtCardFragmentShader = /* glsl */ `
     // Aspect-exact frameless rounded rectangle mask (pure full-bleed card, zero bezel, matching Jesper!)
     vec2 halfSize = uSize * 0.5;
     vec2 p = (vUv - 0.5) * uSize;
-    float cornerR = 0.105; // Crisp ~20px editorial rounded corners identical to reference
+    float cornerR = 0.125; // Crisp ~20px editorial rounded corners proportional to taller cards
     vec2 q = abs(p) - (halfSize - vec2(cornerR));
     float sdf = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - cornerR;
 

@@ -62,12 +62,12 @@ export class CrtGalleryWorld {
   private floorMat!: THREE.ShaderMaterial;
   private cards: CarouselCard[] = [];
   private totalTrackWidth = 0;
-  private readonly cardGap = 0.13; // Exact tight Jesper Landberg inter-card spacing
+  private readonly cardGap = 0.16; // Exact tight Jesper Landberg inter-card spacing
 
   // Infinite Horizontal Virtual Scroll & Free Smooth Inertia
   // Initial offset places CH 01 right on the bold left-center convex crest & CH 02 in the concave valley!
-  private scrollTarget = 1.12;
-  private scrollCurrent = 1.12;
+  private scrollTarget = 1.32;
+  private scrollCurrent = 1.32;
   private velocity = 0;
   private isDragging = false;
   private dragStartX = 0;
@@ -135,7 +135,7 @@ export class CrtGalleryWorld {
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(42, this.width / this.height, 0.1, 100);
-    this.camera.position.set(0, 0.08, 5.75);
+    this.camera.position.set(0, 0.06, 5.85);
     this.camera.lookAt(0, -0.02, 0);
 
     // Offscreen FBO for real-time gravitational-lens vortex post-processing
@@ -277,7 +277,7 @@ export class CrtGalleryWorld {
     });
 
     const floor = new THREE.Mesh(geo, this.floorMat);
-    floor.position.set(0, -1.16, -1.4);
+    floor.position.set(0, -1.36, -1.4);
     this.scene.add(floor);
   }
 
@@ -348,9 +348,9 @@ export class CrtGalleryWorld {
   }
 
   private buildCarousel(items: SheetItem[]): void {
-    // Exact Jesper Landberg card scale (~45-50% viewport height with full-bleed widescreen proportions)
-    const cardHeight = 1.88;
-    const cardWidths = items.map((_, idx) => (idx % 3 === 1 ? 2.92 : 3.06));
+    // Bold, taller Jesper Landberg card scale keeping full 16:10 widescreen framing (no cropped banner letters)
+    const cardHeight = 2.22;
+    const cardWidths = items.map((_, idx) => (idx % 3 === 1 ? 3.50 : 3.64));
 
     let cursor = 0;
     const offsets: number[] = [];
@@ -629,9 +629,9 @@ export class CrtGalleryWorld {
   private handleKeyDown = (e: KeyboardEvent): void => {
     if (this.interactionLocked || this.vortexTarget > 0.5 || this.carouselVisibleTarget < 0.5) return;
     if (e.key === 'ArrowRight') {
-      this.scrollTarget += 3.26;
+      this.scrollTarget += 3.74;
     } else if (e.key === 'ArrowLeft') {
-      this.scrollTarget -= 3.26;
+      this.scrollTarget -= 3.74;
     }
   };
 
@@ -663,8 +663,8 @@ export class CrtGalleryWorld {
       this.degaussValue *= 0.89;
     }
 
-    // Rock-solid editorial camera matching Jesper Landberg framing (~3.2 cards across viewport)
-    const camZ = this.width < 900 ? 7.4 : 5.75;
+    // Rock-solid editorial camera matching bold Jesper Landberg framing
+    const camZ = this.width < 900 ? 7.6 : 5.85;
     this.camera.position.x = 0;
     this.camera.position.y = 0.06;
     this.camera.position.z = THREE.MathUtils.lerp(this.camera.position.z, camZ, 0.08);
