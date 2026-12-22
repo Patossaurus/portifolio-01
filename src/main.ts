@@ -4,6 +4,7 @@ import { CrtGalleryWorld } from './webgl/CrtGalleryWorld';
 import { ProjectSheet, shippedToSheet, workbenchToSheet } from './ui/ProjectSheet';
 import { FullIndex, FullIndexEntry } from './ui/FullIndex';
 import { soundEngine } from './audio/SoundEngine';
+import { attachMagnetic } from './ui/magnetic';
 
 // ============================================================================
 // ORDERED FEATURED CAROUSEL (Starts on Hellcome to Transylvania!)
@@ -119,6 +120,13 @@ function bootstrap(): void {
     onDuckClick: () => {
       soundEngine.enableSilent();
       soundEngine.playQuack();
+    },
+    onVortexOutsideClick: () => {
+      if (currentOverlay !== 'none') {
+        currentOverlay = 'none';
+        soundEngine.playClick();
+        updateHudState();
+      }
     }
   });
 
@@ -366,6 +374,7 @@ function bootstrap(): void {
   };
   tickPreloader();
   updateHudState();
+  attachMagnetic(document);
 }
 
 bootstrap();

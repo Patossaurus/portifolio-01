@@ -1,6 +1,7 @@
 import { Lang, ShippedProject, WorkbenchProject } from '../data/projects';
 import { soundEngine } from '../audio/SoundEngine';
 import { ScreenRect } from '../webgl/CrtGalleryWorld';
+import { attachMagnetic } from './magnetic';
 
 export interface MediaFrame {
   src: string;
@@ -392,19 +393,34 @@ export class ProjectSheet {
               ${
                 item.itchUrl
                   ? `<a href="${item.itchUrl}" target="_blank" rel="noopener noreferrer" class="sheet-primary-cta" title="Jogar / Ver no itch.io">
-                      <span>${L === 'pt' ? 'VER NO ITCH.IO' : 'VIEW ON ITCH.IO'}</span>
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                      <span class="btn-prism-text">${L === 'pt' ? 'VER NO ITCH.IO' : 'VIEW ON ITCH.IO'}</span>
+                      <span class="btn-arrow-slot" aria-hidden="true">
+                        <svg class="arrow-a" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                        <svg class="arrow-b" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                      </span>
                     </a>`
                   : ''
               }
               ${
                 item.githubUrl
-                  ? `<a href="${item.githubUrl}" target="_blank" rel="noopener noreferrer" class="sheet-pill-link" title="Repositório GitHub">GITHUB ↗</a>`
+                  ? `<a href="${item.githubUrl}" target="_blank" rel="noopener noreferrer" class="sheet-pill-link" title="Repositório GitHub">
+                      <span class="btn-prism-text">GITHUB</span>
+                      <span class="btn-arrow-slot" aria-hidden="true">
+                        <svg class="arrow-a" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                        <svg class="arrow-b" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                      </span>
+                    </a>`
                   : ''
               }
               ${
                 item.trailerYoutubeId
-                  ? `<a href="https://www.youtube.com/watch?v=${item.trailerYoutubeId}" target="_blank" rel="noopener noreferrer" class="sheet-pill-link" title="Assistir no YouTube">YOUTUBE ↗</a>`
+                  ? `<a href="https://www.youtube.com/watch?v=${item.trailerYoutubeId}" target="_blank" rel="noopener noreferrer" class="sheet-pill-link" title="Assistir no YouTube">
+                      <span class="btn-prism-text">YOUTUBE</span>
+                      <span class="btn-arrow-slot" aria-hidden="true">
+                        <svg class="arrow-a" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                        <svg class="arrow-b" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                      </span>
+                    </a>`
                   : ''
               }
               ${item.tags.slice(0, 3).map((t) => `<span class="sheet-pill">${t}</span>`).join('')}
@@ -492,5 +508,7 @@ export class ProjectSheet {
     document.getElementById('sheet-close-btn')?.addEventListener('click', () => this.close());
     document.getElementById('sheet-prev-inline')?.addEventListener('click', () => this.step(-1));
     document.getElementById('sheet-next-inline')?.addEventListener('click', () => this.step(1));
+
+    attachMagnetic(this.sheetEl);
   }
 }

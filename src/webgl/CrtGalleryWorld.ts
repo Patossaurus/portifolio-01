@@ -108,6 +108,7 @@ export class CrtGalleryWorld {
 
   private onSelectProject: (item: SheetItem, index: number, originRect: ScreenRect) => void;
   private onDuckClick: () => void;
+  private onVortexOutsideClick?: () => void;
   private onCardHover?: (item: SheetItem | null) => void;
 
   constructor(
@@ -116,12 +117,14 @@ export class CrtGalleryWorld {
     callbacks: {
       onSelectProject: (item: SheetItem, index: number, originRect: ScreenRect) => void;
       onDuckClick: () => void;
+      onVortexOutsideClick?: () => void;
       onCardHover?: (item: SheetItem | null) => void;
     }
   ) {
     this.canvas = canvas;
     this.onSelectProject = callbacks.onSelectProject;
     this.onDuckClick = callbacks.onDuckClick;
+    this.onVortexOutsideClick = callbacks.onVortexOutsideClick;
     this.onCardHover = callbacks.onCardHover;
 
     const ctx = canvas.getContext('webgl2', {
@@ -336,12 +339,12 @@ export class CrtGalleryWorld {
       flatShading: true
     });
 
-    // 2 glossy black ducks + 2 golden yellow ducks orbiting cleanly ON the outer ring rim (zero text overlap!)
+    // 2 glossy black ducks + 2 golden yellow ducks orbiting cleanly ON the outer ring rim (clear of text on all aspect ratios!)
     const configs = [
-      { pos: new THREE.Vector3(0.12, 1.48, 0.22), scale: 0.60, gold: true },
-      { pos: new THREE.Vector3(-1.58, -0.18, 0.32), scale: 0.62, gold: false },
-      { pos: new THREE.Vector3(1.18, -1.06, 0.38), scale: 0.62, gold: true },
-      { pos: new THREE.Vector3(-0.48, -1.42, 0.20), scale: 0.56, gold: false }
+      { pos: new THREE.Vector3(0.12, 1.50, 0.22), scale: 0.58, gold: true },
+      { pos: new THREE.Vector3(-1.84, -0.08, 0.30), scale: 0.60, gold: false },
+      { pos: new THREE.Vector3(1.26, -1.08, 0.38), scale: 0.60, gold: true },
+      { pos: new THREE.Vector3(-0.48, -1.44, 0.20), scale: 0.54, gold: false }
     ];
 
     configs.forEach((cfg, idx) => {
@@ -623,8 +626,10 @@ export class CrtGalleryWorld {
     const totalMove = Math.hypot(e.clientX - this.dragStartX, e.clientY - this.dragStartY);
     if (totalMove > 10) return;
 
-    // Click inside Vortex -> check floating 3D Ducks -> pulse central distortion (NO toast!)
+    // Click inside Vortex -> duck click pulses central ring; clicking OUTSIDE the ring closes Profile / Radio!
     if (this.vortexCurrent > 0.5) {
+      if (target.closest('.vortex-card')) return;
+
       this.raycaster.setFromCamera(this.pointer, this.camera);
       for (let i = 0; i < this.floatingDucks.length; i++) {
         const hits = this.raycaster.intersectObject(this.floatingDucks[i].group, true);
@@ -633,6 +638,15 @@ export class CrtGalleryWorld {
           this.onDuckClick();
           return;
         }
+      }
+
+      // Compute normalized aspect-corrected radial distance from center of the chromatic Einstein ring
+      const aspect = this.width / Math.max(this.height, 1);
+      const rx = this.pointer.x * 0.5 * aspect;
+      const ry = this.pointer.y * 0.5;
+      const radialDist = Math.hypot(rx, ry);
+      if (radialDist > 0.43) {
+        this.onVortexOutsideClick?.();
       }
       return;
     }
@@ -704,6 +718,7 @@ export class CrtGalleryWorld {
     let newHoveredDuck = -1;
     this.mouseActiveTarget = 0;
 
+    let outsideVortex = false;
     if (
       !this.interactionLocked &&
       this.carouselVisibleCurrent > 0.6 &&
@@ -728,15 +743,22 @@ export class CrtGalleryWorld {
           break;
         }
       }
+      if (newHoveredDuck < 0) {
+        const aspect = this.width / Math.max(this.height, 1);
+        const radialDist = Math.hypot(this.pointer.x * 0.5 * aspect, this.pointer.y * 0.5);
+        outsideVortex = radialDist > 0.43;
+      }
     }
 
     this.mouseWorldSmooth.lerp(this.mouseWorldTarget, 0.14);
     this.mouseActiveSmooth = THREE.MathUtils.lerp(this.mouseActiveSmooth, this.mouseActiveTarget, 0.12);
 
+    const wantsPointer = newHovered >= 0 || newHoveredDuck >= 0 || outsideVortex;
+    document.documentElement.classList.toggle('is-pointer', wantsPointer);
+
     if (newHovered !== this.hoveredCardIdx || newHoveredDuck !== this.hoveredDuckIdx) {
       this.hoveredCardIdx = newHovered;
       this.hoveredDuckIdx = newHoveredDuck;
-      document.documentElement.classList.toggle('is-pointer', newHovered >= 0 || newHoveredDuck >= 0);
       this.onCardHover?.(newHovered >= 0 ? this.cards[newHovered].item : null);
     }
 
