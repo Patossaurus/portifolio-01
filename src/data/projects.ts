@@ -574,7 +574,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       { label: { pt: 'Mapas', en: 'Arenas' }, value: '5 Mapas Góticos' },
       { label: { pt: 'Demo', en: 'Trial' }, value: 'Demo Grátis' }
     ],
-    coverImage: './media/magus-team-building.jpg',
+    coverImage: './media/magus-team-building-cor.jpg',
     secondaryImage: './media/magus-vs-zombies.jpg',
     extraImages: [
       './media/magus-banner.png',
