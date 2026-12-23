@@ -25,10 +25,12 @@ export interface SheetItem {
   platforms: string;
   languages: { pt: string; en: string };
   price?: string;
+  isEarly?: boolean;
   tags: string[];
   media: MediaFrame[];
   trailerYoutubeId?: string;
   itchUrl?: string;
+  soundtrackUrl?: string;
   demoUrl?: string;
   githubUrl?: string;
   accentColor: string;
@@ -65,6 +67,7 @@ function captionFromSrc(src: string, title: string, idx: number, isGif?: boolean
   if (f.includes('cinder-snake.jpg')) return { pt: 'Batalha de santuário enrolando o chefe Urso de Quartzo', en: 'Coiling around the Quartz Bear shrine boss' };
   if (f.includes('cinder-snake-2')) return { pt: 'Bioma Ember Scar com iluminação térmica dinâmica', en: 'Ember Scar biome with dynamic ember lighting' };
   if (f.includes('adventure')) return { pt: 'Exploração procedural e mutações da serpente', en: 'Procedural exploration & snake mutations' };
+  if (f.includes('team-building')) return { pt: 'A foto do primeiro team building entre magos e zumbis', en: 'Group photo from the first wizard and zombie team building' };
   if (f.includes('magus-vs-zombies.jpg')) return { pt: 'Legião de caveiras da necromante Mórbida', en: 'Necromancer Mórbida’s undead legion' };
   if (f.includes('circus')) return { pt: 'Mapa gótico do Circo Amaldiçoado', en: 'Cursed Circus gothic arena' };
   if (f.includes('cemetery')) return { pt: 'Cemitério noturno (cenário da demo gratuita)', en: 'Moonlit cemetery (free demo arena)' };
@@ -110,7 +113,8 @@ export function shippedToSheet(p: ShippedProject): SheetItem {
     id: p.id,
     title,
     year: p.year,
-    isWip: false,
+    isWip: p.status === 'wip',
+    isEarly: p.status === 'early',
     isStoryboard,
     genre: p.genre,
     tagline: p.tagline,
@@ -125,6 +129,7 @@ export function shippedToSheet(p: ShippedProject): SheetItem {
     media,
     trailerYoutubeId: p.trailerYoutubeId,
     itchUrl: p.itchUrl,
+    soundtrackUrl: p.soundtrackUrl,
     demoUrl: p.demoUrl,
     githubUrl: p.githubUrl,
     accentColor: p.accentColor,
@@ -168,12 +173,55 @@ export function workbenchToSheet(w: WorkbenchProject): SheetItem {
   };
 }
 
+function statusLine(item: SheetItem, L: Lang): string {
+  const pt = L === 'pt';
+  if (item.isWip) return pt ? 'Em desenvolvimento' : 'In development';
+  const state = item.isEarly
+    ? pt ? 'Disponível, em desenvolvimento' : 'Available, in development'
+    : pt ? 'Disponível' : 'Available';
+  return item.price ? `${state} · ${item.price}` : state;
+}
+
+function itchLabel(item: SheetItem, L: Lang): string {
+  const pt = L === 'pt';
+  if (item.isWip) return pt ? 'APOIAR COM US$ 1' : 'SUPPORT WITH $1';
+  return pt ? 'COMPRAR NO ITCH.IO' : 'BUY ON ITCH.IO';
+}
+
+function availabilityNote(item: SheetItem, L: Lang): string {
+  const pt = L === 'pt';
+  let title = '';
+  let text = '';
+  if (item.isWip && item.itchUrl) {
+    title = pt ? 'O JOGO AINDA NÃO ESTÁ À VENDA' : 'THE GAME IS NOT FOR SALE YET';
+    text = pt
+      ? 'O valor de US$ 1 no itch.io é opcional e serve só para apoiar o desenvolvimento. Ele não inclui o jogo. O download da página é apenas a trilha sonora, que é grátis.'
+      : 'The $1 on itch.io is optional and only supports development. It does not include the game. The download on that page is just the soundtrack, which is free.';
+  } else if (item.isWip) {
+    title = pt ? 'AINDA NÃO DISPONÍVEL' : 'NOT AVAILABLE YET';
+    text = pt
+      ? 'Este jogo está em desenvolvimento e ainda não dá para baixar nem comprar.'
+      : 'This game is in development and cannot be downloaded or bought yet.';
+  } else if (item.isEarly) {
+    title = pt ? 'JÁ DÁ PARA JOGAR' : 'PLAYABLE NOW';
+    text = pt
+      ? 'O jogo está à venda e continua em desenvolvimento. Quem compra recebe as próximas versões de graça.'
+      : 'The game is on sale and still in development. Buyers get every new version for free.';
+  }
+  if (!text) return '';
+  return `
+            <div class="sheet-availability sheet-reveal${item.isWip ? ' is-wip' : ''}" style="--d: 230ms">
+              <span class="sheet-section-label">${title}</span>
+              <p>${text}</p>
+            </div>`;
+}
+
 function formatTitle(raw: string): string {
   if (raw === 'LAST STOP') return 'LAST STOP';
   return raw
     .toLowerCase()
     .split(' ')
-    .map((w) => (['to', 'vs', 'de', 'da', 'do', '&'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .map((w, i) => (i > 0 && ['to', 'vs', 'de', 'da', 'do', '&'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
     .join(' ');
 }
 
@@ -432,7 +480,7 @@ export class ProjectSheet {
             <div class="sheet-eyebrow sheet-reveal" style="--d: 80ms">
               ${
                 item.isWip
-                  ? `<span class="sheet-wip-badge">${L === 'pt' ? 'EM PRODUÇÃO' : 'IN DEVELOPMENT'}</span>`
+                  ? `<span class="sheet-wip-badge">${L === 'pt' ? 'EM DESENVOLVIMENTO' : 'IN DEVELOPMENT'}</span>`
                   : `<span class="sheet-genre-label">${item.genre[L]}</span>`
               }
             </div>
@@ -456,9 +504,11 @@ export class ProjectSheet {
               </div>
               <div>
                 <span class="spec-k">${L === 'pt' ? 'STATUS' : 'STATUS'}</span>
-                <span class="spec-v">${item.isWip ? (L === 'pt' ? 'Em desenvolvimento' : 'In development') : `${item.year}${item.price ? ` · ${item.price}` : ''}`}</span>
+                <span class="spec-v">${statusLine(item, L)}</span>
               </div>
             </div>
+
+            ${availabilityNote(item, L)}
 
             <div class="sheet-section sheet-reveal" style="--d: 250ms">
               <span class="sheet-section-label">${L === 'pt' ? 'VISÃO GERAL' : 'OVERVIEW'}</span>
@@ -492,7 +542,7 @@ export class ProjectSheet {
             <div class="sheet-actions-row sheet-reveal" style="--d: 360ms">
               ${
                 item.demoUrl
-                  ? `<a href="${item.demoUrl}" target="_blank" rel="noopener noreferrer" class="sheet-primary-cta" title="${L === 'pt' ? 'Jogar demo grátis no navegador' : 'Play free demo in browser'}">
+                  ? `<a href="${item.demoUrl}" target="_blank" rel="noopener noreferrer" class="sheet-primary-cta" title="${L === 'pt' ? 'Jogar demo grátis' : 'Play the free demo'}">
                       <span class="btn-prism-text">${L === 'pt' ? 'DEMO GRÁTIS' : 'PLAY FREE DEMO'}</span>
                       <span class="btn-arrow-slot" aria-hidden="true">
                         <svg class="arrow-a" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
@@ -503,11 +553,22 @@ export class ProjectSheet {
               }
               ${
                 item.itchUrl
-                  ? `<a href="${item.itchUrl}" target="_blank" rel="noopener noreferrer" class="${item.demoUrl ? 'sheet-pill-link' : 'sheet-primary-cta'}" title="Jogar / Ver no itch.io">
-                      <span class="btn-prism-text">${item.demoUrl ? 'ITCH.IO' : L === 'pt' ? 'VER NO ITCH.IO' : 'VIEW ON ITCH.IO'}</span>
+                  ? `<a href="${item.itchUrl}" target="_blank" rel="noopener noreferrer" class="${item.demoUrl ? 'sheet-pill-link' : 'sheet-primary-cta'}" title="${itchLabel(item, L)}">
+                      <span class="btn-prism-text">${itchLabel(item, L)}</span>
                       <span class="btn-arrow-slot" aria-hidden="true">
                         <svg class="arrow-a" width="${item.demoUrl ? '11' : '13'}" height="${item.demoUrl ? '11' : '13'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
                         <svg class="arrow-b" width="${item.demoUrl ? '11' : '13'}" height="${item.demoUrl ? '11' : '13'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                      </span>
+                    </a>`
+                  : ''
+              }
+              ${
+                item.soundtrackUrl
+                  ? `<a href="${item.soundtrackUrl}" target="_blank" rel="noopener noreferrer" class="sheet-pill-link" title="${L === 'pt' ? 'Trilha sonora grátis no itch.io' : 'Free soundtrack on itch.io'}">
+                      <span class="btn-prism-text">${L === 'pt' ? 'TRILHA GRÁTIS' : 'FREE SOUNDTRACK'}</span>
+                      <span class="btn-arrow-slot" aria-hidden="true">
+                        <svg class="arrow-a" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                        <svg class="arrow-b" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
                       </span>
                     </a>`
                   : ''

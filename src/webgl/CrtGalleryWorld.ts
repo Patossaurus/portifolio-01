@@ -499,22 +499,16 @@ export class CrtGalleryWorld {
     ctx.fillStyle = botGrad;
     ctx.fillRect(0, H - 150, W, 150);
 
-    // Subtle WIP pill only for in-development workbench projects
+    // Full-width band on every game that cannot be played or bought yet
     if (item.isWip) {
-      const label = this.lang === 'pt' ? 'EM PRODUÇÃO' : 'IN DEVELOPMENT';
-      ctx.font = '600 15px "JetBrains Mono", monospace';
-      const tw = ctx.measureText(label).width;
-      const pw = tw + 26;
-      const ph = 30;
-      const px = W - pw - 24;
-      const py = 22;
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.62)';
-      ctx.beginPath();
-      ctx.roundRect(px, py, pw, ph, 15);
-      ctx.fill();
+      const label = this.lang === 'pt' ? 'EM DESENVOLVIMENTO' : 'IN DEVELOPMENT';
+      const bandH = 58;
       ctx.fillStyle = '#FFC83D';
+      ctx.fillRect(0, 0, W, bandH);
+      ctx.font = '700 25px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#0A0A0A';
       ctx.textAlign = 'center';
-      ctx.fillText(label, px + pw / 2, py + 20);
+      ctx.fillText(label, W / 2, bandH / 2 + 9);
     }
 
     // Bottom-left crisp white project title (exact Jesper Landberg placement & weight)

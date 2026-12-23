@@ -18,7 +18,8 @@ export interface ShippedProject {
   index: string;
   title: string;
   year: string;
-  status?: 'shipped' | 'wip';
+  // shipped: à venda | early: à venda e em desenvolvimento | wip: sem jogo para baixar ou comprar
+  status?: 'shipped' | 'early' | 'wip';
   category: 'diegetic' | 'systems';
   genre: LocalizedText;
   tagline: LocalizedText;
@@ -39,6 +40,7 @@ export interface ShippedProject {
   stack: string[];
   githubUrl: string;
   itchUrl: string;
+  soundtrackUrl?: string;
   demoUrl?: string;
   demoBadge?: LocalizedText;
   duckHint?: LocalizedText;
@@ -167,12 +169,13 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     ],
     trailerYoutubeId: 'zLGyrUR9FPY',
     accentColor: '#FF6B1A',
-    platforms: 'Windows',
+    platforms: 'Windows · Web Demo',
     languages: { pt: 'PT-BR · EN', en: 'EN · PT-BR' },
     price: '$5',
     stack: ['Unity', 'Blender', 'Game UI', 'Character Design'],
     githubUrl: 'https://github.com/Patossaurus/hellcome-to-transylvania-jogo',
     itchUrl: 'https://patossaur.itch.io/hellcome-to-transylvania',
+    demoUrl: 'https://patossaur.itch.io/hellcome-to-transylvania-demo',
     duckHint: { pt: '🦆 Patinho vigiando em cima do monitor esquerdo', en: '🦆 Rubber duck perched on the left monitor' }
   },
   {
@@ -180,7 +183,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     index: '02',
     title: 'THE HATCH & THE HAGGLER',
     year: '2026',
-    status: 'shipped',
+    status: 'early',
     category: 'diegetic',
     genre: { pt: 'Dungeon Crawler Roguelite · Art, UI & Process', en: 'Indie Dungeon Crawler · Art, UI & Process' },
     tagline: {
@@ -262,7 +265,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     accentColor: '#FFC83D',
     platforms: 'Web Demo · Windows · macOS',
     languages: { pt: 'PT-BR · EN', en: 'EN · PT-BR' },
-    price: 'Demo Grátis · $5',
+    price: '$5',
     stack: ['Unity', 'Blender', 'Game UI', 'Dungeon Crawler'],
     githubUrl: 'https://github.com/Patossaurus/the-hatch-and-the-haggler-jogo',
     itchUrl: 'https://patossaur.itch.io/the-hatch-and-the-haggler',
@@ -317,7 +320,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     accentColor: '#3CF2B8',
     platforms: 'Windows',
     languages: { pt: 'PT-BR', en: 'PT-BR' },
-    price: '$5.00',
+    price: '$5',
     stack: ['Unity 6', 'C#', 'Diegetic UI', 'Custom Font'],
     githubUrl: 'https://github.com/Patossaurus/night-ward-jogo',
     itchUrl: 'https://patossaur.itch.io/night-ward'
@@ -327,7 +330,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     index: '03',
     title: 'LAST STOP',
     year: '2026',
-    status: 'shipped',
+    status: 'wip',
     category: 'diegetic',
     genre: { pt: 'Horror Psicológico · Cabine CRT', en: 'Psychological Inspection Horror · CRT' },
     tagline: {
@@ -369,10 +372,11 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     accentColor: '#FFC83D',
     platforms: 'Windows · macOS',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
-    price: '$2.75',
+    price: '',
     stack: ['Unity 6', 'CRT Shaders', 'Spatial Audio', 'Systems UX'],
     githubUrl: 'https://github.com/Patossaurus/last-stop-jogo',
     itchUrl: 'https://patossaur.itch.io/last-stop',
+    soundtrackUrl: 'https://patossaur.itch.io/last-stop-soundtrack',
     duckHint: { pt: '🦆 Patinho escondido em cima do monitor de câmera', en: '🦆 Rubber duck spotted atop the CCTV monitor' }
   },
   {
@@ -380,7 +384,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     index: '04',
     title: 'FREQUÊNCIA NACIONAL',
     year: '2026',
-    status: 'shipped',
+    status: 'wip',
     category: 'diegetic',
     genre: { pt: 'Estratégia Satírica · Brasil 1979', en: 'Satirical Strategy · Brazil 1979' },
     tagline: {
@@ -399,18 +403,18 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       pt: [
         '89 ilustrações autorais + 74 efeitos sonoros + 5 faixas originais (de bossa nova conspiratória a samba-rock de auditório).',
         'Começa com Seu Nonato segurando uma antena improvisada em Minas Gerais e escala até cobertura nacional.',
-        'Versão 2.0 publicada para Windows e macOS com trilha gratuita em WAV.'
+        'O jogo voltou para o desenvolvimento. A trilha sonora já está pronta e é gratuita em WAV.'
       ],
       en: [
         '89 original illustrations, 74 sound effects, and 5 seamless music loops (conspiracy bossa nova to 70s samba-rock).',
         'Starts with Seu Nonato holding a makeshift antenna in Minas Gerais and scales nationwide.',
-        'Version 2.0 shipped for Windows & macOS alongside a free WAV soundtrack pack.'
+        'The game is back in development. The soundtrack is finished and free in WAV.'
       ]
     },
     uxMetrics: [
       { label: { pt: 'Escala', en: 'Geo Data' }, value: '27 Estados · 5 Facções' },
       { label: { pt: 'Arte', en: 'Art Direction' }, value: '89 Ilustrações + CRT' },
-      { label: { pt: 'Versão', en: 'Release' }, value: 'v2.0 Win & macOS' }
+      { label: { pt: 'Trilha', en: 'Soundtrack' }, value: '5 faixas WAV' }
     ],
     coverImage: './media/frequencia.jpg',
     secondaryImage: './media/frequencia-brasil.jpg',
@@ -421,10 +425,11 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     accentColor: '#5CE1E6',
     platforms: 'Windows · macOS',
     languages: { pt: 'PT-BR', en: 'PT-BR' },
-    price: '$2.75',
+    price: '',
     stack: ['Unity 6', 'Data Viz UX', 'Geo Maps', 'Sound Design'],
     githubUrl: 'https://github.com/Patossaurus/frequencia-nacional-jogo',
-    itchUrl: 'https://patossaur.itch.io/frequencia-nacional'
+    itchUrl: 'https://patossaur.itch.io/frequencia-nacional',
+    soundtrackUrl: 'https://patossaur.itch.io/frequencia-nacional-trilha'
   },
   {
     id: 'chestbound',
@@ -473,10 +478,11 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     accentColor: '#FFC83D',
     platforms: 'Windows · macOS · Web Demo',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
-    price: '$1.04',
+    price: '$1.90',
     stack: ['Voxel 3D', 'Systems UX', '556-Node Graph', 'WebGL Demo'],
     githubUrl: 'https://github.com/Patossaurus/chestbound-jogo',
     itchUrl: 'https://patossaur.itch.io/chestbound',
+    demoUrl: 'https://patossaur.itch.io/chestbound-demo',
     demoBadge: { pt: 'DEMO NO BROWSER', en: 'BROWSER DEMO' }
   },
   {
@@ -526,7 +532,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     accentColor: '#FF8A1F',
     platforms: 'Windows · macOS',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
-    price: '$1.59',
+    price: '$2.90',
     stack: ['Three.js', 'WebGL', 'Procedural World', 'Shaders'],
     githubUrl: 'https://github.com/Patossaurus/cinder-snake-jogo',
     itchUrl: 'https://patossaur.itch.io/cinder-snake'
@@ -536,7 +542,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     index: '07',
     title: 'MAGUS VS ZOMBIES',
     year: '2026',
-    status: 'shipped',
+    status: 'early',
     category: 'systems',
     genre: { pt: 'Cartoon Horror Horde Survivor', en: 'Cartoon Horror Horde Survivor' },
     tagline: {
@@ -568,9 +574,10 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       { label: { pt: 'Mapas', en: 'Arenas' }, value: '5 Mapas Góticos' },
       { label: { pt: 'Demo', en: 'Trial' }, value: 'Demo Grátis' }
     ],
-    coverImage: './media/magus-banner.png',
+    coverImage: './media/magus-team-building.jpg',
     secondaryImage: './media/magus-vs-zombies.jpg',
     extraImages: [
+      './media/magus-banner.png',
       './media/magus-circus.jpg',
       './media/magus-cemetery.jpg',
       './media/magus-vs-zombies-2.jpg'
@@ -579,10 +586,11 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     accentColor: '#C96BFF',
     platforms: 'Windows · macOS',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
-    price: '$2.75',
+    price: '$5',
     stack: ['Unity 6', 'Card UI', 'Horde Systems', 'VFX'],
     githubUrl: 'https://github.com/Patossaurus/magus-vs-zombies-jogo',
     itchUrl: 'https://patossaur.itch.io/magus-vs-zombies',
+    demoUrl: 'https://patossaur.itch.io/magus-vs-zombies-demo',
     demoBadge: { pt: 'DEMO GRÁTIS', en: 'FREE DEMO' }
   },
   {
@@ -590,7 +598,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     index: '08',
     title: 'TORMENT ALIENS',
     year: '2026',
-    status: 'shipped',
+    status: 'early',
     category: 'systems',
     genre: { pt: 'Horde-Survival 2.5D · Fortaleza Medieval', en: '2.5D Horde-Survival · Medieval Fortress' },
     tagline: {
@@ -632,7 +640,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     accentColor: '#E63946',
     platforms: 'Windows · macOS',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
-    price: '$1.59',
+    price: '$2.90',
     stack: ['JavaScript', '2.5D Engine', 'Live Audio Synth', 'Combat UX'],
     githubUrl: 'https://github.com/Patossaurus/torment-aliens-jogo',
     itchUrl: 'https://patossaur.itch.io/torment-aliens'
@@ -802,7 +810,7 @@ export const SOUNDTRACK_PACKS: SoundtrackPack[] = [
       pt: 'Uma valsa melancólica que perde algumas notas a cada noite a bordo do trem.',
       en: 'One waltz that loses a few notes every night aboard the unstoppable train.'
     },
-    itchUrl: 'https://patossaur.itch.io',
+    itchUrl: 'https://patossaur.itch.io/last-stop-soundtrack',
     baseHz: 196,
     chord: [1, 1.189, 1.498, 1.782]
   },
@@ -830,7 +838,7 @@ export const SOUNDTRACK_PACKS: SoundtrackPack[] = [
       pt: 'Seis faixas medievais sombrias sintetizadas ao vivo pela própria engine.',
       en: 'Six dark medieval tracks synthesized live by the game’s own engine.'
     },
-    itchUrl: 'https://patossaur.itch.io',
+    itchUrl: 'https://patossaur.itch.io/torment-aliens-soundtrack',
     baseHz: 146.83,
     chord: [1, 1.189, 1.414, 1.782]
   }

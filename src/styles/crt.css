@@ -803,6 +803,24 @@ button {
   max-width: 46ch;
 }
 
+.sheet-availability {
+  margin-top: 1.8rem;
+  padding: 1.4rem 1.7rem;
+  border-radius: 1.4rem;
+  background: #efede8;
+  max-width: 46ch;
+}
+
+.sheet-availability.is-wip {
+  background: #ffc83d;
+}
+
+.sheet-availability p {
+  font-size: 1.3rem;
+  line-height: 1.52;
+  color: #0a0a0a;
+}
+
 .sheet-ux-card {
   margin-top: 1.6rem;
   padding: 1.5rem 1.7rem;
@@ -1286,7 +1304,9 @@ button {
 @media (max-width: 960px) {
   .sheet-scroller {
     overflow-y: auto;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    /* max-content: senao as linhas encolhem e as fotos cobrem o texto */
+    grid-auto-rows: max-content;
     padding: 6.5rem 2.4rem 3rem;
     gap: 3rem;
   }

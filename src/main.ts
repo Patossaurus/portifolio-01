@@ -11,13 +11,14 @@ import { attachMagnetic } from './ui/magnetic';
 const FEATURED_ORDER = [
   'hellcome',
   'hatch-haggler',
+  'magus-vs-zombies',
   'night-ward',
-  'last-stop',
-  'frequencia-nacional',
   'chestbound',
   'cinder-snake',
-  'magus-vs-zombies',
-  'torment-aliens'
+  'torment-aliens',
+  // Em desenvolvimento (sem jogo para baixar), logo antes da bancada
+  'last-stop',
+  'frequencia-nacional'
 ];
 
 const FEATURED_PROJECTS = FEATURED_ORDER.map(
@@ -33,7 +34,7 @@ const I18N: Record<Lang, Record<string, string>> = {
     drag_hint: 'ARRASTE OU ROLE · CLIQUE PARA ABRIR',
     profile_bio:
       'Pedro Alves (@patossaurus), UX/UI Designer baseado em Sorocaba, Brasil. Ampla experiência projetando produtos SaaS complexos para grandes indústrias — e aplicando a mesma obsessão por clareza, sistemas e direção visual nos jogos indie que crio e publico.',
-    profile_meta: '6+ ANOS EM SAAS INDUSTRIAL · 09 JOGOS PUBLICADOS · 03 NA BANCADA',
+    profile_meta: '6+ ANOS EM SAAS INDUSTRIAL · 07 JOGOS DISPONÍVEIS · 05 EM DESENVOLVIMENTO',
     radio_bio:
       'Rádio Saudade · 56.3 MHz. Trilha de rádio antigo direto da recepção de Hellcome to Transylvania — valsa, bolero, tango e seresta.',
     radio_mute: 'SILENCIAR RÁDIO'
@@ -42,7 +43,7 @@ const I18N: Record<Lang, Record<string, string>> = {
     drag_hint: 'DRAG OR SCROLL · CLICK TO OPEN',
     profile_bio:
       'Pedro Alves (@patossaurus), UX/UI Designer based in Sorocaba, Brazil. Deep experience designing complex SaaS products for large industries — bringing the same obsession with clarity, systems, and visual direction into the indie games I create and ship.',
-    profile_meta: '6+ YEARS INDUSTRIAL SAAS · 09 SHIPPED GAMES · 03 ON WORKBENCH',
+    profile_meta: '6+ YEARS INDUSTRIAL SAAS · 07 GAMES AVAILABLE · 05 IN DEVELOPMENT',
     radio_bio:
       'Rádio Saudade · 56.3 MHz. Old-time tube radio tunes straight from the front desk of Hellcome to Transylvania — waltz, bolero, tango, and seresta.',
     radio_mute: 'MUTE RADIO'
@@ -71,14 +72,14 @@ function formatIndexLabel(raw: string): string {
   return raw
     .toLowerCase()
     .split(' ')
-    .map((w) => (['to', 'vs', 'de', 'da', 'do', '&'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .map((w, i) => (i > 0 && ['to', 'vs', 'de', 'da', 'do', '&'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
     .join(' ');
 }
 
 function bootstrap(): void {
   const canvas = document.getElementById('webgl-canvas') as HTMLCanvasElement;
 
-  // All 12 projects (8 Shipped + 4 Workbench) unified in ProjectSheet & Full Index!
+  // All 12 projects (7 available + 5 in development) unified in ProjectSheet & Full Index!
   const allSheets = [
     ...FEATURED_PROJECTS.map(shippedToSheet),
     ...WORKBENCH_PROJECTS.map(workbenchToSheet)
