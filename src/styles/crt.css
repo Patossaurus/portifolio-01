@@ -1348,7 +1348,8 @@ button {
 
 /* ==================== CELULAR: PENTE FINO ==================== */
 
-.sheet-next-end {
+.sheet-next-end,
+.sheet-hero {
   display: none;
 }
 
@@ -1382,11 +1383,40 @@ a {
   .sheet-close-btn {
     width: 44px;
     height: 44px;
+    border-color: rgba(255, 255, 255, 0.38);
   }
 
   .sheet-nav-btn {
     width: 42px;
     height: 42px;
+  }
+
+  .sheet-scroller {
+    padding-top: 0;
+    gap: 2.4rem;
+  }
+
+  .sheet-hero {
+    display: block;
+    height: clamp(170px, 29dvh, 260px);
+    margin: 0 -2.4rem;
+    overflow: hidden;
+    background: #0a0a0a;
+  }
+
+  .sheet-hero img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 58%;
+    will-change: transform;
+  }
+
+  /* O titulo destas capas comeca na borda esquerda */
+  .sheet-hero[data-id='night-ward'] img,
+  .sheet-hero[data-id='torment-aliens'] img {
+    object-position: 0 50%;
   }
 
   .sheet-next-end {

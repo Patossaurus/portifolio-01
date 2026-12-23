@@ -490,6 +490,11 @@ export class ProjectSheet {
       </button>
 
       <div id="sheet-scroller" class="sheet-scroller">
+        <!-- Celular: abre com uma faixa da capa, para a ficha nao comecar so com texto -->
+        <div class="sheet-hero" data-id="${item.id}" aria-hidden="true">
+          <img id="sheet-hero-img" src="${item.cardImage}" alt="" decoding="async" />
+        </div>
+
         <aside class="sheet-left">
           <div id="sheet-left-top" class="sheet-left-top">
             <div class="sheet-eyebrow sheet-reveal" style="--d: 80ms">
@@ -789,8 +794,16 @@ export class ProjectSheet {
     progressBtn?.addEventListener('click', onProgressClick);
     track.addEventListener('click', onPosterClick);
 
+    const heroImg = document.getElementById('sheet-hero-img');
+    const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const onMobileScroll = () => {
-      if (!isMobileStack() || !ring) return;
+      if (!isMobileStack()) return;
+      // Capa sobe um pouco mais devagar que o texto
+      if (heroImg && !calmMotion && scroller.scrollTop < 420) {
+        heroImg.style.transform = `translate3d(0, ${(scroller.scrollTop * 0.28).toFixed(1)}px, 0)`;
+      }
+      if (!ring) return;
       const maxS = scroller.scrollHeight - scroller.clientHeight;
       const p = maxS > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / maxS)) : 0;
       ring.style.strokeDashoffset = String(circumference * (1 - p));
