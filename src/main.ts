@@ -32,6 +32,7 @@ const FEATURED_PROJECTS = FEATURED_ORDER.map(
 const I18N: Record<Lang, Record<string, string>> = {
   pt: {
     drag_hint: 'ARRASTE OU ROLE · CLIQUE PARA ABRIR',
+    drag_hint_touch: 'ROLE · TOQUE PARA ABRIR',
     profile_bio:
       'Pedro Alves (@patossaurus), UX/UI Designer baseado em Sorocaba, Brasil. Ampla experiência projetando produtos SaaS complexos para grandes indústrias — e aplicando a mesma obsessão por clareza, sistemas e direção visual nos jogos indie que crio e publico.',
     profile_meta: '6+ ANOS EM SAAS INDUSTRIAL · 07 JOGOS DISPONÍVEIS · 05 EM DESENVOLVIMENTO',
@@ -41,6 +42,7 @@ const I18N: Record<Lang, Record<string, string>> = {
   },
   en: {
     drag_hint: 'DRAG OR SCROLL · CLICK TO OPEN',
+    drag_hint_touch: 'SCROLL · TAP TO OPEN',
     profile_bio:
       'Pedro Alves (@patossaurus), UX/UI Designer based in Sorocaba, Brazil. Deep experience designing complex SaaS products for large industries — bringing the same obsession with clarity, systems, and visual direction into the indie games I create and ship.',
     profile_meta: '6+ YEARS INDUSTRIAL SAAS · 07 GAMES AVAILABLE · 05 IN DEVELOPMENT',
@@ -102,14 +104,19 @@ function bootstrap(): void {
 
   let world!: CrtGalleryWorld;
 
+  let hintDismissed = false;
+
   const sheet = new ProjectSheet(allSheets, (isOpen, idx) => {
+    // Botao voltar do celular fecha a ficha em vez de sair do site
+    if (isOpen && !history.state?.sheet) history.pushState({ sheet: true }, '');
+    else if (!isOpen && history.state?.sheet) history.back();
     world.setInteractionLocked(isOpen);
     world.setExpandedCard(isOpen ? idx : null);
     if (!isOpen && idx < allSheets.length) {
       world.focusProjectByIndex(idx);
     }
     const hint = document.getElementById('drag-hint');
-    if (hint) hint.classList.toggle('is-hidden', isOpen || currentView !== 'featured' || currentOverlay !== 'none');
+    if (hint) hint.classList.toggle('is-hidden', hintDismissed || isOpen || currentView !== 'featured' || currentOverlay !== 'none');
   });
 
   // Pass ALL 12 projects (8 Shipped + 4 In Development) into the infinite 3D CRT Monitor Carousel!
@@ -183,8 +190,9 @@ function bootstrap(): void {
     const showFull = currentView === 'full' && !vortexActive;
     fullIndex.setActive(showFull);
     world.setCarouselVisible(currentView === 'featured');
+    document.querySelector('.corner-hud')?.classList.toggle('has-scrim', currentView === 'featured' && !vortexActive);
 
-    dragHint.classList.toggle('is-hidden', currentView !== 'featured' || vortexActive || sheet.isOpen());
+    dragHint.classList.toggle('is-hidden', hintDismissed || currentView !== 'featured' || vortexActive || sheet.isOpen());
 
     // Update active pill inside Rádio overlay
     const activeStation = soundEngine.getActiveStationId();
@@ -249,10 +257,24 @@ function bootstrap(): void {
 
   // Hide drag hint gently after first drag/scroll
   const dismissHint = () => {
+    hintDismissed = true;
     dragHint.classList.add('is-hidden');
     window.removeEventListener('wheel', dismissHint);
+    window.removeEventListener('touchmove', dismissHint);
   };
   window.addEventListener('wheel', dismissHint, { passive: true });
+  window.addEventListener('touchmove', dismissHint, { passive: true });
+
+  window.addEventListener('popstate', () => {
+    if (sheet.isOpen()) sheet.close();
+  });
+  if (history.state?.sheet) history.replaceState(null, '');
+
+  // Quem usa o dedo le "toque", nao "clique"
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    dragHint.dataset.i18n = 'drag_hint_touch';
+    dragHint.textContent = I18N[currentLang].drag_hint_touch;
+  }
 
   // Rádio Saudade Station Pills inside Vortex Overlay
   document.querySelectorAll<HTMLButtonElement>('.radio-freq-pill').forEach((btn) => {

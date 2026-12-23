@@ -1,0 +1,448 @@
+// Gerado por scripts/midia.py: [largura, altura, tem versao de celular]
+export const MEDIA_INFO: Record<string, [number, number, number]> = {
+  "./media/arctic-station-cover.png": [
+    480,
+    270,
+    0
+  ],
+  "./media/arctic-station.webp": [
+    480,
+    270,
+    0
+  ],
+  "./media/cases/hatch/01-abertura.jpg": [
+    2800,
+    1800,
+    1
+  ],
+  "./media/cases/hatch/02-resumo.jpg": [
+    2800,
+    1800,
+    1
+  ],
+  "./media/cases/hatch/03-masmorra.webp": [
+    560,
+    316,
+    0
+  ],
+  "./media/cases/hatch/04-origem.jpg": [
+    2800,
+    2000,
+    1
+  ],
+  "./media/cases/hatch/05-mercador.jpg": [
+    2800,
+    2180,
+    1
+  ],
+  "./media/cases/hatch/06-logo.jpg": [
+    2800,
+    2420,
+    1
+  ],
+  "./media/cases/hatch/07-do-traco-ao-jogo.webp": [
+    1400,
+    900,
+    0
+  ],
+  "./media/cases/hatch/08-herois.jpg": [
+    2800,
+    2660,
+    1
+  ],
+  "./media/cases/hatch/09-caricaturas.jpg": [
+    2800,
+    1600,
+    1
+  ],
+  "./media/cases/hatch/10-ranks.jpg": [
+    2800,
+    2260,
+    1
+  ],
+  "./media/cases/hatch/11-anel.webp": [
+    560,
+    316,
+    0
+  ],
+  "./media/cases/hatch/12-anel.jpg": [
+    2800,
+    2240,
+    1
+  ],
+  "./media/cases/hatch/13-itens.jpg": [
+    2800,
+    2660,
+    1
+  ],
+  "./media/cases/hatch/14-lugares.jpg": [
+    2800,
+    2160,
+    1
+  ],
+  "./media/cases/hatch/15-arenas.jpg": [
+    2800,
+    2840,
+    1
+  ],
+  "./media/cases/hatch/16-monstros.jpg": [
+    2800,
+    1660,
+    1
+  ],
+  "./media/cases/hatch/17-loja-viva.webp": [
+    1400,
+    788,
+    0
+  ],
+  "./media/cases/hatch/18-ciclo.jpg": [
+    2800,
+    2060,
+    1
+  ],
+  "./media/cases/hatch/19-bau.webp": [
+    560,
+    316,
+    0
+  ],
+  "./media/cases/hatch/20-interface.jpg": [
+    2800,
+    2780,
+    1
+  ],
+  "./media/cases/hatch/21-lixeira.jpg": [
+    2800,
+    1860,
+    1
+  ],
+  "./media/cases/hatch/22-galeria.jpg": [
+    2800,
+    3160,
+    1
+  ],
+  "./media/cases/hatch/23-final.jpg": [
+    2800,
+    2160,
+    1
+  ],
+  "./media/cases/hellcome/01-abertura.jpg": [
+    2800,
+    1920,
+    1
+  ],
+  "./media/cases/hellcome/02-resumo.jpg": [
+    2800,
+    1800,
+    1
+  ],
+  "./media/cases/hellcome/04-chegada.webp": [
+    900,
+    506,
+    0
+  ],
+  "./media/cases/hellcome/05-prototipo.jpg": [
+    2800,
+    2020,
+    1
+  ],
+  "./media/cases/hellcome/06-vampiro.jpg": [
+    2800,
+    2160,
+    1
+  ],
+  "./media/cases/hellcome/07-estilos.jpg": [
+    2800,
+    2160,
+    1
+  ],
+  "./media/cases/hellcome/08-do-traco-ao-jogo.webp": [
+    1400,
+    900,
+    0
+  ],
+  "./media/cases/hellcome/09-elenco.jpg": [
+    2800,
+    2660,
+    1
+  ],
+  "./media/cases/hellcome/10-caricaturas.jpg": [
+    2800,
+    3800,
+    1
+  ],
+  "./media/cases/hellcome/11-anomalias.jpg": [
+    2800,
+    2080,
+    1
+  ],
+  "./media/cases/hellcome/12-lupa.webp": [
+    900,
+    506,
+    0
+  ],
+  "./media/cases/hellcome/13-boneca.jpg": [
+    2800,
+    2160,
+    1
+  ],
+  "./media/cases/hellcome/14-recepcao.jpg": [
+    2800,
+    2160,
+    1
+  ],
+  "./media/cases/hellcome/15-recepcao.jpg": [
+    2800,
+    2540,
+    1
+  ],
+  "./media/cases/hellcome/16-recepcao-viva.webp": [
+    1400,
+    788,
+    0
+  ],
+  "./media/cases/hellcome/17-itens.jpg": [
+    2800,
+    1880,
+    1
+  ],
+  "./media/cases/hellcome/18-ciclo.jpg": [
+    2800,
+    2060,
+    1
+  ],
+  "./media/cases/hellcome/19-ataque.webp": [
+    900,
+    506,
+    0
+  ],
+  "./media/cases/hellcome/20-interface.jpg": [
+    2800,
+    2780,
+    1
+  ],
+  "./media/cases/hellcome/21-mercador.webp": [
+    900,
+    506,
+    0
+  ],
+  "./media/cases/hellcome/22-trailer.jpg": [
+    2800,
+    2360,
+    1
+  ],
+  "./media/cases/hellcome/23-galeria.jpg": [
+    2800,
+    3200,
+    1
+  ],
+  "./media/cases/hellcome/24-final.jpg": [
+    2800,
+    2160,
+    1
+  ],
+  "./media/chestbound-2.jpg": [
+    960,
+    540,
+    0
+  ],
+  "./media/chestbound-backpack.jpg": [
+    960,
+    540,
+    0
+  ],
+  "./media/chestbound-banner.png": [
+    960,
+    320,
+    0
+  ],
+  "./media/chestbound-combo.jpg": [
+    960,
+    540,
+    0
+  ],
+  "./media/chestbound.jpg": [
+    960,
+    540,
+    0
+  ],
+  "./media/cinder-snake-2.jpg": [
+    1600,
+    900,
+    1
+  ],
+  "./media/cinder-snake-adventure.jpg": [
+    1600,
+    900,
+    1
+  ],
+  "./media/cinder-snake-banner.png": [
+    960,
+    320,
+    0
+  ],
+  "./media/cinder-snake-cover.png": [
+    630,
+    500,
+    0
+  ],
+  "./media/cinder-snake.jpg": [
+    1600,
+    900,
+    1
+  ],
+  "./media/do-not-deliver-cover.png": [
+    480,
+    270,
+    0
+  ],
+  "./media/do-not-deliver.webp": [
+    480,
+    270,
+    0
+  ],
+  "./media/frequencia-2.jpg": [
+    1600,
+    900,
+    1
+  ],
+  "./media/frequencia-brasil.jpg": [
+    1600,
+    900,
+    1
+  ],
+  "./media/frequencia-mapa.jpg": [
+    1600,
+    900,
+    1
+  ],
+  "./media/frequencia.jpg": [
+    1600,
+    900,
+    1
+  ],
+  "./media/last-stop-2.jpg": [
+    1920,
+    1080,
+    1
+  ],
+  "./media/last-stop-manifest.jpg": [
+    1920,
+    1080,
+    1
+  ],
+  "./media/last-stop-notebook.jpg": [
+    1920,
+    1080,
+    1
+  ],
+  "./media/last-stop.jpg": [
+    1920,
+    1080,
+    1
+  ],
+  "./media/last-stop.webp": [
+    560,
+    315,
+    0
+  ],
+  "./media/lighthouse-cover.png": [
+    480,
+    270,
+    0
+  ],
+  "./media/lighthouse.webp": [
+    480,
+    270,
+    0
+  ],
+  "./media/magus-banner.png": [
+    960,
+    320,
+    0
+  ],
+  "./media/magus-cemetery.jpg": [
+    1280,
+    720,
+    0
+  ],
+  "./media/magus-circus.jpg": [
+    1280,
+    720,
+    0
+  ],
+  "./media/magus-team-building-cor.jpg": [
+    2240,
+    1440,
+    1
+  ],
+  "./media/magus-vs-zombies-2.jpg": [
+    1280,
+    720,
+    0
+  ],
+  "./media/magus-vs-zombies.jpg": [
+    1280,
+    720,
+    0
+  ],
+  "./media/magus-vs-zombies.webp": [
+    480,
+    270,
+    0
+  ],
+  "./media/night-ward-2.jpg": [
+    1280,
+    720,
+    0
+  ],
+  "./media/night-ward-banner.png": [
+    960,
+    320,
+    0
+  ],
+  "./media/night-ward-decision.jpg": [
+    1280,
+    720,
+    0
+  ],
+  "./media/night-ward-ruler.jpg": [
+    1280,
+    720,
+    0
+  ],
+  "./media/night-ward.jpg": [
+    1280,
+    720,
+    0
+  ],
+  "./media/night-ward.webp": [
+    560,
+    315,
+    0
+  ],
+  "./media/torment-aliens.jpg": [
+    1280,
+    720,
+    0
+  ],
+  "./media/torment-aliens.webp": [
+    560,
+    315,
+    0
+  ],
+  "./media/torment-banner.png": [
+    960,
+    320,
+    0
+  ],
+  "./media/torment-chains.jpg": [
+    1280,
+    720,
+    0
+  ],
+  "./media/torment-matriarch.jpg": [
+    1280,
+    720,
+    0
+  ]
+};

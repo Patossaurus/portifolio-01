@@ -73,6 +73,7 @@ export const crtCardVertexShader = /* glsl */ `
   uniform float uExpand;
   uniform vec3 uMouseWorld;
   uniform float uMouseActive;
+  uniform float uVertical;
 
   varying vec2 vUv;
   varying vec3 vNormal;
@@ -132,6 +133,32 @@ export const crtCardVertexShader = /* glsl */ `
     return outP;
   }
 
+  // Celular: a mesma fita, correndo de cima para baixo. O card do centro avanca,
+  // os de cima e de baixo recuam como num tambor, com um leve S para os lados.
+  vec3 deformVertical(vec3 p) {
+    float q = -p.y;
+    float mask = 1.0 - uExpand;
+    float vCap = softCap(uVelocity * 0.42);
+    float vMag = abs(vCap);
+    float phase = uScroll * 0.28;
+
+    float restZ = sin(q * 0.70 + 1.75) * 0.95;
+    float dynamicZ = sin(q * 0.82 + 2.55 - phase) * vMag * 0.42 + cos(q * 0.48 + phase * 0.6) * vCap * 0.18;
+
+    float flank = 0.55 + 0.45 * smoothstep(0.5, 4.2, abs(q));
+    float a = sin(q * 0.68 - phase * 0.85) * vCap * 0.36 * flank * mask;
+    float rx = p.x * cos(a) - p.z * sin(a);
+    float rz = p.x * sin(a) + p.z * cos(a);
+
+    float sway = sin(q * 0.62 + 0.35) * 0.13 + sin(q * 0.78 - phase) * vMag * 0.10;
+    float shearY = sin(p.x * 1.65 + q * 0.52 - phase) * vCap * 0.085;
+    return vec3(rx + sway * mask, p.y + shearY * mask, rz + (restZ + dynamicZ) * mask);
+  }
+
+  vec3 deform(vec3 p) {
+    return uVertical > 0.5 ? deformVertical(p) : deformRibbon(p);
+  }
+
   void main() {
     vUv = uv;
 
@@ -140,9 +167,9 @@ export const crtCardVertexShader = /* glsl */ `
 
     // Exact analytical surface normals via finite differences (captures BOTH ribbon crests AND cursor ripple!)
     float eps = 0.024;
-    vec3 pos = deformRibbon(baseP);
-    vec3 posX = deformRibbon(baseP + vec3(eps, 0.0, 0.0));
-    vec3 posY = deformRibbon(baseP + vec3(0.0, eps, 0.0));
+    vec3 pos = deform(baseP);
+    vec3 posX = deform(baseP + vec3(eps, 0.0, 0.0));
+    vec3 posY = deform(baseP + vec3(0.0, eps, 0.0));
 
     vec3 tangent = normalize(posX - pos);
     vec3 bitangent = normalize(posY - pos);

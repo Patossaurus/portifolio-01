@@ -118,7 +118,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       { src: './media/cases/hellcome/01-abertura.jpg' },
       { src: './media/cases/hellcome/02-resumo.jpg' },
       {
-        src: './media/cases/hellcome/04-chegada.gif',
+        src: './media/cases/hellcome/04-chegada.webp',
         isGif: true,
         caption: {
           pt: 'Todo hóspede toca o sino e se apresenta no balcão.',
@@ -128,12 +128,12 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       { src: './media/cases/hellcome/05-prototipo.jpg' },
       { src: './media/cases/hellcome/06-vampiro.jpg' },
       { src: './media/cases/hellcome/07-estilos.jpg' },
-      { src: './media/cases/hellcome/08-do-traco-ao-jogo.gif', isGif: true },
+      { src: './media/cases/hellcome/08-do-traco-ao-jogo.webp', isGif: true },
       { src: './media/cases/hellcome/09-elenco.jpg' },
       { src: './media/cases/hellcome/10-caricaturas.jpg' },
       { src: './media/cases/hellcome/11-anomalias.jpg' },
       {
-        src: './media/cases/hellcome/12-lupa.gif',
+        src: './media/cases/hellcome/12-lupa.webp',
         isGif: true,
         caption: {
           pt: 'A lupa revela o que o rosto tenta esconder.',
@@ -143,11 +143,11 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       { src: './media/cases/hellcome/13-boneca.jpg' },
       { src: './media/cases/hellcome/14-recepcao.jpg' },
       { src: './media/cases/hellcome/15-recepcao.jpg' },
-      { src: './media/cases/hellcome/16-recepcao-viva.gif', isGif: true },
+      { src: './media/cases/hellcome/16-recepcao-viva.webp', isGif: true },
       { src: './media/cases/hellcome/17-itens.jpg' },
       { src: './media/cases/hellcome/18-ciclo.jpg' },
       {
-        src: './media/cases/hellcome/19-ataque.gif',
+        src: './media/cases/hellcome/19-ataque.webp',
         isGif: true,
         caption: {
           pt: 'Recusou o hóspede errado: espere o vermelho e atire.',
@@ -156,7 +156,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       },
       { src: './media/cases/hellcome/20-interface.jpg' },
       {
-        src: './media/cases/hellcome/21-mercador.gif',
+        src: './media/cases/hellcome/21-mercador.webp',
         isGif: true,
         caption: {
           pt: 'Noite sim, noite não, alguém abre uma maleta sobre o balcão.',
@@ -220,7 +220,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       { src: './media/cases/hatch/01-abertura.jpg' },
       { src: './media/cases/hatch/02-resumo.jpg' },
       {
-        src: './media/cases/hatch/03-masmorra.gif',
+        src: './media/cases/hatch/03-masmorra.webp',
         isGif: true,
         caption: {
           pt: 'Alçapão abaixo, tocha na mão.',
@@ -230,12 +230,12 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       { src: './media/cases/hatch/04-origem.jpg' },
       { src: './media/cases/hatch/05-mercador.jpg' },
       { src: './media/cases/hatch/06-logo.jpg' },
-      { src: './media/cases/hatch/07-do-traco-ao-jogo.gif', isGif: true },
+      { src: './media/cases/hatch/07-do-traco-ao-jogo.webp', isGif: true },
       { src: './media/cases/hatch/08-herois.jpg' },
       { src: './media/cases/hatch/09-caricaturas.jpg' },
       { src: './media/cases/hatch/10-ranks.jpg' },
       {
-        src: './media/cases/hatch/11-anel.gif',
+        src: './media/cases/hatch/11-anel.webp',
         isGif: true,
         caption: {
           pt: 'Acerte o branco, desvie do vermelho e mantenha o combo vivo.',
@@ -247,10 +247,10 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       { src: './media/cases/hatch/14-lugares.jpg' },
       { src: './media/cases/hatch/15-arenas.jpg' },
       { src: './media/cases/hatch/16-monstros.jpg' },
-      { src: './media/cases/hatch/17-loja-viva.gif', isGif: true },
+      { src: './media/cases/hatch/17-loja-viva.webp', isGif: true },
       { src: './media/cases/hatch/18-ciclo.jpg' },
       {
-        src: './media/cases/hatch/19-bau.gif',
+        src: './media/cases/hatch/19-bau.webp',
         isGif: true,
         caption: {
           pt: 'Tudo o que você vê aqui, você precisa carregar.',
@@ -316,7 +316,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       './media/night-ward-decision.jpg',
       './media/night-ward-ruler.jpg'
     ],
-    gifPreview: './media/night-ward.gif',
+    gifPreview: './media/night-ward.webp',
     accentColor: '#3CF2B8',
     platforms: 'Windows',
     languages: { pt: 'PT-BR', en: 'PT-BR' },
@@ -368,7 +368,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       './media/last-stop-manifest.jpg',
       './media/last-stop-notebook.jpg'
     ],
-    gifPreview: './media/last-stop.gif',
+    gifPreview: './media/last-stop.webp',
     accentColor: '#FFC83D',
     platforms: 'Windows · macOS',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
@@ -582,7 +582,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       './media/magus-cemetery.jpg',
       './media/magus-vs-zombies-2.jpg'
     ],
-    gifPreview: './media/magus-vs-zombies.gif',
+    gifPreview: './media/magus-vs-zombies.webp',
     accentColor: '#C96BFF',
     platforms: 'Windows · macOS',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
@@ -636,7 +636,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       './media/torment-chains.jpg',
       './media/torment-matriarch.jpg'
     ],
-    gifPreview: './media/torment-aliens.gif',
+    gifPreview: './media/torment-aliens.webp',
     accentColor: '#E63946',
     platforms: 'Windows · macOS',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
@@ -675,7 +675,7 @@ export const WORKBENCH_PROJECTS: WorkbenchProject[] = [
       ]
     },
     coverImage: './media/lighthouse-cover.png',
-    gif: './media/lighthouse.gif',
+    gif: './media/lighthouse.webp',
     accent: '#5CE1E6',
     stack: ['Narrative Horror', 'Radio UI', 'Prototype', 'WIP']
   },
@@ -706,7 +706,7 @@ export const WORKBENCH_PROJECTS: WorkbenchProject[] = [
       ]
     },
     coverImage: './media/arctic-station-cover.png',
-    gif: './media/arctic-station.gif',
+    gif: './media/arctic-station.webp',
     accent: '#3CF2B8',
     stack: ['Inspection Horror', '1986 Console UI', 'Pixel Art', 'WIP']
   },
@@ -737,7 +737,7 @@ export const WORKBENCH_PROJECTS: WorkbenchProject[] = [
       ]
     },
     coverImage: './media/do-not-deliver-cover.png',
-    gif: './media/do-not-deliver.gif',
+    gif: './media/do-not-deliver.webp',
     accent: '#FF6B1A',
     stack: ['Incremental', 'Cosmic Horror', 'CCTV UI', 'WIP']
   }

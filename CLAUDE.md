@@ -35,6 +35,13 @@ Guia de contexto para continuar este projeto no Claude Code (macOS / Windows) se
 - **[src/styles/crt.css](src/styles/crt.css)**: todos os estilos, hovers inspirados no `jesperlandberg.com` e responsividade.
 - **[vercel.json](vercel.json)**: headers de segurança OWASP A+ (CSP com `script-src 'self'` e `frame-src https://www.youtube-nocookie.com`, HSTS preload, `X-Frame-Options: DENY`, `nosniff`, COOP/CORP, `Permissions-Policy`) + rewrites SPA.
 
+## Celular
+- **Tela em pé** (`isCompact()`, proporção < 0,9): o carrossel vira uma **fita vertical infinita** (`deformVertical` no shader, `uVertical`), que segue o dedo e desacelera com o embalo do gesto. Deitado e no computador continua horizontal.
+- O alvo do toque sai do próprio evento (`updatePointer`): toque não gera `pointermove` antes. Dedo não tem hover (`touchMode`).
+- Botão voltar do celular fecha a ficha (`history.pushState` em `main.ts`). No fim das imagens há o botão "Próximo jogo".
+- Estilos no fim de `crt.css`, seção "CELULAR: PENTE FINO". Alvos de toque com 42 px ou mais.
+- **Mídias:** depois de trocar ou adicionar imagens, rode `python3 scripts/midia.py` (Pillow, `cwebp`, `gif2webp`). Ele gera `media/cards/<id>.webp`, as versões `-m.webp`, converte GIF em WebP e atualiza `src/data/mediaInfo.ts`.
+
 ## Como Adicionar os Próximos Cases do Repo `Patossaurus/portifolios`
 Hellcome e The Hatch & The Haggler já usam o formato de storyboard completo vindo de `https://github.com/Patossaurus/portifolios`:
 1. Copie `capa.jpg` e os arquivos de `blocos/` (exceto `.mp4` pesados; prefira YouTube embed no topo com `trailerYoutubeId` quando houver trailer) para `public/media/cases/<slug>/`.

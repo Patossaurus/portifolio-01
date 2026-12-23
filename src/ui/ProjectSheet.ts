@@ -1,5 +1,6 @@
 import { Lang, ShippedProject, WorkbenchProject } from '../data/projects';
 import { soundEngine } from '../audio/SoundEngine';
+import { MEDIA_INFO } from '../data/mediaInfo';
 import { ScreenRect } from '../webgl/CrtGalleryWorld';
 import { attachMagnetic } from './magnetic';
 
@@ -26,6 +27,7 @@ export interface SheetItem {
   languages: { pt: string; en: string };
   price?: string;
   isEarly?: boolean;
+  cardImage: string;
   tags: string[];
   media: MediaFrame[];
   trailerYoutubeId?: string;
@@ -133,7 +135,8 @@ export function shippedToSheet(p: ShippedProject): SheetItem {
     demoUrl: p.demoUrl,
     githubUrl: p.githubUrl,
     accentColor: p.accentColor,
-    coverImage: p.coverImage
+    coverImage: p.coverImage,
+    cardImage: `./media/cards/${p.id}.webp`
   };
 }
 
@@ -169,8 +172,20 @@ export function workbenchToSheet(w: WorkbenchProject): SheetItem {
     media,
     githubUrl: w.repoUrl,
     accentColor: w.accent,
-    coverImage: w.coverImage
+    coverImage: w.coverImage,
+    cardImage: `./media/cards/${w.id}.webp`
   };
+}
+
+/** src com tamanho reservado (a pagina nao pula) e versao leve para celular. */
+function imgSource(src: string): string {
+  const info = MEDIA_INFO[src];
+  if (!info) return `src="${src}"`;
+  const [w, h, hasMobile] = info;
+  const set = hasMobile
+    ? ` srcset="${src.replace(/\.\w+$/, '-m.webp')} 1200w, ${src} ${w}w" sizes="(max-width: 960px) 92vw, 56vw"`
+    : '';
+  return `src="${src}"${set} width="${w}" height="${h}"`;
 }
 
 function statusLine(item: SheetItem, L: Lang): string {
@@ -405,7 +420,7 @@ export class ProjectSheet {
           ${
             isClone
               ? `<button type="button" class="sheet-trailer-poster" data-jump-trailer="1" aria-label="${L === 'pt' ? 'Assistir trailer' : 'Play trailer'}">
-                   <img src="${item.coverImage}" alt="${item.title} — Trailer" loading="lazy" />
+                   <img ${imgSource(item.coverImage)} alt="${item.title} — Trailer" loading="lazy" />
                    <span class="sheet-play-badge" aria-hidden="true">
                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                    </span>
@@ -431,7 +446,7 @@ export class ProjectSheet {
         .map(
           (m, idx) => `
         <figure class="storyboard-plate">
-          <img src="${m.src}" alt="${m.alt}" loading="${!isClone && idx < 2 ? 'eager' : 'lazy'}" decoding="async" />
+          <img ${imgSource(m.src)} alt="${m.alt}" loading="${!isClone && idx < 2 ? 'eager' : 'lazy'}" decoding="async" />
           ${m.caption ? `<figcaption class="storyboard-note">${m.caption[L]}</figcaption>` : ''}
         </figure>
       `
@@ -446,7 +461,7 @@ export class ProjectSheet {
         (m, idx) => `
       <figure class="sheet-figure ${isClone ? '' : 'sheet-reveal'}" style="--d: ${220 + idx * 55}ms">
         <div class="sheet-media-block">
-          <img src="${m.src}" alt="${m.alt}" loading="${!isClone && idx < 2 ? 'eager' : 'lazy'}" decoding="async" />
+          <img ${imgSource(m.src)} alt="${m.alt}" loading="${!isClone && idx < 2 ? 'eager' : 'lazy'}" decoding="async" />
           ${m.isGif ? '<span class="sheet-gif-tag">GAMEPLAY</span>' : ''}
         </div>
         ${m.caption ? `<figcaption class="sheet-caption">${String(idx + 1).padStart(2, '0')} · ${m.caption[L]}</figcaption>` : ''}
@@ -654,6 +669,12 @@ export class ProjectSheet {
             </div>
           </div>
         </div>
+
+        <!-- Celular: no fim das imagens, segue para o proximo jogo sem voltar ao topo -->
+        <button id="sheet-next-end" class="sheet-next-end">
+          <span>${L === 'pt' ? 'PRÓXIMO JOGO' : 'NEXT GAME'}</span>
+          <strong>${this.items[(this.activeIdx + 1) % this.items.length].title} →</strong>
+        </button>
       </div>
     `;
 
@@ -662,6 +683,8 @@ export class ProjectSheet {
     document.getElementById('sheet-close-btn')?.addEventListener('click', () => this.close());
     document.getElementById('sheet-prev-inline')?.addEventListener('click', () => this.step(-1));
     document.getElementById('sheet-next-inline')?.addEventListener('click', () => this.step(1));
+
+    document.getElementById('sheet-next-end')?.addEventListener('click', () => this.step(1));
 
     attachMagnetic(this.sheetEl);
   }

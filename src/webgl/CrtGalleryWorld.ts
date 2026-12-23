@@ -61,8 +61,10 @@ export class CrtGalleryWorld {
 
   // Perspective Grid Floor & High-Density Flexible Black CRT Monitor Ribbon Cards
   private floorMat!: THREE.ShaderMaterial;
+  private floorMesh!: THREE.Mesh;
   private cards: CarouselCard[] = [];
   private totalTrackWidth = 0;
+  private readonly verticalPitch = 2.47; // celular: altura do card + respiro
   private readonly cardGap = 0.16; // Exact tight Jesper Landberg inter-card spacing
 
   // Infinite Horizontal Virtual Scroll & Free Smooth Inertia
@@ -74,6 +76,10 @@ export class CrtGalleryWorld {
   private dragStartX = 0;
   private dragStartY = 0;
   private dragLastX = 0;
+  private dragLastY = 0;
+  private dragLastT = 0;
+  private flickVel = 0; // px/ms, suavizado
+  private touchMode = false; // dedo nao tem hover: evita card aceso e onda presa apos o toque
 
   // View State Uniforms
   private vortexTarget = 0;
@@ -147,7 +153,7 @@ export class CrtGalleryWorld {
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(42, this.width / this.height, 0.1, 100);
-    this.camera.position.set(0, 0.06, 5.85);
+    this.camera.position.set(0, 0.06, this.carouselCamZ());
     this.camera.lookAt(0, -0.02, 0);
 
     // Offscreen FBO for real-time gravitational-lens vortex post-processing
@@ -279,7 +285,7 @@ export class CrtGalleryWorld {
   public focusProjectByIndex(idx: number): void {
     const card = this.cards[idx];
     if (!card) return;
-    const currentWrapped = this.wrapOffset(card.baseOffset - this.scrollTarget);
+    const currentWrapped = this.wrapOffset(this.offsetOf(card) - this.scrollTarget);
     this.scrollTarget += currentWrapped;
   }
 
@@ -306,6 +312,7 @@ export class CrtGalleryWorld {
 
     const floor = new THREE.Mesh(geo, this.floorMat);
     floor.position.set(0, -1.36, -1.4);
+    this.floorMesh = floor;
     this.scene.add(floor);
   }
 
@@ -395,6 +402,7 @@ export class CrtGalleryWorld {
       }
     }
     this.totalTrackWidth = cursor + cardWidths[0] * 0.5;
+    if (this.isCompact()) this.scrollTarget = this.scrollCurrent = 0; // celular abre com o 1o card centralizado
 
     items.forEach((item, idx) => {
       const cardW = cardWidths[idx];
@@ -427,7 +435,8 @@ export class CrtGalleryWorld {
           uOpacity: { value: 1 },
           uSize: { value: new THREE.Vector2(cardW, cardHeight) },
           uMouseWorld: { value: new THREE.Vector3(0, 0, 0) },
-          uMouseActive: { value: 0 }
+          uMouseActive: { value: 0 },
+          uVertical: { value: 0 }
         }
       });
 
@@ -460,7 +469,7 @@ export class CrtGalleryWorld {
         card.image = img;
         this.redrawCardCanvas(card);
       };
-      img.src = item.coverImage;
+      img.src = item.cardImage;
 
       this.cards.push(card);
     });
@@ -470,6 +479,7 @@ export class CrtGalleryWorld {
     const { ctx, canvas, item, image } = card;
     const W = canvas.width;
     const H = canvas.height;
+    const k = this.isCompact() ? 1.75 : 1; // no celular o card e pequeno: etiquetas maiores
 
     ctx.fillStyle = '#0A090D';
     ctx.fillRect(0, 0, W, H);
@@ -492,57 +502,58 @@ export class CrtGalleryWorld {
     }
 
     // Subtle bottom gradient scrim ONLY (clean frameless Jesper card — no top bar, no CH 01 OSD)
-    const botGrad = ctx.createLinearGradient(0, H - 150, 0, H);
+    const botGrad = ctx.createLinearGradient(0, H - 150 * k, 0, H);
     botGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
     botGrad.addColorStop(0.58, 'rgba(0, 0, 0, 0.42)');
     botGrad.addColorStop(1, 'rgba(0, 0, 0, 0.78)');
     ctx.fillStyle = botGrad;
-    ctx.fillRect(0, H - 150, W, 150);
+    ctx.fillRect(0, H - 150 * k, W, 150 * k);
 
     // Full-width band on every game that cannot be played or bought yet
     if (item.isWip) {
       const label = this.lang === 'pt' ? 'EM DESENVOLVIMENTO' : 'IN DEVELOPMENT';
-      const bandH = 58;
+      const bandH = 58 * k;
       ctx.fillStyle = '#FFC83D';
       ctx.fillRect(0, 0, W, bandH);
-      ctx.font = '700 25px "JetBrains Mono", monospace';
+      ctx.font = `700 ${25 * k}px "JetBrains Mono", monospace`;
       ctx.fillStyle = '#0A0A0A';
       ctx.textAlign = 'center';
-      ctx.fillText(label, W / 2, bandH / 2 + 9);
+      ctx.fillText(label, W / 2, bandH / 2 + 9 * k);
     }
 
     // Bottom-left crisp white project title (exact Jesper Landberg placement & weight)
     ctx.textAlign = 'left';
-    ctx.font = '500 33px "Space Grotesk", sans-serif';
+    ctx.font = `500 ${33 * k}px "Space Grotesk", sans-serif`;
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillText(item.title, 30, H - 30, W - 125);
+    ctx.fillText(item.title, 30 * k, H - 30 * k, W - 125 * k);
 
     // Bottom-right solid pure-black circle + crisp white arrow (exact match to Jesper reference)
-    const bx = W - 40;
-    const by = H - 38;
+    const bx = W - 40 * k;
+    const by = H - 38 * k;
     ctx.beginPath();
-    ctx.arc(bx, by, 20, 0, Math.PI * 2);
+    ctx.arc(bx, by, 20 * k, 0, Math.PI * 2);
     ctx.fillStyle = '#050505';
     ctx.fill();
 
     ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 2.2 * k;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.moveTo(bx - 5.5, by);
-    ctx.lineTo(bx + 5.5, by);
-    ctx.moveTo(bx + 1.2, by - 4.2);
-    ctx.lineTo(bx + 5.5, by);
-    ctx.lineTo(bx + 1.2, by + 4.2);
+    ctx.moveTo(bx - 5.5 * k, by);
+    ctx.lineTo(bx + 5.5 * k, by);
+    ctx.moveTo(bx + 1.2 * k, by - 4.2 * k);
+    ctx.lineTo(bx + 5.5 * k, by);
+    ctx.lineTo(bx + 1.2 * k, by + 4.2 * k);
     ctx.stroke();
 
     card.texture.needsUpdate = true;
   }
 
   private wrapOffset(x: number): number {
-    const half = this.totalTrackWidth / 2;
-    return (((x + half) % this.totalTrackWidth) + this.totalTrackWidth) % this.totalTrackWidth - half;
+    const len = this.trackLength();
+    const half = len / 2;
+    return (((x + half) % len) + len) % len - half;
   }
 
   private bindEvents(): void {
@@ -551,10 +562,44 @@ export class CrtGalleryWorld {
     window.addEventListener('pointerdown', this.handlePointerDown);
     window.addEventListener('pointermove', this.handlePointerMove);
     window.addEventListener('pointerup', this.handlePointerUp);
+    window.addEventListener('pointercancel', this.handlePointerCancel);
     window.addEventListener('keydown', this.handleKeyDown);
   }
 
+  /** Tela em pe (celular): um card por vez, com etiquetas maiores. */
+  private isCompact(): boolean {
+    return this.width / this.height < 0.9;
+  }
+
+  /** Posicao do card na fita: na horizontal (computador) ou na vertical (celular em pe). */
+  private offsetOf(card: CarouselCard): number {
+    return this.isCompact() ? card.index * this.verticalPitch : card.baseOffset;
+  }
+
+  private trackLength(): number {
+    return this.isCompact() ? this.cards.length * this.verticalPitch : this.totalTrackWidth;
+  }
+
+  /** Distancia da camera que faz o card mais largo caber na tela. */
+  private carouselCamZ(): number {
+    const fitWidth = 3.64 / (this.isCompact() ? 0.84 : 0.93);
+    return Math.max(5.85, fitWidth / (2 * Math.tan(THREE.MathUtils.degToRad(21)) * (this.width / this.height)));
+  }
+
+  private worldPerPixel(): number {
+    if (!this.isCompact()) return 0.0085;
+    return (2 * Math.tan(THREE.MathUtils.degToRad(21)) * this.carouselCamZ() * (this.width / this.height)) / this.width;
+  }
+
+  private updatePointer(e: PointerEvent): void {
+    this.touchMode = e.pointerType === 'touch';
+    this.pointer.x = (e.clientX / this.width) * 2 - 1;
+    this.pointer.y = -(e.clientY / this.height) * 2 + 1;
+  }
+
   private handleResize = (): void => {
+    const wasCompact = this.isCompact();
+    const centered = this.nearestCardIndex();
     this.width = window.innerWidth;
     this.height = window.innerHeight;
     this.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -573,6 +618,11 @@ export class CrtGalleryWorld {
       this.width * this.pixelRatio,
       this.height * this.pixelRatio
     );
+    if (wasCompact !== this.isCompact()) {
+      this.cards.forEach((c) => this.redrawCardCanvas(c));
+      if (this.cards[centered]) this.scrollTarget = this.scrollCurrent = this.offsetOf(this.cards[centered]);
+      this.velocity = 0;
+    }
   };
 
   private handleWheel = (e: WheelEvent): void => {
@@ -584,7 +634,9 @@ export class CrtGalleryWorld {
   };
 
   private handlePointerDown = (e: PointerEvent): void => {
-    if (this.interactionLocked) return;
+    if (this.interactionLocked || !e.isPrimary) return;
+    // Toque nao gera pointermove antes: sem isto o alvo seria a posicao do toque anterior
+    this.updatePointer(e);
     const target = e.target as HTMLElement;
     if (target.closest('button, a, input, .sheet-backdrop.is-open, .full-index.is-active')) return;
 
@@ -592,6 +644,9 @@ export class CrtGalleryWorld {
     this.dragStartX = e.clientX;
     this.dragStartY = e.clientY;
     this.dragLastX = e.clientX;
+    this.dragLastY = e.clientY;
+    this.dragLastT = e.timeStamp;
+    this.flickVel = 0;
 
     if (this.isDragging) {
       document.documentElement.classList.add('grabbing');
@@ -599,17 +654,50 @@ export class CrtGalleryWorld {
   };
 
   private handlePointerMove = (e: PointerEvent): void => {
-    this.pointer.x = (e.clientX / this.width) * 2 - 1;
-    this.pointer.y = -(e.clientY / this.height) * 2 + 1;
+    if (!e.isPrimary) return;
+    this.updatePointer(e);
 
     if (this.isDragging) {
-      const dx = e.clientX - this.dragLastX;
+      const moved = this.isCompact() ? e.clientY - this.dragLastY : e.clientX - this.dragLastX;
       this.dragLastX = e.clientX;
-      this.scrollTarget -= dx * 0.0085;
+      this.dragLastY = e.clientY;
+      const dt = Math.max(1, e.timeStamp - this.dragLastT);
+      this.dragLastT = e.timeStamp;
+      this.flickVel = this.flickVel * 0.6 + (moved / dt) * 0.4;
+      this.scrollTarget -= moved * this.worldPerPixel();
     }
   };
 
+  private nearestCardIndex(): number {
+    let best = Infinity;
+    let idx = 0;
+    for (const card of this.cards) {
+      const d = Math.abs(this.wrapOffset(this.offsetOf(card) - this.scrollTarget));
+      if (d < best) {
+        best = d;
+        idx = card.index;
+      }
+    }
+    return idx;
+  }
+
+  /** Celular: ao soltar o dedo a fita segue no embalo do gesto e desacelera sozinha. */
+  private releaseFlick(releasedAt: number): void {
+    if (!this.isCompact() || releasedAt - this.dragLastT > 90) return;
+    const vel = THREE.MathUtils.clamp(this.flickVel, -3.2, 3.2);
+    this.scrollTarget -= vel * 330 * this.worldPerPixel();
+  }
+
+  private handlePointerCancel = (e: PointerEvent): void => {
+    if (!this.isDragging) return;
+    this.isDragging = false;
+    document.documentElement.classList.remove('grabbing');
+    this.releaseFlick(e.timeStamp);
+  };
+
   private handlePointerUp = (e: PointerEvent): void => {
+    if (!e.isPrimary) return;
+    this.updatePointer(e);
     const wasDragging = this.isDragging;
     this.isDragging = false;
     document.documentElement.classList.remove('grabbing');
@@ -618,7 +706,10 @@ export class CrtGalleryWorld {
     if (target.closest('button, a, input, .sheet-backdrop.is-open, .full-index.is-active')) return;
 
     const totalMove = Math.hypot(e.clientX - this.dragStartX, e.clientY - this.dragStartY);
-    if (totalMove > 10) return;
+    if (totalMove > 10) {
+      if (wasDragging) this.releaseFlick(e.timeStamp);
+      return;
+    }
 
     // Click inside Vortex -> duck click pulses central ring; clicking OUTSIDE the ring closes Profile / Radio!
     if (this.vortexCurrent > 0.5) {
@@ -665,10 +756,11 @@ export class CrtGalleryWorld {
 
   private handleKeyDown = (e: KeyboardEvent): void => {
     if (this.interactionLocked || this.vortexTarget > 0.5 || this.carouselVisibleTarget < 0.5) return;
-    if (e.key === 'ArrowRight') {
-      this.scrollTarget += 3.74;
-    } else if (e.key === 'ArrowLeft') {
-      this.scrollTarget -= 3.74;
+    const step = this.isCompact() ? this.verticalPitch : 3.74;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      this.scrollTarget += step;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      this.scrollTarget -= step;
     }
   };
 
@@ -682,7 +774,8 @@ export class CrtGalleryWorld {
 
     // Smooth free inertia (~800ms silky settle matching jesperlandberg.com, no forced snap)
     const prevScroll = this.scrollCurrent;
-    const lerpAlpha = 1 - Math.exp(-delta * 5.8);
+    // Dedo na tela: a fita acompanha de perto; solta, volta a inercia macia
+    const lerpAlpha = 1 - Math.exp(-delta * (this.isDragging && this.touchMode ? 20 : 5.8));
     this.scrollCurrent = THREE.MathUtils.lerp(this.scrollCurrent, this.scrollTarget, lerpAlpha);
     const instantVel = (this.scrollCurrent - prevScroll) / Math.max(delta, 0.008);
     // Responsive velocity envelope that swells smoothly during bursts and relaxes cleanly back to rest
@@ -701,7 +794,9 @@ export class CrtGalleryWorld {
     }
 
     // Rock-solid editorial camera matching bold Jesper Landberg framing
-    const camZ = this.width < 900 ? 7.6 : 5.85;
+    // O vortice (Profile / Radio) mantem o enquadramento proprio, para os patinhos ficarem longe do texto
+    const vortexZ = this.width < 900 ? 7.6 : 5.85;
+    const camZ = this.vortexTarget > 0.5 ? vortexZ : this.carouselCamZ();
     this.camera.position.x = 0;
     this.camera.position.y = 0.06;
     this.camera.position.z = THREE.MathUtils.lerp(this.camera.position.z, camZ, 0.08);
@@ -717,6 +812,7 @@ export class CrtGalleryWorld {
       !this.interactionLocked &&
       this.carouselVisibleCurrent > 0.6 &&
       this.vortexCurrent < 0.2 &&
+      !this.touchMode &&
       !this.isDragging
     ) {
       this.raycaster.setFromCamera(this.pointer, this.camera);
@@ -776,8 +872,13 @@ export class CrtGalleryWorld {
     const expandTarget = this.expandedCardIdx >= 0 ? 1 : 0;
     this.expandProgress = THREE.MathUtils.lerp(this.expandProgress, expandTarget, 0.12);
 
+    const compact = this.isCompact();
+    // Atras do Profile / Radio a pilha fica mais escura (ainda colore o vortice); e o piso sai, porque ela o cruzaria
+    const stackFade = compact ? 1 - 0.4 * THREE.MathUtils.smoothstep(this.vortexCurrent, 0.05, 0.55) : 1;
+    this.floorMesh.visible = !compact || this.carouselVisibleCurrent < 0.4;
+
     for (const card of this.cards) {
-      const wrappedX = this.wrapOffset(card.baseOffset - this.scrollCurrent);
+      const wrappedX = this.wrapOffset(this.offsetOf(card) - this.scrollCurrent);
       const distToCenter = Math.abs(wrappedX);
       if (distToCenter < closestDist) {
         closestDist = distToCenter;
@@ -791,7 +892,14 @@ export class CrtGalleryWorld {
       const expandZ = isExpanded ? this.expandProgress * 1.4 : -this.expandProgress * 0.7;
       const hideDropY = (1 - this.carouselVisibleCurrent) * -1.4;
 
-      card.mesh.position.set(wrappedX, 0.04 + hideDropY, expandZ);
+      if (compact) {
+        card.mesh.position.set(0, -wrappedX + hideDropY, expandZ);
+        card.mesh.scale.setScalar(3.64 / card.width); // todas com a mesma largura na pilha
+      } else {
+        card.mesh.position.set(wrappedX, 0.04 + hideDropY, expandZ);
+        card.mesh.scale.setScalar(1);
+      }
+      card.material.uniforms.uVertical.value = compact ? 1 : 0;
       card.mesh.visible = distToCenter < 11.5 && this.carouselVisibleCurrent > 0.01;
 
       card.material.uniforms.uTime.value = elapsed;
@@ -802,7 +910,7 @@ export class CrtGalleryWorld {
       card.material.uniforms.uVelocity.value = this.velocity;
       card.material.uniforms.uScroll.value = this.scrollCurrent;
       card.material.uniforms.uExpand.value = isExpanded ? this.expandProgress : 0;
-      card.material.uniforms.uOpacity.value = this.carouselVisibleCurrent;
+      card.material.uniforms.uOpacity.value = this.carouselVisibleCurrent * stackFade;
       card.material.uniforms.uMouseWorld.value.copy(this.mouseWorldSmooth);
       card.material.uniforms.uMouseActive.value = this.mouseActiveSmooth;
     }
@@ -821,19 +929,22 @@ export class CrtGalleryWorld {
 
     // Animate zero-gravity glossy 3D Ducks inside the Profile / Radio Vortex
     const duckVis = this.vortexCurrent > 0.02;
+    // Tela baixa: patinhos menores e mais para fora, para nao cobrir o texto
+    const duckScale = this.height < 500 ? 0.62 : this.height < 700 && this.isCompact() ? 0.72 : 1;
+    const duckSpreadY = this.height < 700 && this.isCompact() ? 1.34 : 1;
     for (const d of this.floatingDucks) {
       d.group.visible = duckVis;
       if (!duckVis) continue;
       if (d.impulse > 0.001) {
         d.impulse *= Math.exp(-delta * 5.2);
       }
-      const baseScale = (d.group.userData.baseScale as number) || 0.6;
+      const baseScale = ((d.group.userData.baseScale as number) || 0.6) * duckScale;
       const bounce = 1.0 + Math.sin(d.impulse * Math.PI) * 0.24;
       const s = baseScale * THREE.MathUtils.smoothstep(this.vortexCurrent, 0.15, 0.95) * bounce;
       d.group.scale.setScalar(Math.max(0.001, s));
       d.group.position.set(
         d.basePos.x + Math.sin(elapsed * 0.55 + d.phase) * 0.16 + this.pointerSmooth.x * 0.18,
-        d.basePos.y + Math.cos(elapsed * 0.65 + d.phase) * 0.14 + this.pointerSmooth.y * 0.14,
+        d.basePos.y * duckSpreadY + Math.cos(elapsed * 0.65 + d.phase) * 0.14 + this.pointerSmooth.y * 0.14,
         d.basePos.z + Math.sin(elapsed * 0.4 + d.phase) * 0.18 + d.impulse * 0.25
       );
       const spinBoost = 1.0 + d.impulse * 11.0;
@@ -841,6 +952,9 @@ export class CrtGalleryWorld {
       d.group.rotation.y += delta * d.rotSpeed.y * spinBoost;
       d.group.rotation.z += delta * d.rotSpeed.z * spinBoost;
     }
+
+    // Ficha aberta cobre a tela no celular: congela o 3D e poupa bateria
+    if (this.interactionLocked && this.width <= 960 && this.expandProgress > 0.985) return;
 
     // Pass 1: Render curved cards & reflective grid floor into FBO
     this.renderer.setRenderTarget(this.renderTarget);
@@ -874,6 +988,7 @@ export class CrtGalleryWorld {
     window.removeEventListener('pointerdown', this.handlePointerDown);
     window.removeEventListener('pointermove', this.handlePointerMove);
     window.removeEventListener('pointerup', this.handlePointerUp);
+    window.removeEventListener('pointercancel', this.handlePointerCancel);
     window.removeEventListener('keydown', this.handleKeyDown);
     this.renderer.dispose();
   }
