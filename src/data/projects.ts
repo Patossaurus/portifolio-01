@@ -273,6 +273,89 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     demoBadge: { pt: 'DEMO NO NAVEGADOR', en: 'BROWSER DEMO' }
   },
   {
+    id: 'monsters-gambit',
+    index: '09',
+    title: "MONSTER'S GAMBIT",
+    year: '2026',
+    status: 'shipped',
+    category: 'diegetic',
+    genre: { pt: 'Xadrez com Cartas · Marca, Arte & UI', en: 'Chess with Cards · Brand, Art & UI' },
+    tagline: {
+      pt: 'No xadrez, gambito é o peão que você oferece. Aqui, o peão morde.',
+      en: 'In chess, a gambit is a pawn you offer. Here, the pawn bites back.'
+    },
+    summary: {
+      pt: 'Xadrez de verdade em que as cartas mandam, à luz de vela, contra quatorze monstros que trapaceiam. Vire uma carta: ela diz quantas jogadas você faz, tira a sua vez ou gira o tabuleiro e troca os lados. O case mostra o caminho da marca, do peão comum ao peão que morde, e a interface que mora em cima da mesa.',
+      en: 'Real chess where the cards rule, by candlelight, against fourteen monsters who cheat. Flip a card: it tells you how many moves you get, takes your turn away, or spins the board and trades sides. The case follows the brand from plain pawn to the pawn that bites, and an interface that lives on the table.'
+    },
+    uxHighlight: {
+      pt: 'A interface senta à mesa: o tempo é um pavio, recusar uma carta custa uma vela e o xeque pede o sino. Só aparece botão para o que dá para fazer agora.',
+      en: 'The interface sits at the table: time is a fuse, refusing a card costs a candle, and check asks for the bell. Only what you can do right now gets a button.'
+    },
+    curiosities: {
+      pt: [
+        'O apóstrofo do logo é uma presa, e o I de GAMBIT é o peão-símbolo.',
+        'As cartas e os quinze selos de poder são desenhados pixel a pixel por código.',
+        'O jogo se chamava Xeque Maldito. Alguns hóspedes também moram no Hellcome to Transylvania.'
+      ],
+      en: [
+        'The apostrophe in the logo is a fang, and the I in GAMBIT is the pawn mascot.',
+        'The cards and the fifteen power seals are drawn pixel by pixel in code.',
+        'The game was first called Xeque Maldito. Some guests also live in Hellcome to Transylvania.'
+      ]
+    },
+    uxMetrics: [
+      { label: { pt: 'Hóspedes', en: 'Guests' }, value: '14' },
+      { label: { pt: 'Telas auditadas', en: 'Audited screens' }, value: '20 × 5' },
+      { label: { pt: 'Engine', en: 'Runtime' }, value: 'three.js' }
+    ],
+    coverImage: './media/cases/monsters-gambit/01-abertura.jpg',
+    caseBlocks: [
+      { src: './media/cases/monsters-gambit/01-abertura.jpg' },
+      { src: './media/cases/monsters-gambit/02-ideia.jpg' },
+      {
+        src: './media/cases/monsters-gambit/03-entrada.webp',
+        isGif: true,
+        caption: {
+          pt: 'A Baronesa chega como toda visita educada: em bando.',
+          en: 'The Baroness arrives the way polite company does: in a swarm.'
+        }
+      },
+      { src: './media/cases/monsters-gambit/04-regras.jpg' },
+      { src: './media/cases/monsters-gambit/05-rascunho.jpg' },
+      { src: './media/cases/monsters-gambit/06-logo.jpg' },
+      { src: './media/cases/monsters-gambit/07-cor.jpg' },
+      { src: './media/cases/monsters-gambit/08-letra.jpg' },
+      { src: './media/cases/monsters-gambit/09-mesa.jpg' },
+      { src: './media/cases/monsters-gambit/10-elenco.jpg' },
+      { src: './media/cases/monsters-gambit/11-luz.jpg' },
+      {
+        src: './media/cases/monsters-gambit/12-troca.webp',
+        isGif: true,
+        caption: {
+          pt: 'O Mercador troca uma peça sua por uma pior. Não olhe o estado.',
+          en: 'The Merchant trades one of your pieces for a worse one. Never mind the condition.'
+        }
+      },
+      { src: './media/cases/monsters-gambit/13-hud.jpg' },
+      { src: './media/cases/monsters-gambit/14-antes.jpg' },
+      { src: './media/cases/monsters-gambit/15-icones.jpg' },
+      { src: './media/cases/monsters-gambit/16-conforto.jpg' },
+      { src: './media/cases/monsters-gambit/17-poster.jpg' },
+      { src: './media/cases/monsters-gambit/18-galeria.jpg' },
+      { src: './media/cases/monsters-gambit/19-final.jpg' }
+    ],
+    accentColor: '#C81E34',
+    platforms: 'Web Demo · Windows · macOS',
+    languages: { pt: 'PT-BR · EN', en: 'EN · PT-BR' },
+    price: '$5',
+    stack: ['three.js', 'JavaScript', 'Game UI', 'Branding'],
+    githubUrl: 'https://github.com/Patossaurus/monsters-gambit-jogo',
+    itchUrl: 'https://patossaur.itch.io/monsters-gambit',
+    demoUrl: 'https://patossaur.itch.io/monsters-gambit-demo',
+    demoBadge: { pt: 'DEMO NO NAVEGADOR', en: 'BROWSER DEMO' }
+  },
+  {
     id: 'night-ward',
     index: '02',
     title: 'NIGHT WARD',

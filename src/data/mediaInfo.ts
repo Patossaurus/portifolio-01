@@ -240,6 +240,101 @@ export const MEDIA_INFO: Record<string, [number, number, number]> = {
     2160,
     1
   ],
+  "./media/cases/monsters-gambit/01-abertura.jpg": [
+    1800,
+    1209,
+    1
+  ],
+  "./media/cases/monsters-gambit/02-ideia.jpg": [
+    1800,
+    1157,
+    1
+  ],
+  "./media/cases/monsters-gambit/03-entrada.webp": [
+    1400,
+    788,
+    0
+  ],
+  "./media/cases/monsters-gambit/04-regras.jpg": [
+    1800,
+    1054,
+    1
+  ],
+  "./media/cases/monsters-gambit/05-rascunho.jpg": [
+    1800,
+    1299,
+    1
+  ],
+  "./media/cases/monsters-gambit/06-logo.jpg": [
+    1800,
+    1453,
+    1
+  ],
+  "./media/cases/monsters-gambit/07-cor.jpg": [
+    1800,
+    1131,
+    1
+  ],
+  "./media/cases/monsters-gambit/08-letra.jpg": [
+    1800,
+    926,
+    1
+  ],
+  "./media/cases/monsters-gambit/09-mesa.jpg": [
+    1800,
+    1286,
+    1
+  ],
+  "./media/cases/monsters-gambit/10-elenco.jpg": [
+    1800,
+    2019,
+    1
+  ],
+  "./media/cases/monsters-gambit/11-luz.jpg": [
+    1800,
+    1157,
+    1
+  ],
+  "./media/cases/monsters-gambit/12-troca.webp": [
+    1400,
+    788,
+    0
+  ],
+  "./media/cases/monsters-gambit/13-hud.jpg": [
+    1800,
+    1453,
+    1
+  ],
+  "./media/cases/monsters-gambit/14-antes.jpg": [
+    1800,
+    1029,
+    1
+  ],
+  "./media/cases/monsters-gambit/15-icones.jpg": [
+    1800,
+    977,
+    1
+  ],
+  "./media/cases/monsters-gambit/16-conforto.jpg": [
+    1800,
+    1260,
+    1
+  ],
+  "./media/cases/monsters-gambit/17-poster.jpg": [
+    1800,
+    2134,
+    1
+  ],
+  "./media/cases/monsters-gambit/18-galeria.jpg": [
+    1800,
+    1566,
+    1
+  ],
+  "./media/cases/monsters-gambit/19-final.jpg": [
+    1800,
+    1106,
+    1
+  ],
   "./media/chestbound-2.jpg": [
     960,
     540,

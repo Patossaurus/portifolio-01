@@ -12,6 +12,7 @@ const FEATURED_ORDER = [
   'hellcome',
   'hatch-haggler',
   'magus-vs-zombies',
+  'monsters-gambit',
   'night-ward',
   'chestbound',
   'cinder-snake',
@@ -35,7 +36,7 @@ const I18N: Record<Lang, Record<string, string>> = {
     drag_hint_touch: 'ROLE · TOQUE PARA ABRIR',
     profile_bio:
       'Pedro Alves (@patossaurus), UX/UI Designer baseado em Sorocaba, Brasil. Ampla experiência projetando produtos SaaS complexos para grandes indústrias — e aplicando a mesma obsessão por clareza, sistemas e direção visual nos jogos indie que crio e publico.',
-    profile_meta: '6+ ANOS EM SAAS INDUSTRIAL · 07 JOGOS DISPONÍVEIS · 05 EM DESENVOLVIMENTO',
+    profile_meta: '6+ ANOS EM SAAS INDUSTRIAL · 08 JOGOS DISPONÍVEIS · 05 EM DESENVOLVIMENTO',
     radio_bio:
       'Rádio Saudade · 56.3 MHz. Trilha de rádio antigo direto da recepção de Hellcome to Transylvania — valsa, bolero, tango e seresta.',
     radio_mute: 'SILENCIAR RÁDIO'
@@ -45,7 +46,7 @@ const I18N: Record<Lang, Record<string, string>> = {
     drag_hint_touch: 'SCROLL · TAP TO OPEN',
     profile_bio:
       'Pedro Alves (@patossaurus), UX/UI Designer based in Sorocaba, Brazil. Deep experience designing complex SaaS products for large industries — bringing the same obsession with clarity, systems, and visual direction into the indie games I create and ship.',
-    profile_meta: '6+ YEARS INDUSTRIAL SAAS · 07 GAMES AVAILABLE · 05 IN DEVELOPMENT',
+    profile_meta: '6+ YEARS INDUSTRIAL SAAS · 08 GAMES AVAILABLE · 05 IN DEVELOPMENT',
     radio_bio:
       'Rádio Saudade · 56.3 MHz. Old-time tube radio tunes straight from the front desk of Hellcome to Transylvania — waltz, bolero, tango, and seresta.',
     radio_mute: 'MUTE RADIO'
