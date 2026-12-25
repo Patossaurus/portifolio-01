@@ -240,6 +240,151 @@ export const MEDIA_INFO: Record<string, [number, number, number]> = {
     2160,
     1
   ],
+  "./media/cases/hex-keys/00-cover.jpg": [
+    1800,
+    1122,
+    1
+  ],
+  "./media/cases/hex-keys/01-hex-keys.jpg": [
+    1800,
+    1093,
+    1
+  ],
+  "./media/cases/hex-keys/03-the-idea.jpg": [
+    1800,
+    1530,
+    1
+  ],
+  "./media/cases/hex-keys/04-the-hands.jpg": [
+    1800,
+    1922,
+    1
+  ],
+  "./media/cases/hex-keys/05-fireball.webp": [
+    1400,
+    788,
+    0
+  ],
+  "./media/cases/hex-keys/06-one-wrong-letter.jpg": [
+    1800,
+    2263,
+    1
+  ],
+  "./media/cases/hex-keys/07-again.webp": [
+    1400,
+    788,
+    0
+  ],
+  "./media/cases/hex-keys/08-the-ink.jpg": [
+    1800,
+    1286,
+    1
+  ],
+  "./media/cases/hex-keys/09-negative.jpg": [
+    1800,
+    1012,
+    1
+  ],
+  "./media/cases/hex-keys/10-the-horde.jpg": [
+    1800,
+    1260,
+    1
+  ],
+  "./media/cases/hex-keys/11-specials.jpg": [
+    1800,
+    1080,
+    1
+  ],
+  "./media/cases/hex-keys/12-bosses.jpg": [
+    1800,
+    1080,
+    1
+  ],
+  "./media/cases/hex-keys/13-the-mages.jpg": [
+    1800,
+    1389,
+    1
+  ],
+  "./media/cases/hex-keys/14-seven-spells.jpg": [
+    1800,
+    1093,
+    1
+  ],
+  "./media/cases/hex-keys/15-grave-street.jpg": [
+    1800,
+    1234,
+    1
+  ],
+  "./media/cases/hex-keys/16-subway.jpg": [
+    1800,
+    1234,
+    1
+  ],
+  "./media/cases/hex-keys/17-hospital.jpg": [
+    1800,
+    1234,
+    1
+  ],
+  "./media/cases/hex-keys/18-the-interface.jpg": [
+    1800,
+    1646,
+    1
+  ],
+  "./media/cases/hex-keys/19-sketch-to-screen.jpg": [
+    1800,
+    1013,
+    1
+  ],
+  "./media/cases/hex-keys/20-the-letters.jpg": [
+    1800,
+    1517,
+    1
+  ],
+  "./media/cases/hex-keys/21-150-perks.jpg": [
+    1800,
+    270,
+    1
+  ],
+  "./media/cases/hex-keys/22-tree.webp": [
+    1400,
+    788,
+    0
+  ],
+  "./media/cases/hex-keys/23-icons.jpg": [
+    1800,
+    694,
+    1
+  ],
+  "./media/cases/hex-keys/24-chaos.webp": [
+    1400,
+    788,
+    0
+  ],
+  "./media/cases/hex-keys/25-one-frame.jpg": [
+    1800,
+    2276,
+    1
+  ],
+  "./media/cases/hex-keys/26-the-sound.jpg": [
+    1800,
+    1594,
+    1
+  ],
+  "./media/cases/hex-keys/27-the-trailer.jpg": [
+    1800,
+    1813,
+    1
+  ],
+  "./media/cases/hex-keys/28-numbers.jpg": [
+    1800,
+    1607,
+    1
+  ],
+  "./media/cases/hex-keys/29-play.jpg": [
+    1800,
+    1221,
+    1
+  ],
   "./media/cases/monsters-gambit/01-abertura.jpg": [
     1800,
     1209,

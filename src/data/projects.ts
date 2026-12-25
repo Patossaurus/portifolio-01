@@ -357,6 +357,113 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     demoBadge: { pt: 'DEMO NO NAVEGADOR', en: 'BROWSER DEMO' }
   },
   {
+    id: 'hex-keys',
+    index: '10',
+    title: 'HEX KEYS',
+    year: '2026',
+    status: 'shipped',
+    category: 'diegetic',
+    genre: { pt: 'Digitação em Primeira Pessoa · Arte, UI & Trailer', en: 'First-Person Typing · Art, UI & Trailer' },
+    tagline: {
+      pt: 'Você digita a palavra e a horda queima. Errou uma letra, a palavra esvazia e você começa de novo.',
+      en: 'You type the word and the horde burns. Miss one letter, the word empties and you start it again.'
+    },
+    summary: {
+      pt: 'Um mago atrás da barricada e uma horda que vem andando da névoa. Digitar e fazer magia pedem a mesma coisa: as letras certas, na ordem certa, sem erro. O case mostra a ideia, as mãos que espelham as suas, a arte a nanquim em que só a magia tem cor, a interface, os três lugares saindo do rascunho, o som e o trailer.',
+      en: 'A mage behind the barricade and a horde walking out of the fog. Typing and magic ask for the same thing: the right letters, in the right order, with no mistake. The case shows the idea, the hands that mirror yours, the ink art where only magic has colour, the interface, the three places leaving the sketch, the sound and the trailer.'
+    },
+    uxHighlight: {
+      pt: 'A palavra é a interface: ouro é o que você já digitou, o traço marca a próxima letra e o vermelho manda recomeçar. A metade esquerda do teclado dispara da mão esquerda, a direita, da direita.',
+      en: 'The word is the interface: gold is typed, the line marks the next letter and red means start again. The left half of the keyboard fires from the left hand, the right half from the right.'
+    },
+    curiosities: {
+      pt: [
+        'O jogo inteiro, com três lugares e 150 perks, cabe em um arquivo HTML.',
+        'Sete feitiços têm nome e voz: três magos gritam cada um em português e em inglês.',
+        'Cada desenho do trailer tem mapa de profundidade e fundo limpo, para a câmera entrar na gravura.'
+      ],
+      en: [
+        'The whole game, with three places and 150 perks, fits in one HTML file.',
+        'Seven spells have a name and a voice: three mages shout them in English and in Portuguese.',
+        'Every drawing in the trailer has a depth map and a clean background, so the camera can fly into the ink.'
+      ]
+    },
+    uxMetrics: [
+      { label: { pt: 'Perks', en: 'Perks' }, value: '150' },
+      { label: { pt: 'Palavras por idioma', en: 'Words per language' }, value: '300' },
+      { label: { pt: 'Engine', en: 'Runtime' }, value: 'three.js' }
+    ],
+    coverImage: './media/cases/hex-keys/00-cover.jpg',
+    trailerYoutubeId: 'bQl2un9ydeA',
+    caseBlocks: [
+      { src: './media/cases/hex-keys/01-hex-keys.jpg' },
+      { src: './media/cases/hex-keys/03-the-idea.jpg' },
+      { src: './media/cases/hex-keys/04-the-hands.jpg' },
+      {
+        src: './media/cases/hex-keys/05-fireball.webp',
+        isGif: true,
+        caption: {
+          pt: 'Oito letras certas e a horda pega fogo.',
+          en: 'Eight right letters and the horde catches fire.'
+        }
+      },
+      { src: './media/cases/hex-keys/06-one-wrong-letter.jpg' },
+      {
+        src: './media/cases/hex-keys/07-again.webp',
+        isGif: true,
+        caption: {
+          pt: 'Errou, a palavra esvazia. Digite de novo e a tempestade cai.',
+          en: 'Miss and the word empties. Type it again and the storm falls.'
+        }
+      },
+      { src: './media/cases/hex-keys/08-the-ink.jpg' },
+      { src: './media/cases/hex-keys/09-negative.jpg' },
+      { src: './media/cases/hex-keys/10-the-horde.jpg' },
+      { src: './media/cases/hex-keys/11-specials.jpg' },
+      { src: './media/cases/hex-keys/12-bosses.jpg' },
+      { src: './media/cases/hex-keys/13-the-mages.jpg' },
+      { src: './media/cases/hex-keys/14-seven-spells.jpg' },
+      { src: './media/cases/hex-keys/15-grave-street.jpg' },
+      { src: './media/cases/hex-keys/16-subway.jpg' },
+      { src: './media/cases/hex-keys/17-hospital.jpg' },
+      { src: './media/cases/hex-keys/18-the-interface.jpg' },
+      { src: './media/cases/hex-keys/19-sketch-to-screen.jpg' },
+      { src: './media/cases/hex-keys/20-the-letters.jpg' },
+      { src: './media/cases/hex-keys/21-150-perks.jpg' },
+      {
+        src: './media/cases/hex-keys/22-tree.webp',
+        isGif: true,
+        caption: {
+          pt: 'A árvore de perks, do centro até os 150.',
+          en: 'The perk tree, from the centre to all 150.'
+        }
+      },
+      { src: './media/cases/hex-keys/23-icons.jpg' },
+      {
+        src: './media/cases/hex-keys/24-chaos.webp',
+        isGif: true,
+        caption: {
+          pt: 'Onda 23, com a árvore inteira comprada.',
+          en: 'Wave 23, with the whole tree bought.'
+        }
+      },
+      { src: './media/cases/hex-keys/25-one-frame.jpg' },
+      { src: './media/cases/hex-keys/26-the-sound.jpg' },
+      { src: './media/cases/hex-keys/27-the-trailer.jpg' },
+      { src: './media/cases/hex-keys/28-numbers.jpg' },
+      { src: './media/cases/hex-keys/29-play.jpg' }
+    ],
+    accentColor: '#8B4DFF',
+    platforms: 'Web Demo · Windows · macOS',
+    languages: { pt: 'PT-BR · EN', en: 'EN · PT-BR' },
+    price: '$5',
+    stack: ['three.js', 'JavaScript', 'GLSL', 'Game UI'],
+    githubUrl: 'https://github.com/Patossaurus/hex-keys-jogo',
+    itchUrl: 'https://patossaur.itch.io/hex-keys',
+    demoUrl: 'https://patossaur.itch.io/hex-keys-demo',
+    demoBadge: { pt: 'DEMO NO NAVEGADOR', en: 'BROWSER DEMO' }
+  },
+  {
     id: 'night-ward',
     index: '02',
     title: 'NIGHT WARD',
