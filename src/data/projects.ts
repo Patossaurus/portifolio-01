@@ -309,6 +309,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       { label: { pt: 'Telas auditadas', en: 'Audited screens' }, value: '20 × 5' },
       { label: { pt: 'Engine', en: 'Runtime' }, value: 'three.js' }
     ],
+    trailerYoutubeId: 'RbBTURBs5ac',
     coverImage: './media/cases/monsters-gambit/01-abertura.jpg',
     caseBlocks: [
       { src: './media/cases/monsters-gambit/01-abertura.jpg' },
