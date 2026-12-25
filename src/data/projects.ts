@@ -517,6 +517,64 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     itchUrl: 'https://patossaur.itch.io/night-ward'
   },
   {
+    id: 'farmageddon',
+    index: '11',
+    title: 'FARMAGEDDON',
+    year: '2026',
+    status: 'wip',
+    category: 'diegetic',
+    genre: { pt: 'Terror de Sobrevivência · Cooperativo de 1 a 4', en: 'Survival Horror · Co-op for 1 to 4' },
+    tagline: {
+      pt: 'Uma fazenda no interior do Brasil, outubro de 1996. De dia você trabalha a terra. De noite, eles descem atrás do gado.',
+      en: 'A farm in the Brazilian countryside, October 1996. You work the land by day. At night they come down for the cattle.'
+    },
+    summary: {
+      pt: 'A fazenda é grande demais para uma pessoa só: revirar tudo e fazer todo o serviço leva 387 segundos, e o sol dura 210. Então o grupo se divide. Um serra tábua no galpão, outro liga a bomba do açude, outro traz as vacas. O milho colhido vira cartucho, a tábua fecha a porteira, e a noite só começa quando alguém toca o sino.',
+      en: 'The farm is too big for one person: searching everything and doing every job takes 387 seconds, and the sun lasts 210. So the group splits up. One saws planks in the shed, one starts the pump at the pond, one brings the cows home. Corn becomes shells, planks close the gate, and the night only starts when somebody rings the bell.'
+    },
+    uxHighlight: {
+      pt: 'Não há relógio na tela: a hora está na cor da luz. O mapa é uma folha de papel que se abre com o jogo correndo, e em grupo a noite só começa quando todos aceitam, com o voto de cada um à vista.',
+      en: 'There is no clock on screen: the time is in the colour of the light. The map is a sheet of paper you open while the game runs, and in a group the night only starts when everyone agrees, with each vote in plain sight.'
+    },
+    curiosities: {
+      pt: [
+        'A nave tem a forma de uma grade de disco de arado, porque eles também são fazendeiros.',
+        'A logo é feita das mesmas tábuas que o jogador prega nas passagens; o O é a nave vista de baixo.',
+        'No título, o O fica sempre em cima do feixe de verdade da cena.'
+      ],
+      en: [
+        'The ship is shaped like a disc harrow, because they are farmers too.',
+        'The logo is made of the same planks the player nails across the gaps; the O is the ship seen from below.',
+        'On the title screen, the O always sits right above the real beam in the scene.'
+      ]
+    },
+    uxMetrics: [
+      { label: { pt: 'Jogadores', en: 'Players' }, value: '1 a 4 · voz' },
+      { label: { pt: 'Fazenda', en: 'Farm' }, value: '10 áreas' },
+      { label: { pt: 'Relógio', en: 'Clock' }, value: 'A luz do sol' }
+    ],
+    coverImage: './media/farmageddon-cover.jpg',
+    secondaryImage: './media/farmageddon-horde.jpg',
+    extraImages: [
+      './media/farmageddon.jpg',
+      './media/farmageddon-rope.jpg',
+      './media/farmageddon-crew.jpg',
+      './media/farmageddon-gate.jpg',
+      './media/farmageddon-map.jpg',
+      './media/farmageddon-bench.jpg',
+      './media/farmageddon-watcher.jpg',
+      './media/farmageddon-corn.jpg'
+    ],
+    gifPreview: './media/farmageddon.webp',
+    accentColor: '#E8582E',
+    platforms: 'Windows · macOS',
+    languages: { pt: 'EN', en: 'EN' },
+    price: '',
+    stack: ['Three.js', 'GLSL', 'Blender', 'WebRTC'],
+    githubUrl: 'https://github.com/Patossaurus/farmageddon-jogo',
+    itchUrl: 'https://patossaur.itch.io/farmageddon'
+  },
+  {
     id: 'last-stop',
     index: '03',
     title: 'LAST STOP',

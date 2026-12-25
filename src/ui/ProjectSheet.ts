@@ -41,6 +41,17 @@ export interface SheetItem {
 
 function captionFromSrc(src: string, title: string, idx: number, isGif?: boolean): { pt: string; en: string } {
   const f = src.toLowerCase();
+  if (f.includes('farmageddon-cover')) return { pt: 'A logo: as tábuas da fazenda e a nave no lugar do O', en: 'The logo: planks from the farm, and the ship as the O' };
+  if (f.includes('farmageddon-horde')) return { pt: 'De noite, eles atravessam o milharal', en: 'At night they come through the corn' };
+  if (f.includes('farmageddon-rope')) return { pt: 'A corda enlaça a vaca antes que o feixe a leve', en: 'The rope catches the cow before the beam takes it' };
+  if (f.includes('farmageddon-crew')) return { pt: 'Quatro pessoas, uma lanterna para cada', en: 'Four people, one lantern each' };
+  if (f.includes('farmageddon-gate')) return { pt: 'A porteira e o sino que chama a noite', en: 'The gate, and the bell that calls the night' };
+  if (f.includes('farmageddon-map')) return { pt: 'O mapa de papel: o que falta em cada área', en: 'The paper map: what is left in each area' };
+  if (f.includes('farmageddon-bench')) return { pt: 'A bancada, onde a sucata vira peça de arma', en: 'The workbench, where scrap turns into weapon parts' };
+  if (f.includes('farmageddon-watcher')) return { pt: 'O Vigia observa do pasto', en: 'The Watcher looks on from the pasture' };
+  if (f.includes('farmageddon-corn')) return { pt: 'O milho maduro, que vira cartucho', en: 'Ripe corn, which becomes shells' };
+  if (f.includes('farmageddon.webp')) return { pt: 'Laçar uma vaca no feixe', en: 'Roping a cow in the beam' };
+  if (f.includes('farmageddon.jpg')) return { pt: 'Tela de título: o O fica em cima do feixe da cena', en: 'Title screen: the O sits above the beam in the scene' };
   if (f.includes('trailer')) return { pt: 'Arte oficial de abertura & elenco principal', en: 'Official key art & cast showcase' };
   if (f.includes('compartilhar')) return { pt: 'Identidade visual e logotipo oficial do jogo', en: 'Visual identity & official game logo' };
   if (f.includes('computador')) return { pt: 'Terminal CRT da recepção e checagem de hóspedes', en: 'Front-desk CRT terminal & guest verification' };
@@ -208,10 +219,11 @@ function availabilityNote(item: SheetItem, L: Lang): string {
   let title = '';
   let text = '';
   if (item.isWip && item.itchUrl) {
+    const wallpapers = item.id === 'farmageddon';
     title = pt ? 'O JOGO AINDA NÃO ESTÁ À VENDA' : 'THE GAME IS NOT FOR SALE YET';
     text = pt
-      ? 'O valor de US$ 1 no itch.io é opcional e serve só para apoiar o desenvolvimento. Ele não inclui o jogo. O download da página é apenas a trilha sonora, que é grátis.'
-      : 'The $1 on itch.io is optional and only supports development. It does not include the game. The download on that page is just the soundtrack, which is free.';
+      ? `O valor de US$ 1 no itch.io é opcional e serve só para apoiar o desenvolvimento. Ele não inclui o jogo. O download da página é apenas ${wallpapers ? 'um pacote de papéis de parede' : 'a trilha sonora'}, que é grátis.`
+      : `The $1 on itch.io is optional and only supports development. It does not include the game. The download on that page is just ${wallpapers ? 'a wallpaper pack' : 'the soundtrack'}, which is free.`;
   } else if (item.isWip) {
     title = pt ? 'AINDA NÃO DISPONÍVEL' : 'NOT AVAILABLE YET';
     text = pt

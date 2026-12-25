@@ -19,6 +19,7 @@ const FEATURED_ORDER = [
   'cinder-snake',
   'torment-aliens',
   // Em desenvolvimento (sem jogo para baixar), logo antes da bancada
+  'farmageddon',
   'last-stop',
   'frequencia-nacional'
 ];
