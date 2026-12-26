@@ -448,7 +448,7 @@ export class ProjectSheet {
           }
           <span class="sheet-gif-tag">${L === 'pt' ? 'TRAILER OFICIAL' : 'OFFICIAL TRAILER'}</span>
         </div>
-        <figcaption class="sheet-caption">00 · ${L === 'pt' ? 'Trailer oficial de lançamento (YouTube)' : 'Official launch trailer (YouTube)'}</figcaption>
+        <figcaption class="sheet-caption">00 · ${item.isWip ? 'Trailer (YouTube)' : L === 'pt' ? 'Trailer oficial de lançamento (YouTube)' : 'Official launch trailer (YouTube)'}</figcaption>
       </figure>
     `
       : '';

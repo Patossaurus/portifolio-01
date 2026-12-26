@@ -572,7 +572,8 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     price: '',
     stack: ['Three.js', 'GLSL', 'Blender', 'WebRTC'],
     githubUrl: 'https://github.com/Patossaurus/farmageddon-jogo',
-    itchUrl: 'https://patossaur.itch.io/farmageddon'
+    itchUrl: 'https://patossaur.itch.io/farmageddon',
+    trailerYoutubeId: 'LJl54bnEMZY'
   },
   {
     id: 'last-stop',
