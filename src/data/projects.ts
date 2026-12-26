@@ -99,12 +99,12 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     curiosities: {
       pt: [
         'Making-of completo: rascunhos de caderno, protótipo descartado, teste de estilo com 4 vampiros, elenco, anomalias e recepção 3D.',
-        'Rádio 56.3 (Rádio Saudade): 6 faixas autorais de valsa, bolero e tango lançadas gratuitamente em WAV.',
+        'Rádio 56.3 (Rádio Saudade): 6 faixas autorais de valsa, bolero e tango, de graça.',
         '🦆 Easter egg clássico: o patinho amarelo sem nome vigia o balcão em cima do monitor esquerdo.'
       ],
       en: [
         'Full making-of breakdown: sketchbook pages, scrapped first prototype, 4-vampire style test, cast, anomalies, and 3D front desk.',
-        'Station 56.3 (Rádio Saudade): 6 original old-time radio waltz, bolero & tango tracks released free in WAV.',
+        'Station 56.3 (Rádio Saudade): 6 original old-time radio waltz, bolero & tango tracks, free.',
         '🦆 Signature easter egg: the unnamed yellow rubber duck watches over the desk atop the left monitor.'
       ]
     },
@@ -172,7 +172,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Windows · Web Demo',
     languages: { pt: 'PT-BR · EN', en: 'EN · PT-BR' },
     price: '$5',
-    stack: ['Unity', 'Blender', 'Game UI', 'Character Design'],
+    stack: ['Horror', 'Game UI', 'Art Direction', 'Character Design'],
     githubUrl: 'https://github.com/Patossaurus/hellcome-to-transylvania-jogo',
     itchUrl: 'https://patossaur.itch.io/hellcome-to-transylvania',
     demoUrl: 'https://patossaur.itch.io/hellcome-to-transylvania-demo',
@@ -266,7 +266,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Web Demo · Windows · macOS',
     languages: { pt: 'PT-BR · EN', en: 'EN · PT-BR' },
     price: '$5',
-    stack: ['Unity', 'Blender', 'Game UI', 'Dungeon Crawler'],
+    stack: ['Roguelite', 'Game UI', 'Art Direction', 'Dungeon Crawler'],
     githubUrl: 'https://github.com/Patossaurus/the-hatch-and-the-haggler-jogo',
     itchUrl: 'https://patossaur.itch.io/the-hatch-and-the-haggler',
     demoUrl: 'https://patossaur.itch.io/the-hatch-and-the-haggler-demo',
@@ -295,19 +295,19 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     curiosities: {
       pt: [
         'O apóstrofo do logo é uma presa, e o I de GAMBIT é o peão-símbolo.',
-        'As cartas e os quinze selos de poder são desenhados pixel a pixel por código.',
+        'As cartas e os quinze selos de poder são da mesma família, com o mesmo contorno e a mesma luz.',
         'O jogo se chamava Xeque Maldito. Alguns hóspedes também moram no Hellcome to Transylvania.'
       ],
       en: [
         'The apostrophe in the logo is a fang, and the I in GAMBIT is the pawn mascot.',
-        'The cards and the fifteen power seals are drawn pixel by pixel in code.',
+        'The cards and the fifteen power seals are one family, with the same outline and the same light.',
         'The game was first called Xeque Maldito. Some guests also live in Hellcome to Transylvania.'
       ]
     },
     uxMetrics: [
       { label: { pt: 'Hóspedes', en: 'Guests' }, value: '14' },
       { label: { pt: 'Telas auditadas', en: 'Audited screens' }, value: '20 × 5' },
-      { label: { pt: 'Engine', en: 'Runtime' }, value: 'three.js' }
+      { label: { pt: 'Selos de poder', en: 'Power seals' }, value: '15' }
     ],
     trailerYoutubeId: 'RbBTURBs5ac',
     coverImage: './media/cases/monsters-gambit/01-abertura.jpg',
@@ -350,7 +350,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Web Demo · Windows · macOS',
     languages: { pt: 'PT-BR · EN', en: 'EN · PT-BR' },
     price: '$5',
-    stack: ['three.js', 'JavaScript', 'Game UI', 'Branding'],
+    stack: ['Chess', 'Card Game', 'Game UI', 'Branding'],
     githubUrl: 'https://github.com/Patossaurus/monsters-gambit-jogo',
     itchUrl: 'https://patossaur.itch.io/monsters-gambit',
     demoUrl: 'https://patossaur.itch.io/monsters-gambit-demo',
@@ -378,20 +378,20 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     },
     curiosities: {
       pt: [
-        'O jogo inteiro, com três lugares e 150 perks, cabe em um arquivo HTML.',
+        'São três lugares, a rua, o metrô e o hospital, e 150 perks para escolher.',
         'Sete feitiços têm nome e voz: três magos gritam cada um em português e em inglês.',
-        'Cada desenho do trailer tem mapa de profundidade e fundo limpo, para a câmera entrar na gravura.'
+        'No trailer, a câmera entra na gravura e a luz vem dos feitiços.'
       ],
       en: [
-        'The whole game, with three places and 150 perks, fits in one HTML file.',
+        'There are three places, the street, the subway and the hospital, and 150 perks to choose from.',
         'Seven spells have a name and a voice: three mages shout them in English and in Portuguese.',
-        'Every drawing in the trailer has a depth map and a clean background, so the camera can fly into the ink.'
+        'In the trailer, the camera flies into the ink and the light comes from the spells.'
       ]
     },
     uxMetrics: [
       { label: { pt: 'Perks', en: 'Perks' }, value: '150' },
       { label: { pt: 'Palavras por idioma', en: 'Words per language' }, value: '300' },
-      { label: { pt: 'Engine', en: 'Runtime' }, value: 'three.js' }
+      { label: { pt: 'Lugares', en: 'Places' }, value: '3' }
     ],
     coverImage: './media/cases/hex-keys/00-cover.jpg',
     trailerYoutubeId: 'bQl2un9ydeA',
@@ -447,9 +447,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
           en: 'Wave 23, with the whole tree bought.'
         }
       },
-      { src: './media/cases/hex-keys/25-one-frame.jpg' },
       { src: './media/cases/hex-keys/26-the-sound.jpg' },
-      { src: './media/cases/hex-keys/27-the-trailer.jpg' },
       { src: './media/cases/hex-keys/28-numbers.jpg' },
       { src: './media/cases/hex-keys/29-play.jpg' }
     ],
@@ -457,7 +455,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Web Demo · Windows · macOS',
     languages: { pt: 'PT-BR · EN', en: 'EN · PT-BR' },
     price: '$5',
-    stack: ['three.js', 'JavaScript', 'GLSL', 'Game UI'],
+    stack: ['Typing Game', 'Horror', 'Game UI', 'Ink Art'],
     githubUrl: 'https://github.com/Patossaurus/hex-keys-jogo',
     itchUrl: 'https://patossaur.itch.io/hex-keys',
     demoUrl: 'https://patossaur.itch.io/hex-keys-demo',
@@ -485,13 +483,13 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     },
     curiosities: {
       pt: [
-        '735 ilustrações pintadas à mão — incluindo 46 retratos completos com close-ups de pupilas, garganta e ouvido.',
-        'Fonte tipográfica customizada desenhada a partir da caligrafia do médico + 40 sílabas de murmúrio e 69 efeitos sonoros.',
+        '735 ilustrações, com 46 retratos completos e close-ups de pupilas, garganta e ouvido.',
+        'A letra do prontuário foi criada para o médico, e os pacientes falam em murmúrios.',
         'Jogável 100% no mouse ou inteiramente pelo teclado, com cinco finais distintos.'
       ],
       en: [
-        '735 hand-painted frames—including 46 full patient portraits with dedicated pupil, throat, and ear close-ups.',
-        'Custom doctor’s handwriting font created specifically for the charts, plus 40 murmur syllables & 69 SFX.',
+        '735 illustrations, including 46 full patient portraits with pupil, throat and ear close-ups.',
+        'The handwriting on the charts was created for the doctor, and the patients speak in murmurs.',
         'Playable seamlessly with mouse or full keyboard navigation across five endings.'
       ]
     },
@@ -512,7 +510,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Windows',
     languages: { pt: 'PT-BR', en: 'PT-BR' },
     price: '$5',
-    stack: ['Unity 6', 'C#', 'Diegetic UI', 'Custom Font'],
+    stack: ['Clinical Horror', 'Diegetic UI', 'Narrative', 'Handwriting'],
     githubUrl: 'https://github.com/Patossaurus/night-ward-jogo',
     itchUrl: 'https://patossaur.itch.io/night-ward'
   },
@@ -570,7 +568,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Windows · macOS',
     languages: { pt: 'EN', en: 'EN' },
     price: '',
-    stack: ['Three.js', 'GLSL', 'Blender', 'WebRTC'],
+    stack: ['Survival Horror', 'Co-op', 'Game UI', 'Branding'],
     githubUrl: 'https://github.com/Patossaurus/farmageddon-jogo',
     itchUrl: 'https://patossaur.itch.io/farmageddon',
     trailerYoutubeId: 'LJl54bnEMZY'
@@ -598,17 +596,17 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     curiosities: {
       pt: [
         'A trilha sonora original é uma única valsa melancólica que perde notas gradualmente a cada noite que passa.',
-        '6 faixas em loop contínuo (WAV) disponibilizadas gratuitamente no itch.io.',
+        'A trilha, com 6 faixas, é gratuita no itch.io.',
         '🦆 O patinho amarelo aparece discretamente sentado em cima do monitor das câmeras de segurança.'
       ],
       en: [
         'Its soundtrack is a single melancholic waltz that gradually loses notes with each passing night.',
-        '6 seamless WAV loop tracks released free on itch.io.',
+        'The 6-track soundtrack is free on itch.io.',
         '🦆 The yellow rubber duck sits quietly atop the CCTV security monitor inside the cabin.'
       ]
     },
     uxMetrics: [
-      { label: { pt: 'Visual', en: 'Visual System' }, value: 'Custom CRT Shader' },
+      { label: { pt: 'Noites', en: 'Nights' }, value: '7' },
       { label: { pt: 'Trilha', en: 'Soundtrack' }, value: 'Valsa que Perde Notas' },
       { label: { pt: 'Easter Egg', en: 'Signature' }, value: '🦆 Patinho na Câmera' }
     ],
@@ -623,7 +621,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Windows · macOS',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
     price: '',
-    stack: ['Unity 6', 'CRT Shaders', 'Spatial Audio', 'Systems UX'],
+    stack: ['Psychological Horror', 'Inspection', 'CRT Look', 'Systems UX'],
     githubUrl: 'https://github.com/Patossaurus/last-stop-jogo',
     itchUrl: 'https://patossaur.itch.io/last-stop',
     soundtrackUrl: 'https://patossaur.itch.io/last-stop-soundtrack',
@@ -651,20 +649,20 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     },
     curiosities: {
       pt: [
-        '89 ilustrações autorais + 74 efeitos sonoros + 5 faixas originais (de bossa nova conspiratória a samba-rock de auditório).',
+        '89 ilustrações e 5 faixas originais, de bossa nova conspiratória a samba-rock de auditório.',
         'Começa com Seu Nonato segurando uma antena improvisada em Minas Gerais e escala até cobertura nacional.',
-        'O jogo voltou para o desenvolvimento. A trilha sonora já está pronta e é gratuita em WAV.'
+        'O jogo voltou para o desenvolvimento. A trilha sonora já está pronta e é gratuita.'
       ],
       en: [
-        '89 original illustrations, 74 sound effects, and 5 seamless music loops (conspiracy bossa nova to 70s samba-rock).',
+        '89 illustrations and 5 original tracks, from conspiracy bossa nova to 70s samba-rock.',
         'Starts with Seu Nonato holding a makeshift antenna in Minas Gerais and scales nationwide.',
-        'The game is back in development. The soundtrack is finished and free in WAV.'
+        'The game is back in development. The soundtrack is finished and free.'
       ]
     },
     uxMetrics: [
       { label: { pt: 'Escala', en: 'Geo Data' }, value: '27 Estados · 5 Facções' },
-      { label: { pt: 'Arte', en: 'Art Direction' }, value: '89 Ilustrações + CRT' },
-      { label: { pt: 'Trilha', en: 'Soundtrack' }, value: '5 faixas WAV' }
+      { label: { pt: 'Ilustrações', en: 'Illustrations' }, value: '89' },
+      { label: { pt: 'Faixas originais', en: 'Original tracks' }, value: '5' }
     ],
     coverImage: './media/frequencia.jpg',
     secondaryImage: './media/frequencia-brasil.jpg',
@@ -676,7 +674,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Windows · macOS',
     languages: { pt: 'PT-BR', en: 'PT-BR' },
     price: '',
-    stack: ['Unity 6', 'Data Viz UX', 'Geo Maps', 'Sound Design'],
+    stack: ['Satirical Strategy', 'Data Viz UX', 'Map UI', 'Sound Design'],
     githubUrl: 'https://github.com/Patossaurus/frequencia-nacional-jogo',
     itchUrl: 'https://patossaur.itch.io/frequencia-nacional',
     soundtrackUrl: 'https://patossaur.itch.io/frequencia-nacional-trilha'
@@ -694,8 +692,8 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       en: 'Voxel islands packed with chests, mimics, and a colossal 556-node talent constellation.'
     },
     summary: {
-      pt: 'Um roguelite voxel inteiramente sobre a dopamina de abrir baús: explore ilhas procedurais cheias de armadilhas e mímicos, enfrente o Rei Mímico e oito guardiões, encaixe relíquias no inventário espacial da mochila e trace sinergias absurdas em uma constelação de 556 talentos.',
-      en: 'A voxel roguelite built around the pure rush of cracking open chests: explore procedural islands swarming with mimics, defeat the Mimic King and eight guardians, optimize spatial backpack relics, and chart wild synergies across a 556-node talent constellation.'
+      pt: 'Um roguelite voxel inteiramente sobre a dopamina de abrir baús: explore ilhas cheias de armadilhas e mímicos, enfrente o Rei Mímico e oito guardiões, encaixe relíquias no inventário espacial da mochila e trace sinergias absurdas em uma constelação de 556 talentos.',
+      en: 'A voxel roguelite built around the pure rush of cracking open chests: explore islands swarming with mimics, defeat the Mimic King and eight guardians, optimize spatial backpack relics, and chart wild synergies across a 556-node talent constellation.'
     },
     uxHighlight: {
       pt: 'Arquitetura de informação em alta densidade: navegar uma árvore de 556 nós e um inventário espacial sem fricção aplica diretamente a disciplina de hierarquia visual de produtos SaaS complexos.',
@@ -729,7 +727,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Windows · macOS · Web Demo',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
     price: '$1.90',
-    stack: ['Voxel 3D', 'Systems UX', '556-Node Graph', 'WebGL Demo'],
+    stack: ['Loot Roguelite', 'Voxel Art', 'Systems UX', 'Skill Tree'],
     githubUrl: 'https://github.com/Patossaurus/chestbound-jogo',
     itchUrl: 'https://patossaur.itch.io/chestbound',
     demoUrl: 'https://patossaur.itch.io/chestbound-demo',
@@ -742,35 +740,35 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     year: '2026',
     status: 'shipped',
     category: 'systems',
-    genre: { pt: 'Snake Roguelite · Three.js', en: 'Snake Roguelite · Three.js' },
+    genre: { pt: 'Snake Roguelite · Miniatura a Fogo', en: 'Snake Roguelite · Fire-Lit Miniature' },
     tagline: {
       pt: 'Roguelite de cobra em diorama iluminado por brasas: cresça, mute e enrole 10 chefes de santuário.',
       en: 'A fire-lit miniature snake roguelite: grow, mutate, and coil around 10 towering shrine bosses.'
     },
     summary: {
-      pt: 'Construído em Three.js com estética sombria de miniatura iluminada por fogo: deslize por 10 biomas procedurais (de Campos de Gelo a Grutas de Âmbar), combine mutações, desbloqueie 11 serpentes com habilidades únicas e feche laços ao redor de chefes gigantes como o Urso de Quartzo para derrubá-los.',
-      en: 'Built with Three.js in a fire-lit miniature diorama look: slither across 10 procedural biomes (from Frostfield to Amber Grottoes), stack mutations, unlock 11 distinct snakes, and loop around colossal shrine bosses like the Quartz Bear to bring them down.'
+      pt: 'Com estética sombria de miniatura iluminada por fogo: deslize por 10 biomas (de Campos de Gelo a Grutas de Âmbar), combine mutações, desbloqueie 11 serpentes com habilidades únicas e feche laços ao redor de chefes gigantes como o Urso de Quartzo para derrubá-los.',
+      en: 'In a fire-lit miniature diorama look: slither across 10 biomes (from Frostfield to Amber Grottoes), stack mutations, unlock 11 distinct snakes, and loop around colossal shrine bosses like the Quartz Bear to bring them down.'
     },
     uxHighlight: {
-      pt: 'Leitura espacial instantânea em WebGL: contraste térmico entre luz quente de brasa e sombras frias comunica zonas de perigo e raio de captura em alta velocidade sem poluir a tela.',
-      en: 'Instant spatial readability in WebGL: thermal contrast between warm ember light and cold shadows communicates threat zones and capture loops at high speed with zero HUD clutter.'
+      pt: 'Leitura espacial instantânea: contraste térmico entre luz quente de brasa e sombras frias comunica zonas de perigo e raio de captura em alta velocidade sem poluir a tela.',
+      en: 'Instant spatial readability: thermal contrast between warm ember light and cold shadows communicates threat zones and capture loops at high speed with zero HUD clutter.'
     },
     curiosities: {
       pt: [
-        'Engine autoral em Three.js/WebGL empacotada nativamente para Windows e macOS.',
-        '10 biomas procedurais, 10 chefes de santuário e 11 serpentes jogáveis.',
-        'Visual de miniatura tátil onde o fogo dinâmico ilumina o rastro da serpente em tempo real.'
+        'As mutações se combinam: cada escolha muda o jeito de caçar.',
+        '10 biomas, 10 chefes de santuário e 11 serpentes jogáveis.',
+        'Visual de miniatura em que o fogo ilumina o rastro da serpente.'
       ],
       en: [
-        'Custom Three.js/WebGL engine packaged natively for Windows and macOS.',
-        '10 procedural biomes, 10 shrine bosses, and 11 playable snakes.',
-        'Tactile fire-lit miniature look where dynamic ember light trails the snake in real time.'
+        'Mutations stack: every pick changes the way you hunt.',
+        '10 biomes, 10 shrine bosses, and 11 playable snakes.',
+        'A miniature look where ember light trails the snake.'
       ]
     },
     uxMetrics: [
-      { label: { pt: 'Engine', en: 'Tech' }, value: 'Three.js · WebGL' },
-      { label: { pt: 'Conteúdo', en: 'World' }, value: '10 Biomas · 10 Chefes' },
-      { label: { pt: 'Builds', en: 'Roster' }, value: '11 Serpentes' }
+      { label: { pt: 'Biomas', en: 'Biomes' }, value: '10' },
+      { label: { pt: 'Chefes', en: 'Bosses' }, value: '10' },
+      { label: { pt: 'Serpentes', en: 'Snakes' }, value: '11' }
     ],
     coverImage: './media/cinder-snake-cover.png',
     secondaryImage: './media/cinder-snake.jpg',
@@ -783,7 +781,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Windows · macOS',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
     price: '$2.90',
-    stack: ['Three.js', 'WebGL', 'Procedural World', 'Shaders'],
+    stack: ['Snake Roguelite', 'Miniature Look', 'Firelight', 'Combat UX'],
     githubUrl: 'https://github.com/Patossaurus/cinder-snake-jogo',
     itchUrl: 'https://patossaur.itch.io/cinder-snake'
   },
@@ -810,12 +808,12 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     curiosities: {
       pt: [
         '8 magos jogáveis — incluindo a necromante Mórbida e Ezra, protagonista da demo gratuita de 10 minutos no cemitério.',
-        '5 mapas temáticos desenhados à mão e 6 chefes exclusivos como O Açougueiro.',
+        '5 mapas temáticos e 6 chefes exclusivos como O Açougueiro.',
         'Disponível para Windows e macOS em inglês e português brasileiro.'
       ],
       en: [
         '8 playable wizards—including necromancer Mórbida and Ezra, star of the free 10-minute cemetery demo.',
-        '5 hand-crafted gothic arenas and 6 unique bosses including The Butcher.',
+        '5 gothic arenas and 6 unique bosses including The Butcher.',
         'Shipped for Windows & macOS in English and Brazilian Portuguese.'
       ]
     },
@@ -837,7 +835,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Windows · macOS',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
     price: '$5',
-    stack: ['Unity 6', 'Card UI', 'Horde Systems', 'VFX'],
+    stack: ['Horde Survivor', 'Cartoon Horror', 'Card UI', 'VFX'],
     githubUrl: 'https://github.com/Patossaurus/magus-vs-zombies-jogo',
     itchUrl: 'https://patossaur.itch.io/magus-vs-zombies',
     demoUrl: 'https://patossaur.itch.io/magus-vs-zombies-demo',
@@ -850,35 +848,35 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     year: '2026',
     status: 'early',
     category: 'systems',
-    genre: { pt: 'Horde-Survival 2.5D · Fortaleza Medieval', en: '2.5D Horde-Survival · Medieval Fortress' },
+    genre: { pt: 'Horde-Survival · Fortaleza Medieval', en: 'Horde-Survival · Medieval Fortress' },
     tagline: {
       pt: 'Algo caiu do céu sobre Valterra. Toda noite os guardiões sobem do poço para segurar as muralhas.',
       en: 'Something fell from the sky on Valterra. Every night the guardians climb from the well to hold the walls.'
     },
     summary: {
-      pt: 'Roguelite de sobrevivência em 2.5D ambientado em uma fortaleza medieval sitiada por invasores alienígenas. Segure o pátio contra enxames noturnos, encadeie habilidades arcanas e enfrente a Matriarca até o amanhecer — em uma engine própria feita em JavaScript.',
-      en: 'A 2.5D horde-survival roguelite set inside a medieval fortress besieged by alien swarms. Hold the courtyard through relentless nights, trigger arcane bursts, and face The Matriarch before dawn—powered by a custom JavaScript engine.'
+      pt: 'Roguelite de sobrevivência ambientado em uma fortaleza medieval sitiada por invasores alienígenas. Segure o pátio contra enxames noturnos, encadeie habilidades arcanas e enfrente a Matriarca até o amanhecer.',
+      en: 'A horde-survival roguelite set inside a medieval fortress besieged by alien swarms. Hold the courtyard through relentless nights, trigger arcane bursts, and face The Matriarch before dawn.'
     },
     uxHighlight: {
-      pt: 'Combate legível em 2.5D: códigos cromáticos de área de efeito, hit-stop preciso e HUD enxuta mantêm o olhar do jogador 100% no posicionamento tático.',
-      en: 'Readable 2.5D combat: crisp color-coded AoE bursts, punchy hit-stop, and zero-clutter telemetry keep focus 100% on tactical positioning.'
+      pt: 'Combate legível: códigos cromáticos de área de efeito, hit-stop preciso e HUD enxuta mantêm o olhar do jogador 100% no posicionamento tático.',
+      en: 'Readable combat: crisp color-coded AoE bursts, punchy hit-stop, and zero-clutter telemetry keep focus 100% on tactical positioning.'
     },
     curiosities: {
       pt: [
-        'Trilha medieval sombria de 6 faixas sintetizada AO VIVO pelo próprio código da engine (disponível grátis em WAV).',
-        'Renderização 2.5D customizada em JavaScript empacotada para Windows e macOS.',
+        'Trilha medieval sombria de 6 faixas, de graça no itch.io.',
+        'A Matriarca é a última coisa entre os guardiões e o amanhecer.',
         'Combina armaduras medievais de placa com invasores alienígenas biomecânicos.'
       ],
       en: [
-        '6 dark medieval tracks synthesized LIVE by the game’s own engine code (released free in WAV).',
-        'Custom 2.5D JavaScript renderer packaged natively for Windows & macOS.',
+        'A dark medieval soundtrack of 6 tracks, free on itch.io.',
+        'The Matriarch is the last thing between the guardians and the dawn.',
         'Blends plate-armored medieval knights with biomechanical alien swarms.'
       ]
     },
     uxMetrics: [
-      { label: { pt: 'Engine', en: 'Runtime' }, value: 'Custom JS 2.5D' },
-      { label: { pt: 'Áudio', en: 'Audio' }, value: 'Synth ao Vivo na Engine' },
-      { label: { pt: 'Build', en: 'Platforms' }, value: 'Win & macOS' }
+      { label: { pt: 'Cenário', en: 'Setting' }, value: 'Valterra' },
+      { label: { pt: 'Faixas da trilha', en: 'Soundtrack' }, value: '6' },
+      { label: { pt: 'Chefe', en: 'Boss' }, value: 'Matriarca' }
     ],
     coverImage: './media/torment-banner.png',
     secondaryImage: './media/torment-aliens.jpg',
@@ -891,7 +889,7 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     platforms: 'Windows · macOS',
     languages: { pt: 'EN · PT-BR', en: 'EN · PT-BR' },
     price: '$2.90',
-    stack: ['JavaScript', '2.5D Engine', 'Live Audio Synth', 'Combat UX'],
+    stack: ['Horde Survival', 'Dark Fantasy', 'Roguelite', 'Combat UX'],
     githubUrl: 'https://github.com/Patossaurus/torment-aliens-jogo',
     itchUrl: 'https://patossaur.itch.io/torment-aliens'
   }
@@ -1081,12 +1079,12 @@ export const SOUNDTRACK_PACKS: SoundtrackPack[] = [
   {
     id: 'torment-ost',
     freq: '66.6 MHz',
-    title: 'VALTERRA · Live Engine Synth',
+    title: 'VALTERRA · Medieval Suite',
     game: 'Torment Aliens',
     tracks: '6 Dark Medieval Tracks · Free',
     vibe: {
-      pt: 'Seis faixas medievais sombrias sintetizadas ao vivo pela própria engine.',
-      en: 'Six dark medieval tracks synthesized live by the game’s own engine.'
+      pt: 'Seis faixas medievais sombrias para segurar as muralhas até o amanhecer.',
+      en: 'Six dark medieval tracks to hold the walls until dawn.'
     },
     itchUrl: 'https://patossaur.itch.io/torment-aliens-soundtrack',
     baseHz: 146.83,

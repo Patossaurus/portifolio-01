@@ -360,24 +360,14 @@ export const MEDIA_INFO: Record<string, [number, number, number]> = {
     788,
     0
   ],
-  "./media/cases/hex-keys/25-one-frame.jpg": [
-    1800,
-    2276,
-    1
-  ],
   "./media/cases/hex-keys/26-the-sound.jpg": [
     1800,
     1594,
     1
   ],
-  "./media/cases/hex-keys/27-the-trailer.jpg": [
-    1800,
-    1813,
-    1
-  ],
   "./media/cases/hex-keys/28-numbers.jpg": [
     1800,
-    1607,
+    1163,
     1
   ],
   "./media/cases/hex-keys/29-play.jpg": [

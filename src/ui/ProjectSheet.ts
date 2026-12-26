@@ -76,10 +76,10 @@ function captionFromSrc(src: string, title: string, idx: number, isGif?: boolean
   if (f.includes('chestbound-2')) return { pt: 'Constelação interativa de 556 nós de talentos', en: 'Interactive 556-node talent constellation' };
   if (f.includes('combo')) return { pt: 'Feedback cinético de combos e abertura de baús', en: 'Kinetic chest-opening & combo feedback' };
   if (f.includes('backpack')) return { pt: 'Gerenciamento espacial de relíquias na mochila', en: 'Spatial backpack relic management' };
-  if (f.includes('cinder-snake-cover')) return { pt: 'Estética diorama iluminada por brasas em Three.js', en: 'Fire-lit miniature diorama built in Three.js' };
+  if (f.includes('cinder-snake-cover')) return { pt: 'Miniatura iluminada por brasas', en: 'Fire-lit miniature diorama' };
   if (f.includes('cinder-snake.jpg')) return { pt: 'Batalha de santuário enrolando o chefe Urso de Quartzo', en: 'Coiling around the Quartz Bear shrine boss' };
-  if (f.includes('cinder-snake-2')) return { pt: 'Bioma Ember Scar com iluminação térmica dinâmica', en: 'Ember Scar biome with dynamic ember lighting' };
-  if (f.includes('adventure')) return { pt: 'Exploração procedural e mutações da serpente', en: 'Procedural exploration & snake mutations' };
+  if (f.includes('cinder-snake-2')) return { pt: 'Bioma Ember Scar à luz das brasas', en: 'Ember Scar biome in ember light' };
+  if (f.includes('adventure')) return { pt: 'Exploração e mutações da serpente', en: 'Exploration & snake mutations' };
   if (f.includes('team-building')) return { pt: 'A foto do primeiro team building entre magos e zumbis', en: 'Group photo from the first wizard and zombie team building' };
   if (f.includes('magus-vs-zombies.jpg')) return { pt: 'Legião de caveiras da necromante Mórbida', en: 'Necromancer Mórbida’s undead legion' };
   if (f.includes('circus')) return { pt: 'Mapa gótico do Circo Amaldiçoado', en: 'Cursed Circus gothic arena' };
