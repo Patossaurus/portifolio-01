@@ -530,14 +530,14 @@ export const MEDIA_INFO: Record<string, [number, number, number]> = {
     270,
     0
   ],
-  "./media/farmageddon-bench.jpg": [
-    1920,
-    1080,
+  "./media/farmageddon-chicken.jpg": [
+    1600,
+    900,
     1
   ],
   "./media/farmageddon-corn.jpg": [
-    1920,
-    1080,
+    1600,
+    900,
     1
   ],
   "./media/farmageddon-cover.jpg": [
@@ -545,44 +545,34 @@ export const MEDIA_INFO: Record<string, [number, number, number]> = {
     1080,
     1
   ],
-  "./media/farmageddon-crew.jpg": [
-    1920,
-    1080,
+  "./media/farmageddon-gray.jpg": [
+    1600,
+    900,
     1
   ],
-  "./media/farmageddon-gate.jpg": [
-    1920,
-    1080,
+  "./media/farmageddon-hat.jpg": [
+    1600,
+    900,
     1
   ],
-  "./media/farmageddon-horde.jpg": [
-    1920,
-    1080,
+  "./media/farmageddon-neck.jpg": [
+    1600,
+    900,
     1
   ],
-  "./media/farmageddon-map.jpg": [
-    1920,
-    1080,
-    1
-  ],
-  "./media/farmageddon-rope.jpg": [
-    1920,
-    1080,
-    1
-  ],
-  "./media/farmageddon-watcher.jpg": [
-    1920,
-    1080,
+  "./media/farmageddon-truck.jpg": [
+    1600,
+    900,
     1
   ],
   "./media/farmageddon.jpg": [
-    1920,
-    1080,
+    1600,
+    900,
     1
   ],
   "./media/farmageddon.webp": [
     560,
-    315,
+    316,
     0
   ],
   "./media/frequencia-2.jpg": [

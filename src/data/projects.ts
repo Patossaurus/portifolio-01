@@ -521,57 +521,54 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     year: '2026',
     status: 'wip',
     category: 'diegetic',
-    genre: { pt: 'Terror de Sobrevivência · Cooperativo de 1 a 4', en: 'Survival Horror · Co-op for 1 to 4' },
+    genre: { pt: 'Terror com Humor Físico · Primeira Pessoa', en: 'Horror with Physical Comedy · First Person' },
     tagline: {
-      pt: 'Uma fazenda no interior do Brasil, outubro de 1996. De dia você trabalha a terra. De noite, eles descem atrás do gado.',
-      en: 'A farm in the Brazilian countryside, October 1996. You work the land by day. At night they come down for the cattle.'
+      pt: 'Uma fazenda no interior do Brasil. Os aliens descem à noite, e você precisa encher a caminhonete com eles até as cinco da manhã.',
+      en: 'A farm in the Brazilian countryside. Aliens come down at night, and you have to fill the truck with them by five in the morning.'
     },
     summary: {
-      pt: 'A fazenda é grande demais para uma pessoa só: revirar tudo e fazer todo o serviço leva 387 segundos, e o sol dura 210. Então o grupo se divide. Um serra tábua no galpão, outro liga a bomba do açude, outro traz as vacas. O milho colhido vira cartucho, a tábua fecha a porteira, e a noite só começa quando alguém toca o sino.',
-      en: 'The farm is too big for one person: searching everything and doing every job takes 387 seconds, and the sun lasts 210. So the group splits up. One saws planks in the shed, one starts the pump at the pond, one brings the cows home. Corn becomes shells, planks close the gate, and the night only starts when somebody rings the bell.'
+      pt: 'Cada noite tem uma cota em dinheiro. Você caça com uma frigideira, puxa o corpo com uma corda e joga na caçamba, e a placa em cima dela mostra quanto falta. Corpo que apanha no caminho vale menos. Entre as noites, a feira vende armas e melhorias, e três porteiras levam a fazendas diferentes. O jogo foi refeito do zero em dezembro de 2026. Hoje roda para uma pessoa; o cooperativo para até quatro está planejado.',
+      en: 'Every night has a quota in cash. You hunt with a frying pan, pull the body with a rope and drop it in the truck, where a sign shows how much is missing. A body that takes knocks on the way is worth less. Between nights, a market sells weapons and upgrades, and three gates lead to different farms. The game was rebuilt from scratch in December 2026. Today it runs for one person; co-op for up to four is planned.'
     },
     uxHighlight: {
-      pt: 'Não há relógio na tela: a hora está na cor da luz. O mapa é uma folha de papel que se abre com o jogo correndo, e em grupo a noite só começa quando todos aceitam, com o voto de cada um à vista.',
-      en: 'There is no clock on screen: the time is in the colour of the light. The map is a sheet of paper you open while the game runs, and in a group the night only starts when everyone agrees, with each vote in plain sight.'
+      pt: 'A cota fica numa placa acesa em cima da caçamba, visível de longe no escuro. Quem é derrubado não espera numa tela de fim: vira uma galinha e corre até a caminhonete para voltar.',
+      en: 'The quota is on a lit sign above the truck bed, readable from far away in the dark. A player who goes down does not wait on a game over screen: they become a chicken and run to the truck to come back.'
     },
     curiosities: {
       pt: [
-        'A nave tem a forma de uma grade de disco de arado, porque eles também são fazendeiros.',
-        'A logo é feita das mesmas tábuas que o jogador prega nas passagens; o O é a nave vista de baixo.',
-        'No título, o O fica sempre em cima do feixe de verdade da cena.'
+        'O pescoço dos fazendeiros é uma mola: gritar no microfone faz a cabeça subir, e os aliens também escutam.',
+        'Um dos aliens parece um chapéu de palha no chão, até pular na sua cabeça.',
+        'A logo é feita de tábuas pregadas; o O é a nave vista de baixo.'
       ],
       en: [
-        'The ship is shaped like a disc harrow, because they are farmers too.',
-        'The logo is made of the same planks the player nails across the gaps; the O is the ship seen from below.',
-        'On the title screen, the O always sits right above the real beam in the scene.'
+        'The farmers have a spring for a neck: shouting into the microphone sends the head up, and the aliens hear it too.',
+        'One of the aliens looks like a straw hat on the ground, until it jumps on your head.',
+        'The logo is made of nailed planks; the O is the ship seen from below.'
       ]
     },
     uxMetrics: [
-      { label: { pt: 'Jogadores', en: 'Players' }, value: '1 a 4 · voz' },
-      { label: { pt: 'Fazenda', en: 'Farm' }, value: '10 áreas' },
-      { label: { pt: 'Relógio', en: 'Clock' }, value: 'A luz do sol' }
+      { label: { pt: 'Noite', en: 'Night' }, value: '16 min' },
+      { label: { pt: 'Itens na feira', en: 'Market items' }, value: '24' },
+      { label: { pt: 'Primeira cota', en: 'First quota' }, value: '$3.000' }
     ],
     coverImage: './media/farmageddon-cover.jpg',
-    secondaryImage: './media/farmageddon-horde.jpg',
+    secondaryImage: './media/farmageddon-gray.jpg',
     extraImages: [
       './media/farmageddon.jpg',
-      './media/farmageddon-rope.jpg',
-      './media/farmageddon-crew.jpg',
-      './media/farmageddon-gate.jpg',
-      './media/farmageddon-map.jpg',
-      './media/farmageddon-bench.jpg',
-      './media/farmageddon-watcher.jpg',
+      './media/farmageddon-truck.jpg',
+      './media/farmageddon-chicken.jpg',
+      './media/farmageddon-hat.jpg',
+      './media/farmageddon-neck.jpg',
       './media/farmageddon-corn.jpg'
     ],
     gifPreview: './media/farmageddon.webp',
     accentColor: '#E8582E',
-    platforms: 'Windows · macOS',
-    languages: { pt: 'EN', en: 'EN' },
+    platforms: 'macOS',
+    languages: { pt: 'PT-BR', en: 'PT-BR' },
     price: '',
-    stack: ['Survival Horror', 'Co-op', 'Game UI', 'Branding'],
+    stack: ['Unity', 'Horror', 'Physics', 'Game UI', 'Branding'],
     githubUrl: 'https://github.com/Patossaurus/farmageddon-jogo',
-    itchUrl: 'https://patossaur.itch.io/farmageddon',
-    trailerYoutubeId: 'LJl54bnEMZY'
+    itchUrl: 'https://patossaur.itch.io/farmageddon'
   },
   {
     id: 'last-stop',
