@@ -369,8 +369,8 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
       en: 'You type the word and the horde burns. Miss one letter, the word empties and you start it again.'
     },
     summary: {
-      pt: 'Um mago atrás da barricada e uma horda que vem andando da névoa. Digitar e fazer magia pedem a mesma coisa: as letras certas, na ordem certa, sem erro. O case mostra a ideia, as mãos que espelham as suas, a arte a nanquim em que só a magia tem cor, a interface, os três lugares saindo do rascunho, o som e o trailer.',
-      en: 'A mage behind the barricade and a horde walking out of the fog. Typing and magic ask for the same thing: the right letters, in the right order, with no mistake. The case shows the idea, the hands that mirror yours, the ink art where only magic has colour, the interface, the three places leaving the sketch, the sound and the trailer.'
+      pt: 'Um mago atrás da barricada e uma horda que vem andando da névoa. Digitar e fazer magia pedem a mesma coisa: as letras certas, na ordem certa, sem erro. O case mostra a ideia, as mãos que espelham as suas, os oito magos jogáveis, a horda, os três lugares saindo do rascunho, a interface, o som e o trailer.',
+      en: 'A mage behind the barricade and a horde walking out of the fog. Typing and magic ask for the same thing: the right letters, in the right order, with no mistake. The case shows the idea, the hands that mirror yours, the eight playable mages, the horde, the three places leaving the sketch, the interface, the sound and the trailer.'
     },
     uxHighlight: {
       pt: 'A palavra é a interface: ouro é o que você já digitou, o traço marca a próxima letra e o vermelho manda recomeçar. A metade esquerda do teclado dispara da mão esquerda, a direita, da direita.',
@@ -379,25 +379,25 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
     curiosities: {
       pt: [
         'São três lugares, a rua, o metrô e o hospital, e 150 perks para escolher.',
-        'Sete feitiços têm nome e voz: três magos gritam cada um em português e em inglês.',
+        'São oito magos, e cada um premia um jeito de digitar. O Arquimago já vem aberto; os outros sete se ganham jogando.',
         'No trailer, a câmera entra na gravura e a luz vem dos feitiços.'
       ],
       en: [
         'There are three places, the street, the subway and the hospital, and 150 perks to choose from.',
-        'Seven spells have a name and a voice: three mages shout them in English and in Portuguese.',
+        'There are eight mages, and each one rewards a different way of typing. The Archmage is there from the start; the other seven are earned by playing.',
         'In the trailer, the camera flies into the ink and the light comes from the spells.'
       ]
     },
     uxMetrics: [
       { label: { pt: 'Perks', en: 'Perks' }, value: '150' },
-      { label: { pt: 'Palavras por idioma', en: 'Words per language' }, value: '300' },
+      { label: { pt: 'Magos', en: 'Mages' }, value: '8' },
       { label: { pt: 'Lugares', en: 'Places' }, value: '3' }
     ],
     coverImage: './media/cases/hex-keys/00-cover.jpg',
     trailerYoutubeId: 'bQl2un9ydeA',
     caseBlocks: [
-      { src: './media/cases/hex-keys/01-hex-keys.jpg' },
-      { src: './media/cases/hex-keys/03-the-idea.jpg' },
+      { src: './media/cases/hex-keys/01-eight-mages-cover.jpg' },
+      { src: './media/cases/hex-keys/03-the-idea-archmage.jpg' },
       { src: './media/cases/hex-keys/04-the-hands.jpg' },
       {
         src: './media/cases/hex-keys/05-fireball.webp',
@@ -416,17 +416,42 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
           en: 'Miss and the word empties. Type it again and the storm falls.'
         }
       },
-      { src: './media/cases/hex-keys/08-the-ink.jpg' },
-      { src: './media/cases/hex-keys/09-negative.jpg' },
+      { src: './media/cases/hex-keys/08-eight-mages.jpg' },
+      { src: './media/cases/hex-keys/08b-archmage.jpg' },
+      { src: './media/cases/hex-keys/08c-sorceress.jpg' },
+      { src: './media/cases/hex-keys/08d-warlock.jpg' },
+      { src: './media/cases/hex-keys/08e-battlemage.jpg' },
+      {
+        src: './media/cases/hex-keys/08f-keyfall.webp',
+        isGif: true,
+        caption: {
+          pt: 'Chuva de Teclas: a palavra cai em cima da horda.',
+          en: 'Keyfall: the word lands on top of the horde.'
+        }
+      },
+      { src: './media/cases/hex-keys/08g-druid.jpg' },
+      { src: './media/cases/hex-keys/08h-chaosborn.jpg' },
+      { src: './media/cases/hex-keys/08i-hexer.jpg' },
+      { src: './media/cases/hex-keys/08j-scribe.jpg' },
+      {
+        src: './media/cases/hex-keys/08k-black-hole.webp',
+        isGif: true,
+        caption: {
+          pt: 'Ponto Final: uma gota de tinta vira buraco negro.',
+          en: 'Full Stop: one drop of ink becomes a black hole.'
+        }
+      },
+      { src: './media/cases/hex-keys/09-the-light.jpg' },
       { src: './media/cases/hex-keys/10-the-horde.jpg' },
       { src: './media/cases/hex-keys/11-specials.jpg' },
+      { src: './media/cases/hex-keys/11b-new-enemies.jpg' },
       { src: './media/cases/hex-keys/12-bosses.jpg' },
-      { src: './media/cases/hex-keys/13-the-mages.jpg' },
+      { src: './media/cases/hex-keys/13-boss-rules.jpg' },
       { src: './media/cases/hex-keys/14-seven-spells.jpg' },
       { src: './media/cases/hex-keys/15-grave-street.jpg' },
       { src: './media/cases/hex-keys/16-subway.jpg' },
       { src: './media/cases/hex-keys/17-hospital.jpg' },
-      { src: './media/cases/hex-keys/18-the-interface.jpg' },
+      { src: './media/cases/hex-keys/18-interface-1.3.jpg' },
       { src: './media/cases/hex-keys/19-sketch-to-screen.jpg' },
       { src: './media/cases/hex-keys/20-the-letters.jpg' },
       { src: './media/cases/hex-keys/21-150-perks.jpg' },
@@ -448,8 +473,8 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
         }
       },
       { src: './media/cases/hex-keys/26-the-sound.jpg' },
-      { src: './media/cases/hex-keys/28-numbers.jpg' },
-      { src: './media/cases/hex-keys/29-play.jpg' }
+      { src: './media/cases/hex-keys/28-numbers-1.3.jpg' },
+      { src: './media/cases/hex-keys/29-play-mages.jpg' }
     ],
     accentColor: '#8B4DFF',
     platforms: 'Web Demo · Windows · macOS',

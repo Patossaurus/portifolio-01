@@ -245,12 +245,12 @@ export const MEDIA_INFO: Record<string, [number, number, number]> = {
     1122,
     1
   ],
-  "./media/cases/hex-keys/01-hex-keys.jpg": [
+  "./media/cases/hex-keys/01-eight-mages-cover.jpg": [
     1800,
     1093,
     1
   ],
-  "./media/cases/hex-keys/03-the-idea.jpg": [
+  "./media/cases/hex-keys/03-the-idea-archmage.jpg": [
     1800,
     1530,
     1
@@ -275,14 +275,64 @@ export const MEDIA_INFO: Record<string, [number, number, number]> = {
     788,
     0
   ],
-  "./media/cases/hex-keys/08-the-ink.jpg": [
+  "./media/cases/hex-keys/08-eight-mages.jpg": [
     1800,
-    1286,
+    1761,
     1
   ],
-  "./media/cases/hex-keys/09-negative.jpg": [
+  "./media/cases/hex-keys/08b-archmage.jpg": [
     1800,
-    1012,
+    1330,
+    1
+  ],
+  "./media/cases/hex-keys/08c-sorceress.jpg": [
+    1800,
+    1330,
+    1
+  ],
+  "./media/cases/hex-keys/08d-warlock.jpg": [
+    1800,
+    1330,
+    1
+  ],
+  "./media/cases/hex-keys/08e-battlemage.jpg": [
+    1800,
+    1330,
+    1
+  ],
+  "./media/cases/hex-keys/08f-keyfall.webp": [
+    1400,
+    788,
+    0
+  ],
+  "./media/cases/hex-keys/08g-druid.jpg": [
+    1800,
+    1330,
+    1
+  ],
+  "./media/cases/hex-keys/08h-chaosborn.jpg": [
+    1800,
+    1330,
+    1
+  ],
+  "./media/cases/hex-keys/08i-hexer.jpg": [
+    1800,
+    1330,
+    1
+  ],
+  "./media/cases/hex-keys/08j-scribe.jpg": [
+    1800,
+    1330,
+    1
+  ],
+  "./media/cases/hex-keys/08k-black-hole.webp": [
+    1400,
+    788,
+    0
+  ],
+  "./media/cases/hex-keys/09-the-light.jpg": [
+    1800,
+    1131,
     1
   ],
   "./media/cases/hex-keys/10-the-horde.jpg": [
@@ -295,14 +345,19 @@ export const MEDIA_INFO: Record<string, [number, number, number]> = {
     1080,
     1
   ],
+  "./media/cases/hex-keys/11b-new-enemies.jpg": [
+    1800,
+    2050,
+    1
+  ],
   "./media/cases/hex-keys/12-bosses.jpg": [
     1800,
     1080,
     1
   ],
-  "./media/cases/hex-keys/13-the-mages.jpg": [
+  "./media/cases/hex-keys/13-boss-rules.jpg": [
     1800,
-    1389,
+    2050,
     1
   ],
   "./media/cases/hex-keys/14-seven-spells.jpg": [
@@ -325,9 +380,9 @@ export const MEDIA_INFO: Record<string, [number, number, number]> = {
     1234,
     1
   ],
-  "./media/cases/hex-keys/18-the-interface.jpg": [
+  "./media/cases/hex-keys/18-interface-1.3.jpg": [
     1800,
-    1646,
+    1645,
     1
   ],
   "./media/cases/hex-keys/19-sketch-to-screen.jpg": [
@@ -365,12 +420,12 @@ export const MEDIA_INFO: Record<string, [number, number, number]> = {
     1594,
     1
   ],
-  "./media/cases/hex-keys/28-numbers.jpg": [
+  "./media/cases/hex-keys/28-numbers-1.3.jpg": [
     1800,
-    1163,
+    1388,
     1
   ],
-  "./media/cases/hex-keys/29-play.jpg": [
+  "./media/cases/hex-keys/29-play-mages.jpg": [
     1800,
     1221,
     1
